@@ -17,6 +17,13 @@ export interface ServiceContent {
   demo?: boolean;
 }
 
+/** Running costs of AI telephony besides the monthly price (net). Used by the service page and the guides. */
+export const TELEPHONY_EXTRAS = {
+  includedMinutes: 100,
+  minute: { de: '0,285 €', en: '€0.285' },
+  number: { de: '8,55 € / Monat', en: '€8.55 / month' },
+};
+
 export const SERVICE_KEYS: ServiceKey[] = ['webdesign', 'automation', 'telephony'];
 
 export const SERVICE_UI: Record<Lang, {
@@ -143,9 +150,9 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       ],
       packages: [
         { name: 'Einrichtung', price: 'ab 1.890 €', minPrice: 1890, desc: 'Einmalig: Gesprächsablauf, Wissen und Stimme auf Ihr Unternehmen abgestimmt, Anbindung von Kalender und E-Mail, Testphase.' },
-        { name: 'Betrieb', price: 'ab 65 € / Monat', minPrice: 65, monthly: true, desc: 'Laufend: Betrieb des Assistenten, Auswertung der Gespräche und Anpassungen.' },
+        { name: 'Betrieb', price: 'ab 65 € / Monat', minPrice: 65, monthly: true, desc: `Laufend: Betrieb des Assistenten inklusive ${TELEPHONY_EXTRAS.includedMinutes} Gesprächsminuten, Auswertung der Gespräche und Anpassungen.` },
       ],
-      priceNote: 'Netto-Einstiegspreise. Der genaue Preis hängt von Gesprächsvolumen und Anbindungen ab. Nach dem kostenlosen Check erhalten Sie ein konkretes Angebot.',
+      priceNote: `Netto-Einstiegspreise. Jede weitere Gesprächsminute kostet ${TELEPHONY_EXTRAS.minute.de}. Eine eigene Rufnummer kostet ${TELEPHONY_EXTRAS.number.de}; Ihre bestehende Nummer nutzen Sie per Rufumleitung ohne Aufpreis. Der genaue Preis hängt von Gesprächsvolumen und Anbindungen ab – nach dem kostenlosen Check erhalten Sie ein konkretes Angebot.`,
       steps: [
         { title: 'Check', desc: 'Wir klären typische Anrufe, Fragen und Ziele.' },
         { title: 'Einrichtung', desc: 'Stimme, Wissen und Gesprächsablauf werden auf Ihr Unternehmen abgestimmt.' },
@@ -156,6 +163,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { q: 'Wissen Anrufer, dass sie mit einer KI sprechen?', a: 'Ja. Der Assistent stellt sich transparent als KI-Assistent vor.' },
         { q: 'Was passiert bei komplexen Anliegen?', a: 'Der Assistent nimmt einen Rückrufwunsch auf oder leitet an Sie bzw. Ihr Team weiter.' },
         { q: 'Kann ich das vorher testen?', a: 'Ja – direkt auf dieser Seite im Browser oder in einem kostenlosen Erstgespräch.' },
+        { q: 'Welche laufenden Kosten hat KI-Telefonie?', a: `Der Betrieb kostet ab 65 € im Monat und enthält ${TELEPHONY_EXTRAS.includedMinutes} Gesprächsminuten. Jede weitere Minute kostet ${TELEPHONY_EXTRAS.minute.de}. Eine eigene Rufnummer kostet ${TELEPHONY_EXTRAS.number.de}; die Rufumleitung von Ihrer bestehenden Nummer ist ohne Aufpreis. Alle Preise netto.` },
       ],
       demo: true,
     },
@@ -248,9 +256,9 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       ],
       packages: [
         { name: 'Setup', price: 'from €1,890', minPrice: 1890, desc: 'One-off: conversation flow, knowledge and voice tailored to your business, calendar and email integration, test phase.' },
-        { name: 'Operation', price: 'from €65 / month', minPrice: 65, monthly: true, desc: 'Ongoing: running the assistant, reviewing calls and adjustments.' },
+        { name: 'Operation', price: 'from €65 / month', minPrice: 65, monthly: true, desc: `Ongoing: running the assistant including ${TELEPHONY_EXTRAS.includedMinutes} call minutes, reviewing calls and adjustments.` },
       ],
-      priceNote: 'Net starting prices. The exact price depends on call volume and integrations. After the free check you receive a concrete quote.',
+      priceNote: `Net starting prices. Each additional call minute costs ${TELEPHONY_EXTRAS.minute.en}. A dedicated phone number costs ${TELEPHONY_EXTRAS.number.en}; your existing number works via call forwarding at no extra charge. The exact price depends on call volume and integrations – after the free check you receive a concrete quote.`,
       steps: [
         { title: 'Check', desc: 'We clarify typical calls, questions and goals.' },
         { title: 'Setup', desc: 'Voice, knowledge and call flow are tailored to your business.' },

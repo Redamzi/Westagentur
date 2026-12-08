@@ -65,7 +65,7 @@ const llms = `# Westagentur
 - Webdesign Starter: ab 759 € (professioneller Onepager oder kompakte Website)
 - Webdesign Pro: ab 1.329 € (mehrseitige Website mit individuellem Design, SEO-Struktur und Anbindung von Formularen oder Automatisierungen)
 - KI-Automatisierung: Aufbau ab 1.890 € einmalig, Betrieb ab 95 € im Monat; konkretes Angebot nach kostenlosem Prozess-Check
-- KI-Telefonie: KI-Assistent, der Anrufe annimmt, Fragen beantwortet und Termine bucht; Einrichtung ab 1.890 € einmalig, Betrieb ab 65 € im Monat
+- KI-Telefonie: KI-Assistent, der Anrufe annimmt, Fragen beantwortet und Termine bucht; Einrichtung ab 1.890 € einmalig, Betrieb ab 65 € im Monat inklusive 100 Gesprächsminuten, jede weitere Minute 0,285 €, eigene Rufnummer 8,55 € im Monat (Rufumleitung von der bestehenden Nummer ohne Aufpreis)
 - Erstgespräch: kostenlos, 30 Minuten per Telefon, online buchbar
 
 ## Kontakt

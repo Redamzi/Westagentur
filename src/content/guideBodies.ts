@@ -1,6 +1,7 @@
 // Article bodies of the guides. Loaded together with the guide page only (see lazyPages.tsx),
 // so the start page does not ship them. Titles, descriptions and FAQ are in guides.ts.
 import { PRICES } from './guides';
+import { TELEPHONY_EXTRAS } from './services';
 
 export interface GuideSection {
   heading: string;
@@ -186,7 +187,7 @@ export const GUIDE_BODIES: Record<string, GuideBody> = {
   },
 
   'ki-telefonassistent-handwerk': {
-    answer: `Für Handwerksbetriebe eignet sich ein KI-Telefonassistent, der Anrufe sofort annimmt, das Anliegen mit den richtigen Rückfragen aufnimmt, Notfälle erkennt und weiterleitet und Termine direkt in den Kalender einträgt. Entscheidend ist nicht die Marke, sondern dass der Assistent auf Ihr Gewerk eingestellt wird. Bei uns kostet die Einrichtung ${PRICES.telephonySetup}, der laufende Betrieb ${PRICES.telephonyMonthly}.`,
+    answer: `Für Handwerksbetriebe eignet sich ein KI-Telefonassistent, der Anrufe sofort annimmt, das Anliegen mit den richtigen Rückfragen aufnimmt, Notfälle erkennt und weiterleitet und Termine direkt in den Kalender einträgt. Entscheidend ist nicht die Marke, sondern dass der Assistent auf Ihr Gewerk eingestellt wird. Bei uns kostet die Einrichtung ${PRICES.telephonySetup}, der laufende Betrieb ${PRICES.telephonyMonthly} inklusive ${PRICES.telephonyIncluded}; jede weitere Minute kostet ${PRICES.telephonyMinute}.`,
     sections: [
       {
         heading: 'Warum das Telefon im Handwerk Aufträge kostet',
@@ -216,7 +217,7 @@ export const GUIDE_BODIES: Record<string, GuideBody> = {
             ['Rufnummer', 'Ihre bekannte Nummer bleibt bestehen; der Assistent übernimmt per Rufumleitung.'],
             ['Übergabe', 'Zusammenfassung mit allen Angaben, die Sie für den Rückruf oder das Angebot brauchen.'],
             ['Datenschutz', 'Hinweis auf die KI zu Beginn, Vertrag zur Auftragsverarbeitung, feste Löschfristen.'],
-            ['Kosten', 'Einrichtung und Monatspreis klar benannt, keine Überraschungen bei vielen Anrufen.'],
+            ['Kosten', 'Einrichtung, Monatspreis, enthaltene Minuten und Preis je weiterer Minute klar benannt.'],
           ],
         },
       },
@@ -259,13 +260,17 @@ export const GUIDE_BODIES: Record<string, GuideBody> = {
       {
         heading: 'Was KI-Telefonie kostet',
         paragraphs: [
-          'Die Kosten bestehen fast immer aus zwei oder drei Teilen: einer einmaligen Einrichtung, einem Monatspreis und häufig einem Preis je Gesprächsminute oder einem Kontingent. Vergleichen Sie deshalb nie nur den Monatspreis, sondern rechnen Sie mit Ihrer tatsächlichen Anzahl an Anrufen und der durchschnittlichen Gesprächsdauer.',
+          'Die Kosten bestehen fast immer aus vier Teilen: einer einmaligen Einrichtung, einem Monatspreis mit Minutenkontingent, einem Preis je weiterer Gesprächsminute und der Rufnummer. Vergleichen Sie deshalb nie nur den Monatspreis, sondern rechnen Sie mit Ihrer tatsächlichen Anzahl an Anrufen und der durchschnittlichen Gesprächsdauer.',
+          `Ein Rechenbeispiel mit unseren Preisen: Bei 150 Anrufen im Monat mit durchschnittlich zwei Minuten fallen 300 Gesprächsminuten an. ${TELEPHONY_EXTRAS.includedMinutes} davon sind im Monatspreis enthalten, die übrigen 200 Minuten kosten 57 €. Zusammen mit dem Monatspreis von 65 € sind das 122 € netto im Monat, mit eigener Rufnummer 130,55 €.`,
         ],
         table: {
           head: ['Posten', 'Preis bei Westagentur'],
           rows: [
             ['Einrichtung (einmalig)', PRICES.telephonySetup],
-            ['Betrieb (monatlich)', PRICES.telephonyMonthly],
+            ['Betrieb (monatlich)', `${PRICES.telephonyMonthly}, inklusive ${PRICES.telephonyIncluded}`],
+            ['Jede weitere Gesprächsminute', PRICES.telephonyMinute],
+            ['Eigene Rufnummer (optional)', PRICES.telephonyNumber],
+            ['Rufumleitung von Ihrer bestehenden Nummer', 'ohne Aufpreis'],
             ['Erstgespräch und Check', 'kostenlos'],
           ],
         },

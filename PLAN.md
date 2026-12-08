@@ -7,7 +7,7 @@
 - 3D wird komplett entfernt.
 - Keine Fremddienste (kein Calendly, kein Supabase) – alles Eigenentwicklung. Ausnahme: Vapi bleibt.
 - Mailversand über eigenen SMTP-Zugang.
-- Preise (Stand 08.12.2026, günstigster Wettbewerber minus 5 %): Webdesign Starter ab 759 €, Pro ab 1.329 €; KI-Telefonie Einrichtung ab 1.890 €, Betrieb ab 65 €/Monat; KI-Automatisierung Aufbau ab 1.890 €, Betrieb ab 95 €/Monat.
+- Preise (Stand 08.12.2026, günstigster Wettbewerber minus 5 %): Webdesign Starter ab 759 €, Pro ab 1.329 €; KI-Telefonie Einrichtung ab 1.890 €, Betrieb ab 65 €/Monat inkl. 100 Minuten, weitere Minute 0,285 €, eigene Rufnummer 8,55 €/Monat; KI-Automatisierung Aufbau ab 1.890 €, Betrieb ab 95 €/Monat.
 - Design: hell als Basis, dunkle Akzentsektionen (Hero, KI-Assistent, CTA). Akzentfarbe Petrol `#0E7490` für Text, Cyan nur dekorativ.
 
 ## Prüfergebnis (Ist-Stand)

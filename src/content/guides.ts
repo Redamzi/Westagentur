@@ -1,6 +1,6 @@
 // Guides ("Ratgeber"): titles, descriptions and FAQ of every article. This file is part of the
 // start bundle (routing, head tags, JSON-LD) – the article bodies are in guideBodies.ts.
-import { SERVICES } from './services';
+import { SERVICES, TELEPHONY_EXTRAS } from './services';
 
 const [starter, pro] = SERVICES.de.webdesign.packages!;
 
@@ -10,6 +10,9 @@ export const PRICES = {
   webPro: pro.price,
   telephonySetup: SERVICES.de.telephony.packages![0].price,
   telephonyMonthly: SERVICES.de.telephony.packages![1].price,
+  telephonyIncluded: `${TELEPHONY_EXTRAS.includedMinutes} Gesprächsminuten`,
+  telephonyMinute: TELEPHONY_EXTRAS.minute.de,
+  telephonyNumber: TELEPHONY_EXTRAS.number.de,
 };
 
 export interface Guide {
@@ -173,11 +176,11 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'Was kostet ein KI-Telefonassistent für einen Handwerksbetrieb?',
-        a: `Bei Westagentur kostet die Einrichtung ${PRICES.telephonySetup}, der laufende Betrieb ${PRICES.telephonyMonthly}, jeweils netto. Der genaue Preis hängt von Gesprächsvolumen und Anbindungen ab.`,
+        a: `Bei Westagentur kostet die Einrichtung ${PRICES.telephonySetup}, der laufende Betrieb ${PRICES.telephonyMonthly} inklusive ${PRICES.telephonyIncluded}. Jede weitere Minute kostet ${PRICES.telephonyMinute}, eine eigene Rufnummer ${PRICES.telephonyNumber}. Alle Preise netto.`,
       },
       {
         q: 'Kann ich meine bisherige Rufnummer behalten?',
-        a: 'Ja. Der Assistent übernimmt Anrufe per Rufumleitung, zum Beispiel wenn besetzt ist, niemand abhebt oder außerhalb der Geschäftszeiten.',
+        a: `Ja. Der Assistent übernimmt Anrufe per Rufumleitung, zum Beispiel wenn besetzt ist, niemand abhebt oder außerhalb der Geschäftszeiten. Die Rufumleitung kostet bei uns nichts extra; eine eigene Rufnummer für den Assistenten kostet ${PRICES.telephonyNumber}.`,
       },
       {
         q: 'Was passiert bei einem Notfall?',
@@ -203,7 +206,7 @@ export const GUIDES: Guide[] = [
     faq: [
       {
         q: 'Was kostet KI-Telefonie für ein mittelständisches Unternehmen?',
-        a: `Die Kosten bestehen aus einmaliger Einrichtung und Monatspreis, oft zusätzlich einem Minutenpreis. Bei Westagentur kostet die Einrichtung ${PRICES.telephonySetup}, der Betrieb ${PRICES.telephonyMonthly}, jeweils netto.`,
+        a: `Die Kosten bestehen aus einmaliger Einrichtung, Monatspreis, Minutenpreis und gegebenenfalls einer Rufnummer. Bei Westagentur kostet die Einrichtung ${PRICES.telephonySetup}, der Betrieb ${PRICES.telephonyMonthly} inklusive ${PRICES.telephonyIncluded}, jede weitere Minute ${PRICES.telephonyMinute} und eine eigene Rufnummer ${PRICES.telephonyNumber}. Alle Preise netto.`,
       },
       {
         q: 'Welche Arten von KI-Telefonie gibt es?',
