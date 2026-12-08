@@ -7,9 +7,10 @@ import type { LegalKey } from '../content/legal';
 const LEGAL_TITLES: Record<LegalKey, string> = { imprint: 'Impressum', privacy: 'Datenschutzerklärung', tos: 'Allgemeine Geschäftsbedingungen' };
 import { BOOKING_PATHS, BOOKING_TEXT } from '../content/booking';
 import { CASE_STUDIES } from '../content/caseStudies';
+import { GUIDES, GUIDE_INDEX, GUIDE_UI } from '../content/guides';
 import { CONTACT, HOME_PATH, OG_IMAGE, SITE_NAME, SITE_URL, normalizePath, type Lang } from './site';
 
-export type PageKind = 'home' | 'service' | 'legal' | 'booking' | 'manage' | 'admin' | 'case' | 'notfound';
+export type PageKind = 'home' | 'service' | 'legal' | 'booking' | 'manage' | 'admin' | 'case' | 'guide' | 'notfound';
 
 export interface PageDef {
   path: string;
@@ -20,6 +21,8 @@ export interface PageDef {
   serviceKey?: ServiceKey;
   legalKey?: LegalKey;
   caseSlug?: string;
+  /** Guide article; the guide overview page has kind 'guide' without a slug. */
+  guideSlug?: string;
   /** Paths of this page in all available languages (for hreflang). */
   alternates?: Partial<Record<Lang, string>>;
   noindex?: boolean;
@@ -73,16 +76,77 @@ const breadcrumb = (lang: Lang, name: string, path: string) => ({
   ],
 });
 
+const breadcrumbTrail = (items: { name: string; path: string }[]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: SERVICE_UI.de.home, path: HOME_PATH.de }, ...items].map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.name,
+    item: abs(item.path),
+  })),
+});
+
+const guideIndexPage: PageDef = {
+  path: GUIDE_INDEX.path,
+  lang: 'de',
+  kind: 'guide',
+  title: GUIDE_INDEX.title,
+  description: GUIDE_INDEX.description,
+  jsonLd: [
+    organization,
+    {
+      '@type': 'CollectionPage',
+      name: GUIDE_INDEX.headline,
+      description: GUIDE_INDEX.description,
+      url: abs(GUIDE_INDEX.path),
+      inLanguage: 'de',
+      hasPart: GUIDES.map((g) => ({ '@type': 'Article', headline: g.headline, url: abs(g.path) })),
+    },
+    breadcrumbTrail([{ name: GUIDE_UI.label, path: GUIDE_INDEX.path }]),
+  ],
+};
+
+const guidePages: PageDef[] = GUIDES.map((g) => ({
+  path: g.path,
+  lang: 'de',
+  kind: 'guide',
+  guideSlug: g.slug,
+  title: g.title,
+  description: g.description,
+  jsonLd: [
+    organization,
+    {
+      '@type': 'Article',
+      headline: g.headline,
+      description: g.description,
+      url: abs(g.path),
+      mainEntityOfPage: abs(g.path),
+      inLanguage: 'de',
+      datePublished: g.published,
+      dateModified: g.updated,
+      image: OG_IMAGE,
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      about: g.topic,
+    },
+    breadcrumbTrail([
+      { name: GUIDE_UI.label, path: GUIDE_INDEX.path },
+      { name: g.topic, path: g.path },
+    ]),
+    faqPage(g.faq),
+  ],
+}));
+
 const HOME_META: Record<Lang, { title: string; description: string }> = {
   de: {
     title: 'Webdesign & KI-Automatisierung für den Mittelstand | Westagentur',
     description:
-      'Websites, die Anfragen bringen – und KI, die sie automatisch bearbeitet. Webdesign, KI-Telefonie und Prozessautomatisierung aus Hamm (NRW). Jetzt kostenlos beraten lassen.',
+      'Websites, die Anfragen bringen – und KI, die sie automatisch bearbeitet. Webdesign, KI-Telefonie und Prozessautomatisierung – bundesweit. Jetzt kostenlos beraten lassen.',
   },
   en: {
     title: 'Web Design & AI Automation for SMEs | Westagentur',
     description:
-      'Websites that generate enquiries – and AI that handles them automatically. Web design, AI telephony and process automation from Hamm, Germany.',
+      'Websites that generate enquiries – and AI that handles them automatically. Web design, AI telephony and process automation across Germany.',
   },
 };
 
@@ -119,7 +183,9 @@ const servicePage = (lang: Lang, key: ServiceKey): PageDef => {
             '@type': 'Offer',
             name: p.name,
             description: p.desc,
-            priceSpecification: { '@type': 'PriceSpecification', minPrice: p.minPrice, priceCurrency: 'EUR' },
+            priceSpecification: p.monthly
+              ? { '@type': 'UnitPriceSpecification', minPrice: p.minPrice, priceCurrency: 'EUR', unitCode: 'MON' }
+              : { '@type': 'PriceSpecification', minPrice: p.minPrice, priceCurrency: 'EUR' },
           })),
         }),
       },
@@ -188,6 +254,8 @@ export const PAGES: PageDef[] = [
       breadcrumb('de', c.client, c.path),
     ],
   })),
+  guideIndexPage,
+  ...guidePages,
   bookingPage('de'),
   bookingPage('en'),
   managePage('de'),

@@ -7,6 +7,7 @@ const loaders = {
   legal: () => import('./LegalPage'),
   booking: () => import('./BookingPage'),
   case: () => import('./CaseStudyPage'),
+  guide: () => import('./GuidePage'),
   manage: () => import('./ManageBookingPage'),
   admin: () => import('./AdminPage'),
   notfound: () => import('./NotFound'),

@@ -10,7 +10,7 @@ export interface ServiceContent {
   h1: string;
   intro: string;
   benefits: { title: string; desc: string }[];
-  packages?: { name: string; price: string; minPrice: number; desc: string }[];
+  packages?: { name: string; price: string; minPrice: number; desc: string; /** Price per month instead of one-off. */ monthly?: boolean }[];
   priceNote: string;
   steps: { title: string; desc: string }[];
   faq: { q: string; a: string }[];
@@ -59,9 +59,9 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
     webdesign: {
       path: '/webdesign',
       navLabel: 'Webdesign',
-      title: 'Webdesign für den Mittelstand | Westagentur Hamm',
+      title: 'Webdesign für den Mittelstand – bundesweit | Westagentur',
       description:
-        'Schnelle, conversion-starke Websites für KMU – individuell entwickelt, SEO-optimiert und DSGVO-konform. Starter ab 1.500 €, Pro ab 3.200 €.',
+        'Schnelle, conversion-starke Websites für KMU – individuell entwickelt, SEO-optimiert und DSGVO-konform. Starter ab 759 €, Pro ab 1.329 €.',
       h1: 'Webdesign für den Mittelstand',
       intro:
         'Wir entwickeln Websites, die nicht nur gut aussehen, sondern Anfragen bringen: schnell geladen, klar strukturiert, auf jedem Gerät stark und von Anfang an für Google optimiert.',
@@ -74,8 +74,8 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { title: 'Hosting & Wartung', desc: 'Auf Wunsch übernehmen wir Hosting, Updates, Backups und Weiterentwicklung.' },
       ],
       packages: [
-        { name: 'Starter', price: 'ab 1.500 €', minPrice: 1500, desc: 'Professioneller Onepager oder kompakte Website für einen schnellen, sauberen Auftritt.' },
-        { name: 'Pro', price: 'ab 3.200 €', minPrice: 3200, desc: 'Mehrseitige Website mit individuellem Design, SEO-Struktur und Anbindung von Formularen oder Automatisierungen.' },
+        { name: 'Starter', price: 'ab 759 €', minPrice: 759, desc: 'Professioneller Onepager oder kompakte Website für einen schnellen, sauberen Auftritt.' },
+        { name: 'Pro', price: 'ab 1.329 €', minPrice: 1329, desc: 'Mehrseitige Website mit individuellem Design, SEO-Struktur und Anbindung von Formularen oder Automatisierungen.' },
       ],
       priceNote: 'Den genauen Umfang und Preis klären wir im kostenlosen Erstgespräch.',
       steps: [
@@ -86,7 +86,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       ],
       faq: [
         { q: 'Wie lange dauert ein Webdesign-Projekt?', a: 'In der Regel 4–8 Wochen, abhängig vom Umfang und davon, wie schnell Inhalte vorliegen.' },
-        { q: 'Was kostet eine Website?', a: 'Das Starter-Paket beginnt bei 1.500 €, das Pro-Paket bei 3.200 €. Nach dem Erstgespräch erhalten Sie ein konkretes Angebot.' },
+        { q: 'Was kostet eine Website?', a: 'Das Starter-Paket beginnt bei 759 €, das Pro-Paket bei 1.329 €. Nach dem Erstgespräch erhalten Sie ein konkretes Angebot.' },
         { q: 'Übernehmen Sie auch bestehende Websites?', a: 'Ja. Wir analysieren Ihre aktuelle Seite und modernisieren sie oder bauen sie gezielt neu auf.' },
       ],
     },
@@ -107,7 +107,11 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { title: 'Auswertungen', desc: 'Klare Zahlen zu Anfragen, Abschlussquote und Bearbeitungszeit.' },
         { title: 'Eigene Entwicklung', desc: 'Individuell programmiert statt Abo-Baukasten – Sie behalten die Kontrolle über Ihre Daten.' },
       ],
-      priceNote: 'Im kostenlosen Automatisierungs-Check analysieren wir Ihre Abläufe und zeigen, was sich lohnt – mit konkretem Angebot.',
+      packages: [
+        { name: 'Aufbau', price: 'ab 1.890 €', minPrice: 1890, desc: 'Einmalig: Abstimmung, Entwicklung, Anbindung an Ihre Systeme, Tests und Dokumentation einer Automatisierung.' },
+        { name: 'Betrieb', price: 'ab 95 € / Monat', minPrice: 95, monthly: true, desc: 'Laufend: Hosting, Überwachung und kleinere Anpassungen.' },
+      ],
+      priceNote: 'Netto-Einstiegspreise. Im kostenlosen Automatisierungs-Check analysieren wir Ihre Abläufe und zeigen, was sich lohnt – mit konkretem Angebot.',
       steps: [
         { title: 'Automatisierungs-Check', desc: 'Wir analysieren Ihre Abläufe und finden die größten Zeitfresser.' },
         { title: 'Konzept', desc: 'Sie erhalten einen klaren Plan mit Aufwand und Nutzen.' },
@@ -117,7 +121,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       faq: [
         { q: 'Welche Prozesse lassen sich automatisieren?', a: 'Typisch sind Anfragen, Terminvereinbarungen, Angebotserstellung, Erinnerungen, Datenübertragung zwischen Tools und Reporting.' },
         { q: 'Brauche ich dafür neue Software?', a: 'Meist nicht. Wir bauen auf Ihren vorhandenen Systemen auf und ergänzen nur, was fehlt.' },
-        { q: 'Was kostet KI-Automatisierung?', a: 'Das hängt vom Prozess ab. Nach dem kostenlosen Check erhalten Sie ein individuelles Angebot.' },
+        { q: 'Was kostet KI-Automatisierung?', a: 'Der Aufbau einer Automatisierung beginnt bei 1.890 € einmalig, der laufende Betrieb bei 95 € im Monat. Der genaue Preis hängt vom Prozess ab; nach dem kostenlosen Check erhalten Sie ein konkretes Angebot.' },
       ],
     },
     telephony: {
@@ -137,7 +141,11 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { title: 'Zusammenfassung', desc: 'Jedes Gespräch landet als kurze Zusammenfassung bei Ihnen.' },
         { title: 'Entlastung', desc: 'Ihr Team konzentriert sich auf Kunden statt auf Routine-Anrufe.' },
       ],
-      priceNote: 'Der Preis hängt von Gesprächsvolumen und Anbindungen ab. Nach dem kostenlosen Check erhalten Sie ein konkretes Angebot.',
+      packages: [
+        { name: 'Einrichtung', price: 'ab 1.890 €', minPrice: 1890, desc: 'Einmalig: Gesprächsablauf, Wissen und Stimme auf Ihr Unternehmen abgestimmt, Anbindung von Kalender und E-Mail, Testphase.' },
+        { name: 'Betrieb', price: 'ab 65 € / Monat', minPrice: 65, monthly: true, desc: 'Laufend: Betrieb des Assistenten, Auswertung der Gespräche und Anpassungen.' },
+      ],
+      priceNote: 'Netto-Einstiegspreise. Der genaue Preis hängt von Gesprächsvolumen und Anbindungen ab. Nach dem kostenlosen Check erhalten Sie ein konkretes Angebot.',
       steps: [
         { title: 'Check', desc: 'Wir klären typische Anrufe, Fragen und Ziele.' },
         { title: 'Einrichtung', desc: 'Stimme, Wissen und Gesprächsablauf werden auf Ihr Unternehmen abgestimmt.' },
@@ -158,7 +166,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       navLabel: 'Web design',
       title: 'Web Design for SMEs | Westagentur',
       description:
-        'Fast, conversion-focused websites for small and medium-sized businesses – custom built, SEO-optimised and GDPR-compliant. Starter from €1,500, Pro from €3,200.',
+        'Fast, conversion-focused websites for small and medium-sized businesses – custom built, SEO-optimised and GDPR-compliant. Starter from €759, Pro from €1,329.',
       h1: 'Web design for SMEs',
       intro:
         'We build websites that do more than look good – they generate enquiries: fast, clearly structured, strong on every device and optimised for Google from day one.',
@@ -171,8 +179,8 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { title: 'Hosting & maintenance', desc: 'On request we take care of hosting, updates, backups and further development.' },
       ],
       packages: [
-        { name: 'Starter', price: 'from €1,500', minPrice: 1500, desc: 'Professional one-pager or compact website for a fast, clean presence.' },
-        { name: 'Pro', price: 'from €3,200', minPrice: 3200, desc: 'Multi-page website with custom design, SEO structure and integrated forms or automations.' },
+        { name: 'Starter', price: 'from €759', minPrice: 759, desc: 'Professional one-pager or compact website for a fast, clean presence.' },
+        { name: 'Pro', price: 'from €1,329', minPrice: 1329, desc: 'Multi-page website with custom design, SEO structure and integrated forms or automations.' },
       ],
       priceNote: 'We clarify the exact scope and price in a free initial consultation.',
       steps: [
@@ -183,7 +191,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       ],
       faq: [
         { q: 'How long does a web design project take?', a: 'Usually 4–8 weeks, depending on scope and how quickly content is available.' },
-        { q: 'How much does a website cost?', a: 'The Starter package starts at €1,500, the Pro package at €3,200. After the consultation you receive a concrete quote.' },
+        { q: 'How much does a website cost?', a: 'The Starter package starts at €759, the Pro package at €1,329. After the consultation you receive a concrete quote.' },
         { q: 'Do you take over existing websites?', a: 'Yes. We analyse your current site and modernise or rebuild it.' },
       ],
     },
@@ -204,7 +212,11 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { title: 'Reporting', desc: 'Clear numbers on enquiries, conversion rate and processing time.' },
         { title: 'Custom development', desc: 'Individually built instead of subscription tools – you stay in control of your data.' },
       ],
-      priceNote: 'In a free automation check we analyse your workflows and show what pays off – with a concrete quote.',
+      packages: [
+        { name: 'Setup', price: 'from €1,890', minPrice: 1890, desc: 'One-off: scoping, development, integration with your systems, testing and documentation of one automation.' },
+        { name: 'Operation', price: 'from €95 / month', minPrice: 95, monthly: true, desc: 'Ongoing: hosting, monitoring and minor adjustments.' },
+      ],
+      priceNote: 'Net starting prices. In a free automation check we analyse your workflows and show what pays off – with a concrete quote.',
       steps: [
         { title: 'Automation check', desc: 'We analyse your workflows and find the biggest time sinks.' },
         { title: 'Concept', desc: 'You get a clear plan with effort and benefit.' },
@@ -214,7 +226,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       faq: [
         { q: 'Which processes can be automated?', a: 'Typically enquiries, appointment booking, quotes, reminders, data transfer between tools and reporting.' },
         { q: 'Do I need new software?', a: 'Usually not. We build on your existing systems and only add what is missing.' },
-        { q: 'How much does AI automation cost?', a: 'It depends on the process. After the free check you receive an individual quote.' },
+        { q: 'How much does AI automation cost?', a: 'Building an automation starts at €1,890 one-off, ongoing operation at €95 per month. The exact price depends on the process; after the free check you receive a concrete quote.' },
       ],
     },
     telephony: {
@@ -234,7 +246,11 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { title: 'Call summary', desc: 'Every call reaches you as a short summary.' },
         { title: 'Relief for your team', desc: 'Your team focuses on customers instead of routine calls.' },
       ],
-      priceNote: 'Pricing depends on call volume and integrations. After the free check you receive a concrete quote.',
+      packages: [
+        { name: 'Setup', price: 'from €1,890', minPrice: 1890, desc: 'One-off: conversation flow, knowledge and voice tailored to your business, calendar and email integration, test phase.' },
+        { name: 'Operation', price: 'from €65 / month', minPrice: 65, monthly: true, desc: 'Ongoing: running the assistant, reviewing calls and adjustments.' },
+      ],
+      priceNote: 'Net starting prices. The exact price depends on call volume and integrations. After the free check you receive a concrete quote.',
       steps: [
         { title: 'Check', desc: 'We clarify typical calls, questions and goals.' },
         { title: 'Setup', desc: 'Voice, knowledge and call flow are tailored to your business.' },

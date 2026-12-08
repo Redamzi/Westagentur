@@ -25,6 +25,8 @@ const PageContent = ({ page }: { page: PageDef }) => {
       return <LazyPage kind="booking" lang={page.lang} />;
     case 'case':
       return <LazyPage kind="case" slug={page.caseSlug!} />;
+    case 'guide':
+      return <LazyPage kind="guide" slug={page.guideSlug} />;
     case 'manage':
       return <LazyPage kind="manage" lang={page.lang} />;
     default:

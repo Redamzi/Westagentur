@@ -58,24 +58,28 @@ const list = (filter) =>
     .join('\n');
 const llms = `# Westagentur
 
-> Westagentur aus Hamm (NRW) entwickelt Websites, KI-Automatisierungen und KI-Telefonassistenten für kleine und mittlere Unternehmen in Deutschland. Inhaber: Argjend Krasniqi. Alle Lösungen werden selbst entwickelt, ohne Baukasten.
+> Westagentur entwickelt bundesweit Websites, KI-Automatisierungen und KI-Telefonassistenten für kleine und mittlere Unternehmen in Deutschland. Inhaber: Argjend Krasniqi. Alle Lösungen werden selbst entwickelt, ohne Baukasten.
 
 ## Leistungen und Preise
 
-- Webdesign Starter: ab 1.500 € (professioneller Onepager oder kompakte Website)
-- Webdesign Pro: ab 3.200 € (mehrseitige Website mit individuellem Design, SEO-Struktur und Anbindung von Formularen oder Automatisierungen)
-- KI-Automatisierung: individueller Preis nach kostenlosem Prozess-Check
-- KI-Telefonie: KI-Assistent, der Anrufe annimmt, Fragen beantwortet und Termine bucht; Preis individuell
+- Webdesign Starter: ab 759 € (professioneller Onepager oder kompakte Website)
+- Webdesign Pro: ab 1.329 € (mehrseitige Website mit individuellem Design, SEO-Struktur und Anbindung von Formularen oder Automatisierungen)
+- KI-Automatisierung: Aufbau ab 1.890 € einmalig, Betrieb ab 95 € im Monat; konkretes Angebot nach kostenlosem Prozess-Check
+- KI-Telefonie: KI-Assistent, der Anrufe annimmt, Fragen beantwortet und Termine bucht; Einrichtung ab 1.890 € einmalig, Betrieb ab 65 € im Monat
 - Erstgespräch: kostenlos, 30 Minuten per Telefon, online buchbar
 
 ## Kontakt
 
 - Anfragen über das Kontaktformular auf ${SITE_URL}/ oder per Online-Terminbuchung: ${abs('/termin')}
-- Standort: Hamm, Nordrhein-Westfalen, Deutschland
+- Standort: Hamm, Nordrhein-Westfalen, Deutschland; tätig bundesweit
 
 ## Seiten (Deutsch)
 
-${list((p) => p.lang === 'de' && p.kind !== 'legal')}
+${list((p) => p.lang === 'de' && p.kind !== 'legal' && p.kind !== 'guide')}
+
+## Ratgeber
+
+${list((p) => p.kind === 'guide')}
 
 ## Pages (English)
 

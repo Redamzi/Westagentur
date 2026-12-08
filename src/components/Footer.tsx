@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from '../i18n';
 import { SERVICES, SERVICE_KEYS } from '../content/services';
 import { legalPath } from '../seo/pages';
+import { GUIDE_INDEX, GUIDE_UI } from '../content/guides';
 import { CONTACT, HOME_PATH, type Lang } from '../seo/site';
 import ProtectedContact from './ProtectedContact';
 import LogoMark from './LogoMark';
@@ -47,6 +48,7 @@ const Footer: React.FC<{ lang: Lang }> = ({ lang }) => {
               ))}
               <li><Link to={`${home}#projekte`} className={linkClass}>{t('nav.referenzen')}</Link></li>
               <li><Link to={`${home}#faq`} className={linkClass}>{t('nav.faq')}</Link></li>
+              {lang === 'de' && <li><Link to={GUIDE_INDEX.path} className={linkClass}>{GUIDE_UI.label}</Link></li>}
             </ul>
           </div>
           <div>
