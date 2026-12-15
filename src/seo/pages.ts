@@ -8,7 +8,7 @@ const LEGAL_TITLES: Record<LegalKey, string> = { imprint: 'Impressum', privacy: 
 import { BOOKING_PATHS, BOOKING_TEXT } from '../content/booking';
 import { CASE_STUDIES } from '../content/caseStudies';
 import { GUIDES, GUIDE_INDEX, GUIDE_UI } from '../content/guides';
-import { CONTACT, HOME_PATH, OG_IMAGE, SITE_NAME, SITE_URL, normalizePath, type Lang } from './site';
+import { CONTACT, HOME_PATH, OG_IMAGE, SITE_NAME, SITE_URL, SOCIAL, normalizePath, type Lang } from './site';
 
 export type PageKind = 'home' | 'service' | 'legal' | 'booking' | 'manage' | 'admin' | 'case' | 'guide' | 'notfound';
 
@@ -48,6 +48,7 @@ const organization = {
     addressCountry: CONTACT.country,
   },
   areaServed: { '@type': 'Country', name: 'Deutschland' },
+  sameAs: SOCIAL.map((s) => s.href),
 };
 
 const website = {

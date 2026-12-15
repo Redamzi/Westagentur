@@ -21,6 +21,12 @@ export const CONTACT = {
   country: 'DE',
 };
 
+/** Own social media channels: footer links and schema.org sameAs. */
+export const SOCIAL = [
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=100089894805519' },
+  { name: 'Instagram', href: 'https://www.instagram.com/westagenturdigital/' },
+] as const;
+
 export const HOME_PATH: Record<Lang, string> = { de: '/', en: '/en' };
 
 export const langFromPath = (pathname: string): Lang =>

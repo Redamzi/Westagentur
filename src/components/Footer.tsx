@@ -4,9 +4,13 @@ import { useTranslation } from '../i18n';
 import { SERVICES, SERVICE_KEYS } from '../content/services';
 import { legalPath } from '../seo/pages';
 import { GUIDE_INDEX, GUIDE_UI } from '../content/guides';
-import { CONTACT, HOME_PATH, type Lang } from '../seo/site';
+import { Camera, ThumbsUp, type LucideIcon } from 'lucide-react';
+import { CONTACT, HOME_PATH, SOCIAL, type Lang } from '../seo/site';
 import ProtectedContact from './ProtectedContact';
 import LogoMark from './LogoMark';
+
+/** Generic icons instead of brand logos, as on direktverteilung.com; the channel name is the label. */
+const SOCIAL_ICONS: Record<(typeof SOCIAL)[number]['name'], LucideIcon> = { Facebook: ThumbsUp, Instagram: Camera };
 
 const linkClass = 'inline-block py-2.5 text-muted hover:text-accent font-sans transition-colors';
 
@@ -33,6 +37,26 @@ const Footer: React.FC<{ lang: Lang }> = ({ lang }) => {
               <br />
               <ProtectedContact kind="email" lang={lang} className="text-muted hover:text-accent transition-colors" />
             </address>
+            <ul className="flex items-center gap-2 mb-8" aria-label={lang === 'de' ? 'Unsere Kanäle' : 'Our channels'}>
+              {SOCIAL.map(({ name, href }) => {
+                const Icon = SOCIAL_ICONS[name];
+                const label = lang === 'de' ? `Westagentur auf ${name} (öffnet in neuem Tab)` : `Westagentur on ${name} (opens in new tab)`;
+                return (
+                  <li key={name}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={name}
+                      aria-label={label}
+                      className="w-11 h-11 flex items-center justify-center bg-background border border-border text-muted hover:text-accent hover:border-accent focus-visible:text-accent transition-colors"
+                    >
+                      <Icon className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
             <div className="flex flex-wrap gap-3 items-center">
                <span className="px-3 py-1 bg-background border border-border text-xs font-display uppercase tracking-widest text-muted">SSL Secured</span>
                <span className="px-3 py-1 bg-background border border-border text-xs font-display uppercase tracking-widest text-muted">{t('footer.made_in')}</span>
