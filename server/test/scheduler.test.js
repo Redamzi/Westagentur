@@ -67,13 +67,27 @@ test('offer follow-ups after 2 and 7 days, stop when status changes', async () =
 test('daily digest once per day after the configured hour', async () => {
   const { db, sent, scheduler, setNow } = setup('2026-10-12T04:00:00Z'); // 06:00 Berlin
   db.insertLead({ name: 'Neu', email: 'n@example.de' });
+  insertBooking(db, { start: '2026-10-12T12:00:00.000Z', created: '2026-10-01T00:00:00.000Z' }); // 14:00 Berlin today
   await scheduler.digest();
   assert.equal(sent.length, 0);
   setNow('2026-10-12T05:30:00Z'); // 07:30 Berlin
   await scheduler.digest();
   await scheduler.digest();
   assert.equal(sent.length, 1);
-  assert.match(sent[0].subject, /1 offene Anfragen/);
+  assert.match(sent[0].subject, /1 Termine, 1 offene Anfragen/);
+});
+
+test('no daily digest on days without appointments, even with open enquiries', async () => {
+  const { db, sent, scheduler, setNow } = setup('2026-10-12T05:30:00Z'); // 07:30 Berlin
+  db.insertLead({ name: 'Alt', email: 'a@example.de' });
+  // An appointment on another day does not count.
+  insertBooking(db, { start: '2026-10-13T12:00:00.000Z', created: '2026-10-01T00:00:00.000Z' });
+  await scheduler.digest();
+  assert.equal(sent.length, 0);
+  setNow('2026-10-13T05:30:00Z'); // next day 07:30 Berlin, appointment today
+  await scheduler.digest();
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].subject, /^Tagesübersicht: 1 Termine/);
 });
 
 test('deletes enquiries without an order after 12 months, keeps orders', async () => {

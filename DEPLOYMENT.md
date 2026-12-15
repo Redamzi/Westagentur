@@ -79,7 +79,7 @@ Automatisch (alle 5 Minuten geprüft):
 - Terminerinnerung 24 h vorher an den Kunden
 - Nachfass-Mails 2 und 7 Tage nachdem eine Anfrage auf „Angebot gesendet“ gesetzt wurde
 - Bewertungsanfrage, wenn eine Anfrage auf „Abgeschlossen“ gesetzt wird (nur mit `GOOGLE_REVIEW_URL`)
-- Tagesübersicht um 7 Uhr an `MAIL_TO` (Termine heute, unbearbeitete Anfragen)
+- Tagesübersicht um 7 Uhr an `MAIL_TO`, nur an Tagen mit Termin (Termine heute, unbearbeitete Anfragen). Neue Anfragen und Buchungen werden sofort gemeldet.
 
 ### Vapi einrichten (KI-Telefonie)
 1. Im Vapi-Dashboard beim Assistenten unter **Server URL** `https://westagentur.de/api/vapi` eintragen

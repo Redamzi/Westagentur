@@ -9,7 +9,8 @@ const RETENTION_DAYS = 365;
  * Recurring automations, run every few minutes:
  * - appointment reminders 24 h before
  * - follow-ups 2 and 7 days after an offer was sent (status "offer")
- * - daily digest for the owner (today's appointments, unprocessed enquiries)
+ * - daily digest for the owner, only on days with appointments (today's appointments plus
+ *   unprocessed enquiries); new enquiries and bookings are already mailed when they arrive
  * - removal of expired admin sessions
  */
 export const createScheduler = ({ db, mailer, services, config, logger = console, now = () => new Date() }) => {
@@ -53,10 +54,11 @@ export const createScheduler = ({ db, mailer, services, config, logger = console
     const appointments = db.raw
       .prepare("SELECT * FROM bookings WHERE status = 'confirmed' AND start_utc >= ? AND start_utc < ? ORDER BY start_utc")
       .all(dayStart, dayEnd);
-    const openLeads = db.raw.prepare("SELECT * FROM leads WHERE status = 'new' ORDER BY created_at").all();
 
     db.saveSettings({ lastDigest: today });
-    if (!appointments.length && !openLeads.length) return;
+    // No appointment today: no mail. Open enquiries alone would repeat the same mail every day.
+    if (!appointments.length) return;
+    const openLeads = db.raw.prepare("SELECT * FROM leads WHERE status = 'new' ORDER BY created_at").all();
     await mailer.send({
       to: mailer.owner,
       ...ownerDigest({ appointments, openLeads, tz: timezone, adminUrl: `${config.publicUrl}/admin` }),
