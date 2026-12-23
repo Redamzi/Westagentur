@@ -91,6 +91,10 @@ const Footer: React.FC<{ lang: Lang }> = ({ lang }) => {
           <p className="text-muted font-display text-sm tracking-wide">
             © {new Date().getFullYear()} Westagentur. {t('footer.rights')}
           </p>
+          {/* Interner Bereich: eigene Anwendung unter /akquise, deshalb kein Router-Link. */}
+          <a href="/akquise" rel="nofollow" className="text-muted hover:text-accent font-display text-sm tracking-wide py-2.5 transition-colors">
+            Akquise
+          </a>
         </div>
       </div>
     </footer>
