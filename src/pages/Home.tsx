@@ -1,6 +1,5 @@
 import React from 'react';
 import Hero from '../sections/Hero';
-import AIAssistant from '../sections/AIAssistant';
 import Services from '../sections/Services';
 import About from '../sections/About';
 import Projects from '../sections/Projects';
@@ -10,7 +9,6 @@ import FAQ from '../sections/FAQ';
 const Home = () => (
   <>
     <Hero />
-    <AIAssistant />
     <Services />
     <About />
     <Projects />

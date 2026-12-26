@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Plus } from 'lucide-react';
-import AIAssistant from '../sections/AIAssistant';
+import { openToni } from '../components/toni/ToniLauncher';
 import { SERVICES, SERVICE_UI, type ServiceKey } from '../content/services';
 import { HOME_PATH, type Lang } from '../seo/site';
 import { BOOKING_PATHS } from '../content/booking';
@@ -42,9 +42,9 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
               {ui.cta} <ArrowRight className="w-5 h-5" />
             </Link>
             {s.demo && (
-              <a href="#ki-assistent" className="btn-ghost w-full sm:w-auto">
+              <button type="button" onClick={openToni} className="btn-ghost w-full sm:w-auto">
                 {ui.demo}
-              </a>
+              </button>
             )}
             {s.link && (
               <a href={s.link.href} target="_blank" rel="noopener noreferrer" className="btn-ghost w-full sm:w-auto">
@@ -95,8 +95,6 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
         </div>
       </section>
 
-      {s.demo && <AIAssistant />}
-
       {serviceKey === 'automation' && (
         <section className="section-padding bg-background border-b border-border">
           <div className="container mx-auto px-6">
@@ -105,7 +103,7 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
               <h2 className="text-2xl md:text-4xl font-display font-bold text-primary mb-4 max-w-3xl leading-tight">
                 {lang === 'de' ? 'Aus einem Arbeitstag Disposition werden wenige Minuten Kontrolle' : 'A full working day of dispatch becomes a few minutes of review'}
               </h2>
-              <p className="text-muted text-lg max-w-3xl leading-relaxed mb-8">{CASE_STUDIES[0].teaser}</p>
+              <p className="text-muted text-lg max-w-3xl leading-relaxed mb-8">{lang === 'de' ? CASE_STUDIES[0].teaser : 'A portal detects orders on its own, checks the documents and gives agencies, drivers and depots exactly their part. A full working day of dispatch becomes a few minutes of review.'}</p>
               <span className="inline-flex items-center gap-2 font-display font-medium text-accent">
                 {CASE_UI[lang].read} <ArrowRight aria-hidden="true" className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </span>

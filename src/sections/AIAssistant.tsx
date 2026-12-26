@@ -1,10 +1,10 @@
 import React, { useCallback, useState, useEffect, useRef, Suspense, lazy } from 'react';
 import type VapiClient from '@vapi-ai/web';
 import { Link } from 'react-router-dom';
-import { Loader2, MessageSquare, Mic, Phone, PhoneOff } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { Loader2, MessageSquare, Mic, Phone, PhoneOff, X } from 'lucide-react';
 import { legalPath } from '../seo/pages';
 import { useTranslation } from '../i18n';
-import SectionLabel from '../components/SectionLabel';
 import { useToniChat } from '../components/toni/useToniChat';
 
 // Chat UI is loaded when a visitor switches to "Schreiben" – not with the page.
@@ -29,7 +29,8 @@ const useMedia = (query: string) => {
   return matches;
 };
 
-const AIAssistant = () => {
+/** Toni as a dialog: opened by the floating button (see ToniLauncher), loaded only on demand. */
+const AIAssistant = ({ onClose }: { onClose: () => void }) => {
   const [status, setStatus] = useState<'idle' | 'connecting' | 'connected' | 'error' | 'finished'>('idle');
   const [volume, setVolume] = useState(0);
   const vapiRef = useRef<VapiClient | null>(null);
@@ -52,11 +53,6 @@ const AIAssistant = () => {
     setChatOpen(false);
     setMode('call');
   }, []);
-
-  const askExample = (example: string) => {
-    openChat();
-    chat.send(example.replace(/[„“”"]/g, ''));
-  };
 
   // The Vapi SDK is large, so it is only loaded when a call is started.
   const getVapi = async () => {
@@ -229,62 +225,53 @@ const AIAssistant = () => {
     </>
   );
 
-  return (
-    <section
-      id="ki-assistent"
-      className="section-dark relative section-padding scroll-mt-16 bg-background border-b border-border overflow-hidden"
-    >
-      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] rounded-full bg-accent/10 blur-[140px] pointer-events-none" />
+  // Lock the page behind the dialog and close with Escape (the full-screen chat handles its own Escape).
+  useEffect(() => {
+    const html = document.documentElement;
+    const previous = html.style.overflow;
+    html.style.overflow = 'hidden';
+    return () => {
+      html.style.overflow = previous;
+    };
+  }, []);
+  useEffect(() => {
+    if (chatOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [chatOpen, onClose]);
 
-      <div className="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        <div>
-          <SectionLabel>{de ? 'Live-Demo' : 'Live demo'}</SectionLabel>
-          <h2
-            className="heading-xl text-primary mb-6"
-          >
-            {de ? 'Sprechen Sie mit ' : 'Talk to '}
-            <span className="text-accent italic font-normal">Toni</span>
-          </h2>
-          <p className="text-muted text-lg md:text-xl max-w-xl leading-relaxed mb-8">
-            {de
-              ? 'Toni ist unser KI-Telefonassistent. Er beantwortet Fragen, kennt unsere Leistungen und vereinbart Termine – genau so könnte er auch für Ihr Unternehmen ans Telefon gehen.'
-              : 'Toni is our AI phone assistant. He answers questions, knows our services and books appointments – just like he could answer the phone for your business.'}
-          </p>
-          <p className="text-sm font-display font-bold uppercase tracking-widest text-muted mb-3">
-            {de ? 'Probieren Sie zum Beispiel' : 'For example, try'}
-          </p>
-          <ul className="flex flex-wrap gap-2">
-            {EXAMPLES.map((example) => (
-              <li key={example}>
-                <button
-                  type="button"
-                  onClick={() => askExample(example)}
-                  disabled={sending}
-                  className="px-4 py-2 border border-border text-primary text-sm hover:border-accent hover:text-accent transition-colors"
-                >
-                  {example}
-                </button>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm text-muted">
-            {de ? 'Antippen, um die Frage im Chat zu stellen – oder einfach anrufen.' : 'Tap to ask in the chat – or simply call.'}
-          </p>
-        </div>
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => dialogRef.current?.focus(), []);
 
-        <div
-          className="w-full max-w-md mx-auto lg:ml-auto bg-surface border border-border p-6 md:p-8 shadow-2xl shadow-black"
+  return createPortal(
+    <div className="section-dark fixed inset-0 z-[55] flex items-center justify-center p-4">
+      <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-black/70" />
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={de ? 'KI-Assistent Toni' : 'AI assistant Toni'}
+        tabIndex={-1}
+        className="reveal-in relative w-full max-w-md max-h-full overflow-y-auto bg-surface border border-border p-6 md:p-8 shadow-2xl shadow-black outline-none"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={de ? 'Schließen' : 'Close'}
+          className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center text-muted hover:text-primary transition-colors"
         >
-          {renderCard(false)}
-        </div>
+          <X aria-hidden="true" className="w-5 h-5" />
+        </button>
+        {renderCard(false)}
       </div>
       {chatOpen && (
         <Suspense fallback={null}>
           <ChatOverlay chat={chat} examples={EXAMPLES} open onClose={closeChat} />
         </Suspense>
       )}
-    </section>
+    </div>,
+    document.body
   );
 };
 

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useTranslation } from './i18n';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ToniLauncher from './components/toni/ToniLauncher';
 import CTA from './sections/CTA';
 import Home from './pages/Home';
 import { LazyPage } from './pages/lazyPages';
@@ -92,6 +93,7 @@ function App() {
       </main>
       {showCta && <CTA page={page} />}
       <Footer lang={page.lang} />
+      <ToniLauncher lang={page.lang} />
     </div>
   );
 }

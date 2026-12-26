@@ -45,7 +45,7 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
       }`}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
-        <Link to={home} aria-label="Westagentur – Startseite" className="text-2xl font-display font-bold tracking-tight text-primary flex items-center gap-3 min-h-[44px]">
+        <Link to={home} aria-label={lang === 'en' ? 'Westagentur – home' : 'Westagentur – Startseite'} className="text-2xl font-display font-bold tracking-tight text-primary flex items-center gap-3 min-h-[44px]">
           <LogoMark className="w-9 h-9" />
           <span>WEST<span className="text-accent italic font-normal">AGENTUR</span></span>
         </Link>

@@ -66,7 +66,7 @@ const Projects = () => {
                 <div>
                   <h3 className="text-xl xl:text-2xl font-display font-semibold text-primary mb-2">{project.name}</h3>
                   <p className="text-muted">{project.desc}</p>
-                  <span className="sr-only"> – {t('projects.visit')} (öffnet in neuem Tab)</span>
+                  <span className="sr-only"> – {t('projects.visit')} ({lang === 'en' ? 'opens in a new tab' : 'öffnet in neuem Tab'})</span>
                 </div>
               </a>
             </li>

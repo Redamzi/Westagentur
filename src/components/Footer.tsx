@@ -23,7 +23,7 @@ const Footer: React.FC<{ lang: Lang }> = ({ lang }) => {
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 mb-12 md:mb-16">
           <div className="col-span-1 md:col-span-2">
-            <Link to={home} aria-label="Westagentur – Startseite" className="text-3xl font-display font-bold tracking-tight text-primary mb-6 inline-flex items-center gap-3 py-1">
+            <Link to={home} aria-label={lang === 'en' ? 'Westagentur – home' : 'Westagentur – Startseite'} className="text-3xl font-display font-bold tracking-tight text-primary mb-6 inline-flex items-center gap-3 py-1">
               <LogoMark className="w-10 h-10" />
               <span>WEST<span className="text-accent italic font-normal">AGENTUR</span></span>
             </Link>
