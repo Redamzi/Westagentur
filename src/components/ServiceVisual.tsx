@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bot, CalendarCheck, Check, Minus, PhoneIncoming, TrendingUp } from 'lucide-react';
+import { Bot, CalendarCheck, PhoneIncoming } from 'lucide-react';
 import type { ServiceKey } from '../content/services';
 import type { Lang } from '../seo/site';
 import { FlowFigure } from '../sections/Hero';
@@ -30,7 +30,6 @@ const TEXT = {
   de: {
     web: ['Bildschirmfoto der Website DPF-Reinigung-Engels.de', 'Bildschirmfoto der Website Geokos-Prospektverteilung.de'],
     callTitle: 'So klingt ein Anruf',
-    reportTitle: 'So sieht ein Bericht aus',
     example: 'Beispiel',
     call: [
       ['bot', 'Guten Tag, hier ist der KI-Assistent der Firma Muster. Wie kann ich Ihnen helfen?'],
@@ -39,17 +38,10 @@ const TEXT = {
       ['caller', 'Ja, das passt.'],
     ],
     callResult: 'Termin eingetragen · Zusammenfassung per E-Mail',
-    google: 'Google-Plätze',
-    place: 'Platz',
-    ai: 'Empfehlen KI-Assistenten Sie?',
-    keywords: [['maler musterstadt', 4, '+2'], ['fassade streichen musterstadt', 7, '+5'], ['malerbetrieb in der nähe', 12, '±0']],
-    yes: 'ja',
-    no: 'noch nicht',
   },
   en: {
     web: ['Screenshot of the website DPF-Reinigung-Engels.de', 'Screenshot of the website Geokos-Prospektverteilung.de'],
     callTitle: 'What a call sounds like',
-    reportTitle: 'What a report looks like',
     example: 'Example',
     call: [
       ['bot', 'Hello, this is the AI assistant of Sample Ltd. How can I help you?'],
@@ -58,16 +50,9 @@ const TEXT = {
       ['caller', 'Yes, that works.'],
     ],
     callResult: 'Appointment booked · summary by email',
-    google: 'Google positions',
-    place: 'Position',
-    ai: 'Do AI assistants recommend you?',
-    keywords: [['painter sampletown', 4, '+2'], ['house painting sampletown', 7, '+5'], ['painter near me', 12, '±0']],
-    yes: 'yes',
-    no: 'not yet',
   },
 } as const;
 
-const AI_NAMES: [string, boolean][] = [['ChatGPT', true], ['Gemini', true], ['Claude', false], ['Perplexity', true]];
 
 /** What the service delivers, shown next to the headline of its page. */
 const ServiceVisual: React.FC<{ serviceKey: ServiceKey; lang: Lang }> = ({ serviceKey, lang }) => {
@@ -105,37 +90,7 @@ const ServiceVisual: React.FC<{ serviceKey: ServiceKey; lang: Lang }> = ({ servi
     );
   }
 
-  return (
-    <Panel title={t.reportTitle} note={t.example}>
-      <p className="text-xs font-display uppercase tracking-[0.2em] text-muted mb-3">{t.google}</p>
-      <ul className="mb-6">
-        {t.keywords.map(([keyword, place, change]) => (
-          <li key={keyword} className="flex items-center justify-between gap-4 py-2.5 border-b border-border last:border-b-0">
-            <span className="text-sm text-primary min-w-0 truncate">{keyword}</span>
-            <span className="shrink-0 flex items-center gap-3 text-sm tabular-nums">
-              <span className="font-display font-semibold text-primary">{t.place} {place}</span>
-              <span className={`inline-flex items-center gap-1 w-12 ${change.startsWith('+') ? 'text-accent' : 'text-muted'}`}>
-                {change.startsWith('+') ? <TrendingUp aria-hidden="true" className="w-3.5 h-3.5" /> : <Minus aria-hidden="true" className="w-3.5 h-3.5" />}
-                {change}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="text-xs font-display uppercase tracking-[0.2em] text-muted mb-3">{t.ai}</p>
-      <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2">
-        {AI_NAMES.map(([name, recommends]) => (
-          <li key={name} className="flex items-center justify-between gap-2 px-3 py-2.5 border border-border bg-background text-sm">
-            <span className="text-primary">{name}</span>
-            <span className={`inline-flex items-center gap-1 whitespace-nowrap ${recommends ? 'text-accent' : 'text-muted'}`}>
-              {recommends && <Check aria-hidden="true" className="w-3.5 h-3.5" />}
-              {recommends ? t.yes : t.no}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </Panel>
-  );
+  return null;
 };
 
 export default ServiceVisual;

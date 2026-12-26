@@ -8,6 +8,7 @@ import { BOOKING_PATHS } from '../content/booking';
 import { CASE_STUDIES_BY_LANG, CASE_UI } from '../content/caseStudies';
 import SectionLabel from '../components/SectionLabel';
 import ServiceVisual from '../components/ServiceVisual';
+import { VisibilityFeatures, VisibilityHero } from '../components/VisibilitySections';
 
 interface ServicePageProps {
   serviceKey: ServiceKey;
@@ -17,10 +18,13 @@ interface ServicePageProps {
 const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
   const s = SERVICES[lang][serviceKey];
   const ui = SERVICE_UI[lang];
+  // The visibility page has its own centered hero and feature rows.
+  const wide = serviceKey === 'visibility';
 
   return (
     <>
       {/* Hero */}
+      {wide ? <VisibilityHero lang={lang} /> : (
       <section className="section-dark relative bg-background border-b border-border overflow-hidden pt-28 md:pt-40 pb-16 md:pb-24">
         <div className="absolute inset-0 grid-bg opacity-40" />
         <div className="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-12 lg:gap-16 items-center">
@@ -57,8 +61,10 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
           <ServiceVisual serviceKey={serviceKey} lang={lang} />
         </div>
       </section>
+      )}
 
       {/* Benefits */}
+      {wide ? <VisibilityFeatures lang={lang} /> : (
       <section className="section-padding bg-background border-b border-border">
         <div className="container mx-auto px-6">
           <h2 className="heading-section mb-12 md:mb-16">{ui.benefits}</h2>
@@ -75,6 +81,7 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
           </div>
         </div>
       </section>
+      )}
 
       {/* Pricing */}
       <section className="section-padding bg-surface border-b border-border">
@@ -87,7 +94,7 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
                 <p className="text-4xl md:text-5xl font-display font-bold text-accent mt-3 mb-5 leading-tight">{s.example.value}</p>
                 <p className="text-muted leading-relaxed mb-8">{s.example.desc}</p>
                 {s.link && (
-                  <a href={s.link.href} target="_blank" rel="noopener noreferrer" className="btn-primary w-full sm:w-auto">
+                  <a href={s.link.href} target="_blank" rel="noopener noreferrer" className="btn-primary px-6 w-full sm:w-auto">
                     {s.link.label} <ArrowRight aria-hidden="true" className="w-5 h-5" />
                   </a>
                 )}
