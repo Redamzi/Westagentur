@@ -11,6 +11,8 @@ interface ProjectItem {
   desc: string;
   url: string;
   tag: string;
+  /** Screenshot of the site (756 × 400). */
+  img: string;
 }
 
 const Projects = () => {
@@ -42,6 +44,15 @@ const Projects = () => {
               <SectionLabel>{item.label}</SectionLabel>
               <h3 className="text-2xl md:text-3xl font-display font-bold text-primary mb-4 leading-tight">{item.title}</h3>
               <p className="text-muted text-lg leading-relaxed mb-8">{item.desc}</p>
+              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 border-t border-border pt-6 mb-8">
+                {CASE_STUDIES_BY_LANG[lang].find((c) => c.slug === item.slug)!.highlights.map((h) => (
+                  <div key={h.label} className="flex sm:block items-baseline gap-3">
+                    <dt className="sr-only">{h.label}</dt>
+                    <dd className="shrink-0 w-28 sm:w-auto font-display font-bold text-xl md:text-2xl text-accent">{h.value}</dd>
+                    <dd className="text-sm text-muted sm:mt-1 leading-snug">{h.label}</dd>
+                  </div>
+                ))}
+              </dl>
               <span className="mt-auto inline-flex items-center gap-2 font-display font-medium text-accent">
                 {item.cta}
                 <ArrowRight aria-hidden="true" className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -50,36 +61,47 @@ const Projects = () => {
           ))}
         </div>
 
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
           {items.map((project) => (
             <li key={project.name} className="bg-surface">
               <a
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group card-swiss h-full flex flex-col justify-between gap-8 md:min-h-[220px]"
+                className="group flex flex-col h-full hover:bg-background transition-colors duration-300"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <span className="text-accent font-display text-xs font-bold tracking-widest uppercase">{project.tag}</span>
-                  <ArrowUpRight aria-hidden="true" className="w-5 h-5 text-muted group-hover:text-accent transition-colors" />
+                <div className="overflow-hidden border-b border-border bg-background">
+                  <img
+                    src={project.img}
+                    alt={lang === 'en' ? `Screenshot of the website ${project.name}` : `Bildschirmfoto der Website ${project.name}`}
+                    width={756}
+                    height={400}
+                    loading="lazy"
+                    decoding="async"
+                    className="block w-full h-auto motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out group-hover:scale-[1.03]"
+                  />
                 </div>
-                <div>
-                  <h3 className="text-xl xl:text-2xl font-display font-semibold text-primary mb-2">{project.name}</h3>
+                <div className="flex flex-col flex-1 p-6 md:p-8">
+                  <div className="flex items-start justify-between gap-4 mb-4">
+                    <span className="text-accent font-display text-xs font-bold tracking-widest uppercase">{project.tag}</span>
+                    <ArrowUpRight aria-hidden="true" className="w-5 h-5 shrink-0 text-muted group-hover:text-accent transition-colors" />
+                  </div>
+                  <h3 className="text-xl xl:text-2xl font-display font-semibold text-primary mb-2 break-words">{project.name}</h3>
                   <p className="text-muted">{project.desc}</p>
                   <span className="sr-only"> – {t('projects.visit')} ({lang === 'en' ? 'opens in a new tab' : 'öffnet in neuem Tab'})</span>
                 </div>
               </a>
             </li>
           ))}
-          <li className="section-dark bg-background">
-            <Link to={BOOKING_PATHS[lang].book} className="group h-full p-8 flex flex-col justify-between gap-8 md:min-h-[220px]">
-              <span className="text-accent font-display text-xs font-bold tracking-widest uppercase">{t('projects.next.tag')}</span>
+          <li className="section-dark bg-background md:col-span-2 lg:col-span-3">
+            <Link to={BOOKING_PATHS[lang].book} className="group p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
-                <h3 className="text-xl md:text-2xl font-display font-semibold text-primary mb-2">{t('projects.next.title')}</h3>
-                <span className="inline-flex items-center gap-2 text-accent font-display">
-                  {t('projects.next.cta')} <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </span>
+                <span className="text-accent font-display text-xs font-bold tracking-widest uppercase">{t('projects.next.tag')}</span>
+                <h3 className="text-2xl md:text-3xl font-display font-semibold text-primary mt-3">{t('projects.next.title')}</h3>
               </div>
+              <span className="inline-flex items-center gap-2 text-accent font-display font-medium text-lg">
+                {t('projects.next.cta')} <ArrowRight aria-hidden="true" className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </span>
             </Link>
           </li>
         </ul>

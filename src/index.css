@@ -65,7 +65,8 @@
   }
 
   .heading-section {
-    @apply text-3xl md:text-5xl font-display font-bold text-primary uppercase;
+    @apply text-3xl md:text-5xl font-display font-bold text-primary;
+    text-wrap: balance;
     hyphens: auto;
     overflow-wrap: break-word;
   }

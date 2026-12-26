@@ -32,7 +32,6 @@ const FLOW_TEXT = {
 const Hero = () => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'en' ? 'en' : 'de';
-  const pills = t('hero.pills', { returnObjects: true });
   const flow = FLOW_TEXT[lang];
 
   // Custom Highlight logic to make specific words italic and colored
@@ -58,14 +57,6 @@ const Hero = () => {
       <div className="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] items-center gap-12 xl:gap-20">
         {/* Text stays visible right away (no entry animation) – it is what Google measures first. */}
         <div className="min-w-0">
-          <div className="flex flex-wrap gap-2 md:gap-3 mb-8 md:mb-10">
-            {pills.map((pill, index) => (
-              <span key={index} className="px-3 py-1.5 border border-border text-xs font-display text-muted uppercase tracking-widest">
-                {pill}
-              </span>
-            ))}
-          </div>
-
           <h1 className="heading-xl lg:!text-[clamp(3rem,5.2vw,4.75rem)] text-primary mb-8">
             {renderHighlightedText(h1Text)}
           </h1>

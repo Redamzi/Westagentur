@@ -9,13 +9,6 @@
   "hero": {
     "h1": "Webdesign & KI-Automatisierung für den Mittelstand",
     "subheadline": "Wir bauen keine Standard-Webseiten. Wir entwickeln leistungsstarke, moderne digitale Lösungen, die echte Kunden bringen, Prozesse automatisieren und Ihr Unternehmen nachhaltig voranbringen.",
-    "pills": [
-      "Performance Websites",
-      "KI-Telefonie",
-      "Lead-Automatisierung",
-      "SEO-Optimierung",
-      "Online-Shops"
-    ],
     "cta_primary": "Jetzt Beratungsgespräch buchen",
     "cta_secondary": "Projekte ansehen",
     "trust": "100% deutsche Server • Persönliche Betreuung • Transparente Preise ohne versteckte Kosten"
@@ -70,52 +63,52 @@
         "name": "Westagentur.de",
         "desc": "Unsere eigene Website – mit Terminbuchung, KI-Telefonie und Automatisierung",
         "url": "https://westagentur.de",
-        "tag": "Webdesign & KI"
+        "tag": "Webdesign & KI",
+        "img": "/projects/westagentur.webp"
       },
       {
         "name": "DPF-Reinigung-Engels.de",
         "desc": "Website für Dieselpartikelfilter-Reinigung mit Online-Beauftragung zum Festpreis",
         "url": "https://dpf-reinigung-engels.de/",
-        "tag": "Webdesign"
+        "tag": "Webdesign",
+        "img": "/projects/dpf-reinigung-engels.webp"
       },
       {
         "name": "Direktverteilung.com",
         "desc": "Moderne Plattform für Flyer- und Prospektverteilung",
         "url": "https://direktverteilung.com",
-        "tag": "Plattform"
+        "tag": "Plattform",
+        "img": "/projects/direktverteilung.webp"
       },
       {
         "name": "Geokos-Prospektverteilung.de",
         "desc": "Website für Prospekt- und Flyerverteilung",
         "url": "https://geokos-prospektverteilung.de",
-        "tag": "Webdesign"
+        "tag": "Webdesign",
+        "img": "/projects/geokos.webp"
       },
       {
         "name": "Mani-Invest.de",
         "desc": "Unternehmenswebsite",
-        "url": "http://mani-invest.de",
-        "tag": "Webdesign"
+        "url": "https://mani-invest.de",
+        "tag": "Webdesign",
+        "img": "/projects/mani-invest.webp"
       },
       {
         "name": "KIWerbeplaner.de",
         "desc": "Web-Anwendung für KI-gestützte Werbeplanung",
         "url": "https://kiwerbeplaner.de",
-        "tag": "Web-App & KI"
-      },
-      {
-        "name": "Engels-Autotuning.de",
-        "desc": "Website für Fahrzeugtuning",
-        "url": "https://engels-autotuning.de",
-        "tag": "Webdesign"
+        "tag": "Web-App & KI",
+        "img": "/projects/kiwerbeplaner.webp"
       }
     ],
     "featured": [
       {
         "slug": "mani-werbedienste",
-          "label": "Fallstudie KI-Automatisierung",
-          "title": "Mani Werbedienste GmbH: Disposition für ~1.000 Verteilbezirke automatisiert",
-          "desc": "Ein Portal erkennt Aufträge selbständig, prüft die Unterlagen und liefert Agenturen, Fahrern und Depots genau ihren Teil. Aus einem Arbeitstag Disposition werden wenige Minuten Kontrolle.",
-          "cta": "Fallstudie lesen"
+        "label": "Fallstudie KI-Automatisierung",
+        "title": "Mani Werbedienste GmbH: Disposition für ~1.000 Verteilbezirke automatisiert",
+        "desc": "Ein Portal erkennt Aufträge selbständig, prüft die Unterlagen und liefert Agenturen, Fahrern und Depots genau ihren Teil. Aus einem Arbeitstag Disposition werden wenige Minuten Kontrolle.",
+        "cta": "Fallstudie lesen"
       },
       {
         "slug": "direktverteilung",

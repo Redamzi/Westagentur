@@ -9,13 +9,6 @@
   "hero": {
     "h1": "Web Design & AI Automation for SME",
     "subheadline": "We don't build standard websites. We develop powerful, modern digital solutions that bring real customers, automate processes and sustainably advance your business.",
-    "pills": [
-      "Performance Websites",
-      "AI Telephony",
-      "Lead Automation",
-      "SEO Optimization",
-      "Online Shops"
-    ],
     "cta_primary": "Book a consultation now",
     "cta_secondary": "View projects",
     "trust": "100% German servers • Personal support • Transparent pricing without hidden costs"
@@ -70,52 +63,52 @@
         "name": "Westagentur.de",
         "desc": "Our own website – with appointment booking, AI telephony and automation",
         "url": "https://westagentur.de",
-        "tag": "Web design & AI"
+        "tag": "Web design & AI",
+        "img": "/projects/westagentur.webp"
       },
       {
         "name": "DPF-Reinigung-Engels.de",
         "desc": "Website for diesel particulate filter cleaning with fixed-price online ordering",
         "url": "https://dpf-reinigung-engels.de/",
-        "tag": "Web design"
+        "tag": "Web design",
+        "img": "/projects/dpf-reinigung-engels.webp"
       },
       {
         "name": "Direktverteilung.com",
         "desc": "Modern platform for flyer and brochure distribution",
         "url": "https://direktverteilung.com",
-        "tag": "Platform"
+        "tag": "Platform",
+        "img": "/projects/direktverteilung.webp"
       },
       {
         "name": "Geokos-Prospektverteilung.de",
         "desc": "Website for brochure and flyer distribution",
         "url": "https://geokos-prospektverteilung.de",
-        "tag": "Web design"
+        "tag": "Web design",
+        "img": "/projects/geokos.webp"
       },
       {
         "name": "Mani-Invest.de",
         "desc": "Company website",
-        "url": "http://mani-invest.de",
-        "tag": "Web design"
+        "url": "https://mani-invest.de",
+        "tag": "Web design",
+        "img": "/projects/mani-invest.webp"
       },
       {
         "name": "KIWerbeplaner.de",
         "desc": "Web application for AI-assisted advertising planning",
         "url": "https://kiwerbeplaner.de",
-        "tag": "Web app & AI"
-      },
-      {
-        "name": "Engels-Autotuning.de",
-        "desc": "Website for vehicle tuning",
-        "url": "https://engels-autotuning.de",
-        "tag": "Web design"
+        "tag": "Web app & AI",
+        "img": "/projects/kiwerbeplaner.webp"
       }
     ],
     "featured": [
       {
         "slug": "mani-werbedienste",
-          "label": "Case study AI automation",
-          "title": "Mani Werbedienste GmbH: dispatch for ~1,000 distribution districts automated",
-          "desc": "A portal detects orders on its own, checks the documents and gives agencies, drivers and depots exactly their part. A full working day of dispatch becomes a few minutes of review.",
-          "cta": "Read case study"
+        "label": "Case study AI automation",
+        "title": "Mani Werbedienste GmbH: dispatch for ~1,000 distribution districts automated",
+        "desc": "A portal detects orders on its own, checks the documents and gives agencies, drivers and depots exactly their part. A full working day of dispatch becomes a few minutes of review.",
+        "cta": "Read case study"
       },
       {
         "slug": "direktverteilung",
