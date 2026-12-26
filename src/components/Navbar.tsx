@@ -22,14 +22,14 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
       setIsScrolled(window.scrollY > 20);
     };
     handleScroll();
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => setMobileMenuOpen(false), [page.path]);
 
   // Pages without a dark hero always get the solid header.
-  const hasDarkHero = page.kind === 'home' || page.kind === 'service' || page.kind === 'case';
+  const hasDarkHero = page.kind === 'home' || page.kind === 'service' || page.kind === 'case' || page.kind === 'guide';
   const solid = isScrolled || !hasDarkHero;
 
   const navLinks = [
@@ -40,8 +40,8 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        solid ? 'bg-background/90 backdrop-blur-md border-b border-border py-3' : 'section-dark bg-transparent py-5'
+      className={`fixed top-0 left-0 right-0 z-50 py-4 border-b transition-colors duration-300 ${
+        solid ? 'bg-background border-border' : 'section-dark bg-transparent border-transparent'
       }`}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
@@ -104,7 +104,7 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
       {mobileMenuOpen && (
         <nav
           aria-label={lang === 'de' ? 'Mobile Navigation' : 'Mobile navigation'}
-          className="reveal-in absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border p-6 flex flex-col gap-2 lg:hidden"
+          className="reveal-in absolute top-full left-0 right-0 bg-background border-b border-border p-6 flex flex-col gap-2 lg:hidden"
         >
           {navLinks.map((link) => (
             <Link

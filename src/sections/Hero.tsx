@@ -53,7 +53,7 @@ const Hero = () => {
       <div className="absolute inset-0 grid-bg opacity-40" />
 
       {/* Decorative Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] bg-accent/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] h-[90vw] bg-[radial-gradient(closest-side,rgb(var(--c-accent)/0.07),transparent)] pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] items-center gap-12 xl:gap-20">
         {/* Text stays visible right away (no entry animation) – it is what Google measures first. */}
@@ -93,7 +93,7 @@ const Hero = () => {
 
         {/* Workflow illustration (desktop only, so the buttons stay at the top on phones) */}
         <figure role="img" aria-label={flow.label} className="hidden lg:block relative m-0">
-          <div aria-hidden="true" className="relative border border-border bg-surface/80 backdrop-blur-sm p-6 xl:p-7 shadow-2xl shadow-black">
+          <div aria-hidden="true" className="relative border border-border bg-surface p-6 xl:p-7 shadow-2xl shadow-black">
             <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-border">
               <div>
                 <p className="text-xs font-display uppercase tracking-[0.2em] text-muted">{flow.system}</p>

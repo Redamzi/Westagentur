@@ -13,7 +13,7 @@ const CTA: React.FC<{ page: PageDef }> = ({ page }) => {
   return (
     <section id="kontakt" className="section-dark relative section-padding bg-background border-t border-border overflow-hidden scroll-mt-16">
       <div className="absolute inset-0 grid-bg opacity-30" />
-      <div className="absolute top-0 right-0 w-[50vw] h-[50vw] bg-accent/10 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute -top-[20vw] -right-[20vw] w-[80vw] h-[80vw] bg-[radial-gradient(closest-side,rgb(var(--c-accent)/0.12),transparent)] pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
         <div>

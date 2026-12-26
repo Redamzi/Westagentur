@@ -37,7 +37,7 @@ const Services = () => {
           {items.map((service, index) => (
             <div
               key={index}
-              className="card-swiss md:min-h-[320px] flex flex-col justify-between"
+              className="card-swiss md:min-h-[320px] flex flex-col"
             >
               <div>
                 <span className="text-accent font-display text-sm font-bold tracking-widest mb-6 block">
@@ -45,14 +45,14 @@ const Services = () => {
                 </span>
                 <h3 className="text-2xl font-display font-semibold text-primary mb-4 leading-tight">{service.title}</h3>
               </div>
-              <div className="mt-6 md:mt-8">
+              <div className="flex-1 flex flex-col">
                 <p className="text-muted leading-relaxed font-sans">
                   {service.desc}
                 </p>
                 {DETAIL_PAGES[index] && (
                   <Link
                     to={SERVICES[lang][DETAIL_PAGES[index]!].path}
-                    className="mt-6 inline-flex items-center gap-2 py-2.5 font-display font-medium text-accent hover:underline underline-offset-4"
+                    className="mt-auto pt-6 self-start inline-flex items-center gap-2 pb-2.5 font-display font-medium text-accent hover:underline underline-offset-4"
                   >
                     {SERVICE_UI[lang].more}<span className="sr-only">: {service.title}</span>
                     <ArrowRight aria-hidden="true" className="w-4 h-4" />

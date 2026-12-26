@@ -141,6 +141,9 @@ const GuideArticle: React.FC<{ guide: Guide; lang: Lang }> = ({ guide, lang }) =
                 </table>
               </div>
             )}
+            {section.table && section.table.head.length > 2 && (
+              <p className="md:hidden mt-2 text-sm text-muted">{lang === 'en' ? 'Swipe the table sideways to see all columns.' : 'Tabelle seitlich wischen, um alle Spalten zu sehen.'}</p>
+            )}
             {section.note && <p className="mt-4 text-base text-muted leading-relaxed">{section.note}</p>}
           </section>
         ))}

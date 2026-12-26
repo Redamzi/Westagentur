@@ -1,14 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import '@fontsource/inter/300.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/space-grotesk/400.css';
-import '@fontsource/space-grotesk/500.css';
-import '@fontsource/space-grotesk/600.css';
-import '@fontsource/space-grotesk/700.css';
+// Latin subset only, five files in total. Missing weights fall back to the nearest one
+// (semibold renders as 700 in Space Grotesk and as 500 in Inter).
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-700.css';
 import App, { resolvePage } from './App';
 import { loadPage } from './pages/lazyPages';
 import i18n from './i18n';
@@ -32,9 +31,13 @@ const app = (
 );
 
 // Load the code of the current page first, so hydration can reuse the prerendered HTML directly.
+// The prerendered HTML is painted first; hydration starts right after that frame, so the
+// visitor never waits for JavaScript in front of a white screen.
+const afterFirstPaint = (run: () => void) => requestAnimationFrame(() => setTimeout(run, 0));
+
 loadPage(resolvePage(window.location.pathname).kind).finally(() => {
   if (rootElement.firstElementChild) {
-    ReactDOM.hydrateRoot(rootElement, app);
+    afterFirstPaint(() => ReactDOM.hydrateRoot(rootElement, app));
   } else {
     ReactDOM.createRoot(rootElement).render(app);
   }

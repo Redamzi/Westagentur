@@ -40,6 +40,7 @@ function App() {
   const { i18n } = useTranslation();
   const page = resolvePage(pathname);
   const isFirstRender = useRef(true);
+  const lastPath = useRef(pathname);
 
   useEffect(() => {
     if (i18n.language !== page.lang) i18n.changeLanguage(page.lang);
@@ -58,11 +59,15 @@ function App() {
   useEffect(() => {
     const firstRender = isFirstRender.current;
     isFirstRender.current = false;
+    // Smooth only for jumps within the same page; a new page starts at its target right away.
+    const samePage = !firstRender && lastPath.current === pathname;
+    lastPath.current = pathname;
+    const smooth = samePage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
         if (target) {
-          target.scrollIntoView();
+          target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
         } else if (!firstRender) {
           window.scrollTo(0, 0);
         }
@@ -93,7 +98,7 @@ function App() {
       </main>
       {showCta && <CTA page={page} />}
       <Footer lang={page.lang} />
-      <ToniLauncher lang={page.lang} />
+      {showCta && <ToniLauncher lang={page.lang} />}
     </div>
   );
 }

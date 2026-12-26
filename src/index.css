@@ -26,10 +26,6 @@
     color: rgb(var(--c-primary));
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     @apply bg-background text-primary font-sans antialiased selection:bg-accent/20 selection:text-primary;
   }
@@ -43,11 +39,6 @@
     outline-offset: 3px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
 }
 
 @layer components {

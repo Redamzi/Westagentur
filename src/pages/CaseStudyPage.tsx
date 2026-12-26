@@ -38,13 +38,15 @@ const CaseStudyPage: React.FC<{ slug: string; lang?: Lang }> = ({ slug, lang = '
       </section>
 
       <section className="bg-surface border-b border-border">
-        <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-px bg-border border-x border-border">
+        <div className="container mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border-x border-border">
           {study.highlights.map((h) => (
             <div key={h.label} className="bg-surface p-8">
               <p className="text-3xl md:text-4xl font-display font-bold text-accent">{h.value}</p>
               <p className="text-muted mt-2">{h.label}</p>
             </div>
           ))}
+        </div>
         </div>
       </section>
 
