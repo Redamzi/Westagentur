@@ -29,40 +29,6 @@ const useMedia = (query: string) => {
   return matches;
 };
 
-const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-
-/**
- * Scroll progress through a tall section (0 = top reaches the viewport top, 1 = bottom reaches the viewport bottom),
- * written as CSS variables on the stage: --grow (card grows to full screen) and --intro (headline fades out).
- */
-const useStageProgress = (section: React.RefObject<HTMLElement>, stage: React.RefObject<HTMLElement>, active: boolean) => {
-  useEffect(() => {
-    if (!active) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const el = section.current;
-      const target = stage.current;
-      if (!el || !target) return;
-      const rect = el.getBoundingClientRect();
-      const progress = clamp01(-rect.top / Math.max(1, rect.height - window.innerHeight));
-      target.style.setProperty('--grow', String(clamp01((progress - 0.05) / 0.4)));
-      target.style.setProperty('--intro', String(clamp01((progress - 0.05) / 0.25)));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [section, stage, active]);
-};
-
 const AIAssistant = () => {
   const [status, setStatus] = useState<'idle' | 'connecting' | 'connected' | 'error' | 'finished'>('idle');
   const [volume, setVolume] = useState(0);
@@ -76,13 +42,7 @@ const AIAssistant = () => {
   // Smartphone: the chat opens as a full-screen app.
   const [chatOpen, setChatOpen] = useState(false);
 
-  // Smartphone: while scrolling, the Toni card grows into a full-screen app (sticky stage).
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduceMotion = useMedia('(prefers-reduced-motion: reduce)');
   const isMobile = useMedia('(max-width: 1023px)');
-  const immersive = isMobile && !reduceMotion;
-  const stageRef = useRef<HTMLDivElement>(null);
-  useStageProgress(sectionRef, stageRef, immersive);
 
   const openChat = () => {
     setMode('chat');
@@ -269,56 +229,8 @@ const AIAssistant = () => {
     </>
   );
 
-  if (immersive) {
-    return (
-      <section ref={sectionRef} id="ki-assistent" className="section-dark relative h-[260vh] bg-background border-b border-border">
-        <div ref={stageRef} style={{ '--grow': 0, '--intro': 0 } as React.CSSProperties} className="sticky top-0 h-[100dvh] overflow-hidden">
-          <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
-          <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] rounded-full bg-accent/15 blur-[120px] pointer-events-none" />
-
-          <div
-            style={{ opacity: 'calc(1 - var(--intro))', transform: 'translateY(calc(-60px * var(--intro)))' }}
-            className="absolute inset-x-0 top-0 px-6 pt-24"
-          >
-            <SectionLabel>{de ? 'Live-Demo' : 'Live demo'}</SectionLabel>
-            <h2 className="heading-xl text-primary mb-4">
-              {de ? 'Sprechen Sie mit ' : 'Talk to '}
-              <span className="text-accent italic font-normal">Toni</span>
-            </h2>
-            <p className="text-muted text-lg leading-relaxed">
-              {de
-                ? 'Unser KI-Assistent beantwortet Fragen und vereinbart Termine. Weiterscrollen und ausprobieren.'
-                : 'Our AI assistant answers questions and books appointments. Keep scrolling and try it.'}
-            </p>
-          </div>
-
-          {/* Grows from a rounded card to the full screen; padding-top clears the fixed header. */}
-          <div
-            style={{
-              top: 'calc(58% * (1 - var(--grow)))',
-              left: 'calc(16px * (1 - var(--grow)))',
-              right: 'calc(16px * (1 - var(--grow)))',
-              bottom: 'calc(16px * (1 - var(--grow)))',
-              borderRadius: 'calc(28px * (1 - var(--grow)))',
-              paddingTop: 'calc(20px + 68px * var(--grow))',
-            }}
-            className="absolute flex flex-col bg-surface border border-border px-5 pb-5 overflow-hidden shadow-2xl shadow-black"
-          >
-            {renderCard(true)}
-          </div>
-        </div>
-        {chatOpen && (
-          <Suspense fallback={null}>
-            <ChatOverlay chat={chat} examples={EXAMPLES} open onClose={closeChat} />
-          </Suspense>
-        )}
-      </section>
-    );
-  }
-
   return (
     <section
-      ref={sectionRef}
       id="ki-assistent"
       className="section-dark relative section-padding scroll-mt-16 bg-background border-b border-border overflow-hidden"
     >

@@ -1,6 +1,6 @@
 import type { Lang } from '../seo/site';
 
-export type ServiceKey = 'webdesign' | 'automation' | 'telephony';
+export type ServiceKey = 'webdesign' | 'automation' | 'telephony' | 'visibility';
 
 export interface ServiceContent {
   path: string;
@@ -15,6 +15,8 @@ export interface ServiceContent {
   steps: { title: string; desc: string }[];
   faq: { q: string; a: string }[];
   demo?: boolean;
+  /** Additional button in the hero that leads to another site (e.g. the free analysis). */
+  link?: { label: string; href: string };
 }
 
 /** Running costs of AI telephony besides the monthly price (net). Used by the service page and the guides. */
@@ -24,7 +26,7 @@ export const TELEPHONY_EXTRAS = {
   number: { de: '8,55 € / Monat', en: '€8.55 / month' },
 };
 
-export const SERVICE_KEYS: ServiceKey[] = ['webdesign', 'automation', 'telephony'];
+export const SERVICE_KEYS: ServiceKey[] = ['webdesign', 'automation', 'telephony', 'visibility'];
 
 export const SERVICE_UI: Record<Lang, {
   home: string;
@@ -167,6 +169,48 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       ],
       demo: true,
     },
+    visibility: {
+      path: '/google-ki-sichtbarkeit',
+      navLabel: 'Google & KI-Sichtbarkeit',
+      title: 'Google & KI-Sichtbarkeit für Betriebe | Westagentur',
+      description:
+        'Wo steht Ihr Betrieb bei Google – und empfehlen ChatGPT, Gemini, Claude und Perplexity Sie? Vollautomatische Messung mit Verbesserungsvorschlägen. Ohne Abo, 5 € Startguthaben geschenkt.',
+      h1: 'Google & KI-Sichtbarkeit',
+      intro:
+        'Kunden suchen heute bei Google und fragen immer öfter ChatGPT & Co. Wir messen vollautomatisch, auf welchem Platz Ihr Betrieb bei Google steht und ob KI-Assistenten Sie empfehlen – und liefern fertige Vorschläge, mit denen Sie besser gefunden werden.',
+      benefits: [
+        { title: 'Google-Plätze', desc: 'Auf welchem Platz Sie für Ihre Suchbegriffe bei Google stehen – im Verlauf und im Vergleich mit bis zu drei Mitbewerbern.' },
+        { title: 'KI-Sichtbarkeit', desc: 'Wir prüfen, ob ChatGPT, Gemini, Claude und Perplexity Ihren Betrieb nennen, wenn Kunden nach Ihrer Leistung fragen.' },
+        { title: 'Technik-Check', desc: 'Geschwindigkeit, Fehler und Google-Tauglichkeit Ihrer Website – mit klarer Liste, was zu tun ist.' },
+        { title: 'Verbesserungsvorschläge', desc: 'Bis zu fünf fertige Vorschläge je Lauf: Seitentitel, Beschreibung, FAQ, Firmendaten und Texte. Sie entscheiden, was eingebaut wird.' },
+        { title: 'Bericht als PDF', desc: 'Alle Ergebnisse und Verläufe übersichtlich als PDF, auf Wunsch regelmäßig per E-Mail.' },
+        { title: 'Volle Kostenkontrolle', desc: 'Kein Abo, keine Mindestlaufzeit, keine Nachforderung: Sie laden Guthaben auf und legen einen Höchstbetrag je Monat fest.' },
+      ],
+      packages: [
+        { name: 'Gratis-Analyse', price: '0 €', minPrice: 0, desc: 'Kurzprüfung Ihrer Startseite in etwa 30 Sekunden: Technik, Ladezeit auf dem Handy, Angaben für Google und KI.' },
+        { name: 'Google-Plätze', price: '0,50 €', minPrice: 0.5, desc: 'Je Suchbegriff und Lauf, bis zu 10 Suchbegriffe je Website. Wöchentlich bis vierteljährlich oder von Hand.' },
+        { name: 'KI-Sichtbarkeit', price: '1,00 €', minPrice: 1, desc: 'Je Frage und Lauf, geprüft in ChatGPT, Gemini, Claude und Perplexity. Bis zu 10 Fragen je Website.' },
+        { name: 'Technik-Check', price: '3,00 €', minPrice: 3, desc: 'Je Lauf: Geschwindigkeit, Fehler und Google-Tauglichkeit Ihrer Website.' },
+        { name: 'Verbesserungsvorschläge', price: '5,00 €', minPrice: 5, desc: 'Je Lauf: bis zu fünf fertige Vorschläge für Seitentitel, Beschreibung, FAQ, Firmendaten und Texte.' },
+        { name: 'Bericht als PDF', price: '5,00 €', minPrice: 5, desc: 'Je Bericht: alle Ergebnisse und Verläufe als PDF, per E-Mail.' },
+      ],
+      priceNote:
+        'Alle Preise netto, zzgl. MwSt.; Angebot nur für Unternehmen. Sie zahlen nur, was Sie nutzen: 5 € Startguthaben sind geschenkt, danach laden Sie ab 5 € auf. Ein Beispiel: 10 Suchbegriffe alle zwei Wochen, 10 KI-Fragen, Technik-Check und Bericht jeden Monat sowie Vorschläge alle drei Monate kosten rund 30 € im Monat. Ohne Guthaben läuft nichts – es gibt nie eine Nachforderung.',
+      steps: [
+        { title: 'Gratis-Analyse', desc: 'Sie geben Ihre Website ein und sehen in 30 Sekunden, wo sie steht.' },
+        { title: 'Registrieren', desc: 'Konto anlegen, 5 € Startguthaben erhalten, Suchbegriffe und Mitbewerber eintragen.' },
+        { title: 'Automatik einstellen', desc: 'Sie legen fest, was wie oft läuft – oder starten einzelne Läufe von Hand.' },
+        { title: 'Verbessern', desc: 'Sie erhalten Ergebnisse, Vorschläge und Berichte und sehen, wie sich Ihre Plätze entwickeln.' },
+      ],
+      faq: [
+        { q: 'Was bedeutet KI-Sichtbarkeit?', a: 'Immer mehr Menschen fragen ChatGPT, Gemini, Claude oder Perplexity nach einem Betrieb in ihrer Nähe. KI-Sichtbarkeit zeigt, ob Ihr Betrieb in diesen Antworten genannt wird – und was Sie dafür tun können.' },
+        { q: 'Was kostet Google & KI-Sichtbarkeit?', a: 'Es gibt kein Abo. Sie zahlen je Lauf aus Ihrem Guthaben: Google-Plätze 0,50 € je Suchbegriff, KI-Sichtbarkeit 1,00 € je Frage, Technik-Check 3,00 €, Verbesserungsvorschläge und Bericht je 5,00 €. 5 € Startguthaben sind geschenkt. Alle Preise netto.' },
+        { q: 'Gibt es eine Mindestlaufzeit?', a: 'Nein. Es gibt weder Abo noch Mindestlaufzeit. Ohne Guthaben läuft nichts, und es gibt nie eine Nachforderung.' },
+        { q: 'Muss ich an meiner Website etwas ändern?', a: 'Für die Messung nicht. Die Verbesserungsvorschläge erhalten Sie fertig formuliert; Sie entscheiden selbst, was eingebaut wird.' },
+        { q: 'Für wen ist das Angebot gedacht?', a: 'Für kleine und mittlere Betriebe – Handwerk, Handel und Dienstleister –, die wissen wollen, wo sie bei Google und in KI-Assistenten stehen. Das Angebot richtet sich ausschließlich an Unternehmen.' },
+      ],
+      link: { label: 'Gratis-Analyse starten', href: 'https://seo.westagentur.de/check' },
+    },
   },
   en: {
     webdesign: {
@@ -271,6 +315,47 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { q: 'Can I test it first?', a: 'Yes – right here in your browser or in a free consultation.' },
       ],
       demo: true,
+    },
+    visibility: {
+      path: '/en/google-ai-visibility',
+      navLabel: 'Google & AI visibility',
+      title: 'Google & AI Visibility for Businesses | Westagentur',
+      description:
+        'Where does your business rank on Google – and do ChatGPT, Gemini, Claude and Perplexity recommend you? Fully automated tracking with suggestions. No subscription, €5 starting credit included.',
+      h1: 'Google & AI visibility',
+      intro:
+        'Customers search on Google and increasingly ask ChatGPT and other AI assistants. We automatically track where your business ranks on Google and whether AI assistants recommend you – and deliver ready-made suggestions to help you get found.',
+      benefits: [
+        { title: 'Google positions', desc: 'Where you rank on Google for your keywords – over time and compared with up to three competitors.' },
+        { title: 'AI visibility', desc: 'We check whether ChatGPT, Gemini, Claude and Perplexity mention your business when customers ask for your service.' },
+        { title: 'Technical check', desc: 'Speed, errors and Google readiness of your website – with a clear list of what to fix.' },
+        { title: 'Suggestions', desc: 'Up to five ready-made suggestions per run: page title, description, FAQ, business details and copy. You decide what goes live.' },
+        { title: 'PDF report', desc: 'All results and trends in one PDF, sent regularly by email if you like.' },
+        { title: 'Full cost control', desc: 'No subscription, no minimum term, no additional charges: you top up credit and set a monthly cap.' },
+      ],
+      packages: [
+        { name: 'Free analysis', price: '€0', minPrice: 0, desc: 'Quick check of your home page in about 30 seconds: technology, mobile loading time, details for Google and AI.' },
+        { name: 'Google positions', price: '€0.50', minPrice: 0.5, desc: 'Per keyword and run, up to 10 keywords per website. Weekly to quarterly, or on demand.' },
+        { name: 'AI visibility', price: '€1.00', minPrice: 1, desc: 'Per question and run, checked in ChatGPT, Gemini, Claude and Perplexity. Up to 10 questions per website.' },
+        { name: 'Technical check', price: '€3.00', minPrice: 3, desc: 'Per run: speed, errors and Google readiness of your website.' },
+        { name: 'Suggestions', price: '€5.00', minPrice: 5, desc: 'Per run: up to five ready-made suggestions for page title, description, FAQ, business details and copy.' },
+        { name: 'PDF report', price: '€5.00', minPrice: 5, desc: 'Per report: all results and trends as a PDF, by email.' },
+      ],
+      priceNote:
+        'All prices net, plus VAT; for businesses only. You only pay for what you use: €5 starting credit is included, after that you top up from €5. An example: 10 keywords every two weeks, 10 AI questions, technical check and report every month plus suggestions every three months cost around €30 per month. Nothing runs without credit – there are never additional charges.',
+      steps: [
+        { title: 'Free analysis', desc: 'Enter your website and see where it stands in 30 seconds.' },
+        { title: 'Sign up', desc: 'Create an account, receive €5 starting credit, add keywords and competitors.' },
+        { title: 'Set the schedule', desc: 'You decide what runs how often – or start single runs on demand.' },
+        { title: 'Improve', desc: 'You receive results, suggestions and reports and see how your positions develop.' },
+      ],
+      faq: [
+        { q: 'What does AI visibility mean?', a: 'More and more people ask ChatGPT, Gemini, Claude or Perplexity for a business nearby. AI visibility shows whether your business is mentioned in those answers – and what you can do about it.' },
+        { q: 'How much does Google & AI visibility cost?', a: 'There is no subscription. You pay per run from your credit: Google positions €0.50 per keyword, AI visibility €1.00 per question, technical check €3.00, suggestions and report €5.00 each. €5 starting credit is included. All prices net.' },
+        { q: 'Is there a minimum term?', a: 'No. There is neither a subscription nor a minimum term. Nothing runs without credit, and there are never additional charges.' },
+        { q: 'Do I have to change my website?', a: 'Not for the tracking. You receive the suggestions ready to use and decide yourself what goes live.' },
+      ],
+      link: { label: 'Start free analysis (in German)', href: 'https://seo.westagentur.de/check' },
     },
   },
 };

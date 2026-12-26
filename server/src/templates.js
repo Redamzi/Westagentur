@@ -1,8 +1,8 @@
 import { formatDateTime } from './time.js';
 
 export const SERVICE_LABELS = {
-  de: { webdesign: 'Webdesign', automation: 'KI-Automatisierung', telephony: 'KI-Telefonie', other: 'Sonstiges' },
-  en: { webdesign: 'Web design', automation: 'AI automation', telephony: 'AI telephony', other: 'Other' },
+  de: { webdesign: 'Webdesign', automation: 'KI-Automatisierung', telephony: 'KI-Telefonie', visibility: 'Google & KI-Sichtbarkeit', other: 'Sonstiges' },
+  en: { webdesign: 'Web design', automation: 'AI automation', telephony: 'AI telephony', visibility: 'Google & AI visibility', other: 'Other' },
 };
 
 const SOURCE_LABELS = { contact_form: 'Kontaktformular', booking: 'Terminbuchung', phone: 'KI-Telefon', chat: 'KI-Chat' };

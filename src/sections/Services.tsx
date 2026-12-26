@@ -7,7 +7,7 @@ import { SERVICES, SERVICE_UI, type ServiceKey } from '../content/services';
 import type { Lang } from '../seo/site';
 
 // Service cards (by position) that have their own detail page.
-const DETAIL_PAGES: (ServiceKey | null)[] = ['webdesign', 'telephony', 'automation'];
+const DETAIL_PAGES: (ServiceKey | null)[] = ['webdesign', 'telephony', 'automation', null, 'visibility'];
 
 const Services = () => {
   const { t, i18n } = useTranslation();

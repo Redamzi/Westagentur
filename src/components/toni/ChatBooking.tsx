@@ -14,7 +14,7 @@ interface SlotDay {
 type Step = 'day' | 'time' | 'details' | 'done';
 type Field = 'name' | 'email' | 'phone' | 'consent';
 
-const SERVICES = ['webdesign', 'automation', 'telephony'] as const;
+const SERVICES = ['webdesign', 'automation', 'telephony', 'visibility'] as const;
 const WEEKDAYS = { de: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], en: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] };
 
 const fieldClass =

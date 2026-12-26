@@ -40,8 +40,8 @@
         "desc": "Individuelle Shops (WooCommerce & Custom) oder professionelle Buchungssysteme für Dienstleister, Handwerk und Hotellerie."
       },
       {
-        "title": "SEO & Sichtbarkeit",
-        "desc": "Technische SEO, Content-Strategie und lokale Suchmaschinenoptimierung – damit Sie bei relevanten Suchanfragen gefunden werden."
+        "title": "Google & KI-Sichtbarkeit",
+        "desc": "Wir messen Ihre Plätze bei Google und prüfen, ob ChatGPT, Gemini, Claude und Perplexity Ihren Betrieb empfehlen – mit konkreten Verbesserungsvorschlägen."
       },
       {
         "title": "Wartung, Hosting & Support",
@@ -73,10 +73,10 @@
         "tag": "Webdesign & KI"
       },
       {
-        "name": "Mailscout.app",
-        "desc": "Intelligente B2B-Kontaktdaten & KI-Automatisierung",
-        "url": "https://mailscout.app",
-        "tag": "Plattform"
+        "name": "DPF-Reinigung-Engels.de",
+        "desc": "Website für Dieselpartikelfilter-Reinigung mit Online-Beauftragung zum Festpreis",
+        "url": "https://dpf-reinigung-engels.de/",
+        "tag": "Webdesign"
       },
       {
         "name": "Direktverteilung.com",
@@ -197,6 +197,7 @@
       "webdesign": "Webdesign",
       "automation": "KI-Automatisierung",
       "telephony": "KI-Telefonie",
+      "visibility": "Google & KI-Sichtbarkeit",
       "other": "Sonstiges"
     },
     "message": "Ihre Nachricht",

@@ -1,4 +1,4 @@
-export const SERVICES = ['webdesign', 'automation', 'telephony', 'other'];
+export const SERVICES = ['webdesign', 'automation', 'telephony', 'visibility', 'other'];
 export const LANGS = ['de', 'en'];
 export const LEAD_STATUSES = ['new', 'contacted', 'offer', 'won', 'completed', 'lost'];
 

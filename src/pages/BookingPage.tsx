@@ -11,7 +11,7 @@ import type { Lang } from '../seo/site';
 import ProtectedContact from '../components/ProtectedContact';
 
 type Field = 'name' | 'email' | 'phone' | 'consent';
-const SERVICE_OPTIONS: ServiceKey[] = ['webdesign', 'automation', 'telephony'];
+const SERVICE_OPTIONS: ServiceKey[] = ['webdesign', 'automation', 'telephony', 'visibility'];
 
 const BookingPage: React.FC<{ lang: Lang }> = ({ lang }) => {
   const text = BOOKING_TEXT[lang];

@@ -40,8 +40,8 @@
         "desc": "Individual shops (WooCommerce & Custom) or professional booking systems for service providers, trades and hospitality."
       },
       {
-        "title": "SEO & Visibility",
-        "desc": "Technical SEO, content strategy and local search engine optimization - so you are found for relevant search queries."
+        "title": "Google & AI Visibility",
+        "desc": "We track your Google positions and check whether ChatGPT, Gemini, Claude and Perplexity recommend your business – with concrete suggestions for improvement."
       },
       {
         "title": "Maintenance, Hosting & Support",
@@ -73,10 +73,10 @@
         "tag": "Web design & AI"
       },
       {
-        "name": "Mailscout.app",
-        "desc": "Intelligent B2B contact data & AI automation",
-        "url": "https://mailscout.app",
-        "tag": "Platform"
+        "name": "DPF-Reinigung-Engels.de",
+        "desc": "Website for diesel particulate filter cleaning with fixed-price online ordering",
+        "url": "https://dpf-reinigung-engels.de/",
+        "tag": "Web design"
       },
       {
         "name": "Direktverteilung.com",
@@ -197,6 +197,7 @@
       "webdesign": "Web design",
       "automation": "AI automation",
       "telephony": "AI telephony",
+      "visibility": "Google & AI visibility",
       "other": "Other"
     },
     "message": "Your message",

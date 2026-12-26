@@ -99,7 +99,7 @@ const STATUS_LABELS: Record<string, string> = {
   lost: 'Verloren',
 };
 const SOURCE_LABELS: Record<string, string> = { contact_form: 'Kontaktformular', booking: 'Terminbuchung', phone: 'KI-Telefon', chat: 'KI-Chat' };
-const SERVICE_LABELS: Record<string, string> = { webdesign: 'Webdesign', automation: 'KI-Automatisierung', telephony: 'KI-Telefonie', other: 'Sonstiges' };
+const SERVICE_LABELS: Record<string, string> = { webdesign: 'Webdesign', automation: 'KI-Automatisierung', telephony: 'KI-Telefonie', visibility: 'Google & KI-Sichtbarkeit', other: 'Sonstiges' };
 const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 

@@ -11,7 +11,7 @@ import { inputClass, labelClass } from './formStyles';
 type Field = 'name' | 'email' | 'phone' | 'company' | 'message' | 'consent';
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'rate_limited';
 
-const SERVICE_OPTIONS = ['webdesign', 'automation', 'telephony', 'other'] as const;
+const SERVICE_OPTIONS = ['webdesign', 'automation', 'telephony', 'visibility', 'other'] as const;
 
 
 interface ContactFormProps {

@@ -46,6 +46,11 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
                 {ui.demo}
               </a>
             )}
+            {s.link && (
+              <a href={s.link.href} target="_blank" rel="noopener noreferrer" className="btn-ghost w-full sm:w-auto">
+                {s.link.label}
+              </a>
+            )}
           </div>
           </div>
         </div>
@@ -74,7 +79,7 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
         <div className="container mx-auto px-6">
           <h2 className="heading-section mb-12 md:mb-16">{ui.packages}</h2>
           {s.packages ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div className={`grid grid-cols-1 md:grid-cols-2 ${s.packages.length > 2 ? 'lg:grid-cols-3' : ''} gap-6 mb-8`}>
               {s.packages.map((p) => (
                 <div key={p.name} className="border border-border bg-background p-8">
                   <h3 className="text-2xl font-display font-bold text-primary">{p.name}</h3>
