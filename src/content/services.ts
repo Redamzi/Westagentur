@@ -216,7 +216,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { q: 'Muss ich an meiner Website etwas ändern?', a: 'Für die Messung nicht. Die Verbesserungsvorschläge erhalten Sie fertig formuliert; Sie entscheiden selbst, was eingebaut wird.' },
         { q: 'Für wen ist das Angebot gedacht?', a: 'Für kleine und mittlere Betriebe – Handwerk, Handel und Dienstleister –, die wissen wollen, wo sie bei Google und in KI-Assistenten stehen. Das Angebot richtet sich ausschließlich an Unternehmen.' },
       ],
-      link: { label: 'Gratis-Analyse starten', href: 'https://seo.westagentur.de/check' },
+      link: { label: 'Gratis-Analyse starten', href: 'https://app.westagentur.de/llms-check' },
     },
   },
   en: {
@@ -368,7 +368,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { q: 'Is there a minimum term?', a: 'No. There is neither a subscription nor a minimum term. Nothing runs without credit, and there are never additional charges.' },
         { q: 'Do I have to change my website?', a: 'Not for the tracking. You receive the suggestions ready to use and decide yourself what goes live.' },
       ],
-      link: { label: 'Start free analysis (in German)', href: 'https://seo.westagentur.de/check' },
+      link: { label: 'Start free analysis (in German)', href: 'https://app.westagentur.de/llms-check' },
     },
   },
 };
