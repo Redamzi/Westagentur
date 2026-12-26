@@ -225,15 +225,19 @@ const AIAssistant = ({ onClose }: { onClose: () => void }) => {
     </>
   );
 
-  // Lock the page behind the dialog and close with Escape (the full-screen chat handles its own Escape).
+  // Smartphone: the dialog fills the screen, so the page behind it must not scroll.
+  // Desktop: the dialog is a panel in the bottom right corner and the page stays usable.
+  const fullScreen = useMedia('(max-width: 767px)');
   useEffect(() => {
+    if (!fullScreen) return;
     const html = document.documentElement;
-    const previous = html.style.overflow;
+    const previous = [html.style.overflow, document.body.style.overflow];
     html.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
     return () => {
-      html.style.overflow = previous;
+      [html.style.overflow, document.body.style.overflow] = previous;
     };
-  }, []);
+  }, [fullScreen]);
   useEffect(() => {
     if (chatOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -245,15 +249,14 @@ const AIAssistant = ({ onClose }: { onClose: () => void }) => {
   useEffect(() => dialogRef.current?.focus(), []);
 
   return createPortal(
-    <div className="section-dark fixed inset-0 z-[55] flex items-center justify-center p-4">
-      <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-black/70" />
+    <div className="section-dark fixed z-[55] inset-0 md:inset-auto md:bottom-6 md:right-6">
       <div
         ref={dialogRef}
         role="dialog"
-        aria-modal="true"
+        aria-modal={fullScreen}
         aria-label={de ? 'KI-Assistent Toni' : 'AI assistant Toni'}
         tabIndex={-1}
-        className="reveal-in relative w-full max-w-md max-h-full overflow-y-auto bg-surface border border-border p-6 md:p-8 shadow-2xl shadow-black outline-none"
+        className="reveal-in relative flex flex-col w-full h-full md:h-auto md:w-[26rem] md:max-h-[calc(100vh-3rem)] overflow-y-auto overscroll-contain bg-surface md:border border-border px-6 pt-16 pb-6 md:p-8 shadow-2xl shadow-black outline-none"
       >
         <button
           type="button"
@@ -263,7 +266,9 @@ const AIAssistant = ({ onClose }: { onClose: () => void }) => {
         >
           <X aria-hidden="true" className="w-5 h-5" />
         </button>
-        {renderCard(false)}
+        <div className="my-auto">
+          {renderCard(false)}
+        </div>
       </div>
       {chatOpen && (
         <Suspense fallback={null}>
