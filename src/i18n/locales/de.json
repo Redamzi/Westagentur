@@ -60,11 +60,11 @@
     "title": "Projekte, die wir umgesetzt haben",
     "items": [
       {
-        "name": "Westagentur.de",
-        "desc": "Unsere eigene Website – mit Terminbuchung, KI-Telefonie und Automatisierung",
-        "url": "https://westagentur.de",
-        "tag": "Webdesign & KI",
-        "img": "/projects/westagentur.webp"
+        "name": "Request.city",
+        "desc": "Verzeichnis für geprüfte Betriebe in der Nähe – in zwölf Ländern und in der Sprache der Besucher",
+        "url": "https://request.city",
+        "tag": "Plattform",
+        "img": "/projects/request-city.webp"
       },
       {
         "name": "DPF-Reinigung-Engels.de",

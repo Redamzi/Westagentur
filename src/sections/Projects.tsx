@@ -61,9 +61,9 @@ const Projects = () => {
           ))}
         </div>
 
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {items.map((project) => (
-            <li key={project.name} className="bg-surface">
+            <li key={project.name} className="bg-surface border border-border">
               <a
                 href={project.url}
                 target="_blank"
@@ -93,7 +93,7 @@ const Projects = () => {
               </a>
             </li>
           ))}
-          <li className="section-dark bg-background md:col-span-2 lg:col-span-3">
+          <li className="section-dark bg-background border border-border md:col-span-2 lg:col-span-3">
             <Link to={BOOKING_PATHS[lang].book} className="group p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
                 <span className="text-accent font-display text-xs font-bold tracking-widest uppercase">{t('projects.next.tag')}</span>

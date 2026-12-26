@@ -60,11 +60,11 @@
     "title": "Projects we have realized",
     "items": [
       {
-        "name": "Westagentur.de",
-        "desc": "Our own website – with appointment booking, AI telephony and automation",
-        "url": "https://westagentur.de",
-        "tag": "Web design & AI",
-        "img": "/projects/westagentur.webp"
+        "name": "Request.city",
+        "desc": "Directory of verified local businesses – in twelve countries and in the visitor’s language",
+        "url": "https://request.city",
+        "tag": "Platform",
+        "img": "/projects/request-city.webp"
       },
       {
         "name": "DPF-Reinigung-Engels.de",
