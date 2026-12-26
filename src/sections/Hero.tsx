@@ -32,7 +32,6 @@ const FLOW_TEXT = {
 const Hero = () => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'en' ? 'en' : 'de';
-  const flow = FLOW_TEXT[lang];
 
   // Custom Highlight logic to make specific words italic and colored
   const h1Text = t('hero.h1');
@@ -83,36 +82,44 @@ const Hero = () => {
         </div>
 
         {/* Workflow illustration (desktop only, so the buttons stay at the top on phones) */}
-        <figure role="img" aria-label={flow.label} className="hidden lg:block relative m-0">
-          <div aria-hidden="true" className="relative border border-border bg-surface p-6 xl:p-7 shadow-2xl shadow-black">
-            <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-border">
-              <div>
-                <p className="text-xs font-display uppercase tracking-[0.2em] text-muted">{flow.system}</p>
-                <p className="font-display font-semibold text-primary mt-1">{flow.title}</p>
-              </div>
-              <span className="inline-flex items-center gap-2 text-xs text-muted uppercase tracking-wider">
-                <span className="relative flex w-2 h-2">
-                  <span className="absolute inset-0 rounded-full bg-accent motion-safe:animate-ping opacity-60" />
-                  <span className="relative w-2 h-2 rounded-full bg-accent" />
-                </span>
-                {flow.status}
-              </span>
-            </div>
-
-            <FlowNode icon={<Globe className="w-5 h-5" />} title={flow.website[0]} subtitle={flow.website[1]} delay={0.2} />
-            <FlowConnector delay={0} />
-            <FlowNode featured icon={<BrainCircuit className="w-5 h-5" />} title={flow.ai[0]} subtitle={flow.ai[1]} delay={0.5} />
-            <FlowConnector delay={1.2} split />
-            <div className="grid grid-cols-2 gap-3">
-              <FlowNode compact icon={<CalendarCheck className="w-4 h-4" />} title={flow.booking} delay={0.8} />
-              <FlowNode compact icon={<Database className="w-4 h-4" />} title={flow.crm} delay={0.95} />
-            </div>
-
-            <p className="mt-5 pt-4 border-t border-border text-sm text-muted">{flow.footer}</p>
-          </div>
-        </figure>
+        <FlowFigure lang={lang} className="hidden lg:block" />
       </div>
     </section>
+  );
+};
+
+/** Illustration of an automated inquiry (website, AI, booking, CRM); also used on the automation page. */
+export const FlowFigure = ({ lang, className = '' }: { lang: 'de' | 'en'; className?: string }) => {
+  const flow = FLOW_TEXT[lang];
+  return (
+    <figure role="img" aria-label={flow.label} className={`relative m-0 ${className}`}>
+      <div aria-hidden="true" className="relative border border-border bg-surface p-6 xl:p-7 shadow-2xl shadow-black">
+        <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-border">
+          <div>
+            <p className="text-xs font-display uppercase tracking-[0.2em] text-muted">{flow.system}</p>
+            <p className="font-display font-semibold text-primary mt-1">{flow.title}</p>
+          </div>
+          <span className="inline-flex items-center gap-2 text-xs text-muted uppercase tracking-wider">
+            <span className="relative flex w-2 h-2">
+              <span className="absolute inset-0 rounded-full bg-accent motion-safe:animate-ping opacity-60" />
+              <span className="relative w-2 h-2 rounded-full bg-accent" />
+            </span>
+            {flow.status}
+          </span>
+        </div>
+
+        <FlowNode icon={<Globe className="w-5 h-5" />} title={flow.website[0]} subtitle={flow.website[1]} delay={0.2} />
+        <FlowConnector delay={0} />
+        <FlowNode featured icon={<BrainCircuit className="w-5 h-5" />} title={flow.ai[0]} subtitle={flow.ai[1]} delay={0.5} />
+        <FlowConnector delay={1.2} split />
+        <div className="grid grid-cols-2 gap-3">
+          <FlowNode compact icon={<CalendarCheck className="w-4 h-4" />} title={flow.booking} delay={0.8} />
+          <FlowNode compact icon={<Database className="w-4 h-4" />} title={flow.crm} delay={0.95} />
+        </div>
+
+        <p className="mt-5 pt-4 border-t border-border text-sm text-muted">{flow.footer}</p>
+      </div>
+    </figure>
   );
 };
 

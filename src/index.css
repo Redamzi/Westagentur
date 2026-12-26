@@ -129,3 +129,18 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal-in, .chat-open { animation: none; }
 }
+
+/* Reference tiles rise into place while they scroll into view. Visible by
+   default; only browsers with scroll-driven animations play it. */
+@keyframes rise-in {
+  from { opacity: 0; translate: 0 1.5rem; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise-in {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}

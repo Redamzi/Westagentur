@@ -17,6 +17,8 @@ export interface ServiceContent {
   demo?: boolean;
   /** Additional button in the hero that leads to another site (e.g. the free analysis). */
   link?: { label: string; href: string };
+  /** Typical monthly cost, shown large above the single prices. */
+  example?: { label: string; value: string; desc: string };
 }
 
 /** Running costs of AI telephony besides the monthly price (net). Used by the service page and the guides. */
@@ -195,7 +197,12 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { name: 'Bericht als PDF', price: '5,00 €', minPrice: 5, desc: 'Je Bericht: alle Ergebnisse und Verläufe als PDF, per E-Mail.' },
       ],
       priceNote:
-        'Alle Preise netto, zzgl. MwSt.; Angebot nur für Unternehmen. Sie zahlen nur, was Sie nutzen: 5 € Startguthaben sind geschenkt, danach laden Sie ab 5 € auf. Ein Beispiel: 10 Suchbegriffe alle zwei Wochen, 10 KI-Fragen, Technik-Check und Bericht jeden Monat sowie Vorschläge alle drei Monate kosten rund 30 € im Monat. Ohne Guthaben läuft nichts – es gibt nie eine Nachforderung.',
+        'Alle Preise netto, zzgl. MwSt.; Angebot nur für Unternehmen. Sie zahlen nur, was Sie nutzen: 5 € Startguthaben sind geschenkt, danach laden Sie ab 5 € auf. Ohne Guthaben läuft nichts – es gibt nie eine Nachforderung.',
+      example: {
+        label: 'Typischer Betrieb',
+        value: 'rund 30 € im Monat',
+        desc: '10 Suchbegriffe alle zwei Wochen, 10 KI-Fragen, Technik-Check und Bericht jeden Monat sowie Vorschläge alle drei Monate. Kein Abo, keine Mindestlaufzeit.',
+      },
       steps: [
         { title: 'Gratis-Analyse', desc: 'Sie geben Ihre Website ein und sehen in 30 Sekunden, wo sie steht.' },
         { title: 'Registrieren', desc: 'Konto anlegen, 5 € Startguthaben erhalten, Suchbegriffe und Mitbewerber eintragen.' },
@@ -343,7 +350,12 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { name: 'PDF report', price: '€5.00', minPrice: 5, desc: 'Per report: all results and trends as a PDF, by email.' },
       ],
       priceNote:
-        'All prices net, plus VAT; for businesses only. You only pay for what you use: €5 starting credit is included, after that you top up from €5. An example: 10 keywords every two weeks, 10 AI questions, technical check and report every month plus suggestions every three months cost around €30 per month. Nothing runs without credit – there are never additional charges.',
+        'All prices net, plus VAT; for businesses only. You only pay for what you use: €5 starting credit is included, after that you top up from €5. Nothing runs without credit – there are never additional charges.',
+      example: {
+        label: 'Typical use',
+        value: 'around €30 per month',
+        desc: '10 keywords every two weeks, 10 AI questions, technical check and report every month plus suggestions every three months. No subscription, no minimum term.',
+      },
       steps: [
         { title: 'Free analysis', desc: 'Enter your website and see where it stands in 30 seconds.' },
         { title: 'Sign up', desc: 'Create an account, receive €5 starting credit, add keywords and competitors.' },

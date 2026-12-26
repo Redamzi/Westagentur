@@ -7,6 +7,7 @@ import { HOME_PATH, type Lang } from '../seo/site';
 import { BOOKING_PATHS } from '../content/booking';
 import { CASE_STUDIES_BY_LANG, CASE_UI } from '../content/caseStudies';
 import SectionLabel from '../components/SectionLabel';
+import ServiceVisual from '../components/ServiceVisual';
 
 interface ServicePageProps {
   serviceKey: ServiceKey;
@@ -22,8 +23,8 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
       {/* Hero */}
       <section className="section-dark relative bg-background border-b border-border overflow-hidden pt-28 md:pt-40 pb-16 md:pb-24">
         <div className="absolute inset-0 grid-bg opacity-40" />
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-5xl">
+        <div className="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-12 lg:gap-16 items-center">
+          <div>
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
@@ -35,7 +36,7 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
               <li aria-current="page" className="text-primary">{s.navLabel}</li>
             </ol>
           </nav>
-          <h1 className="heading-xl text-primary mb-8">{s.h1}</h1>
+          <h1 className="heading-xl lg:text-[clamp(2.5rem,4.3vw,4.25rem)] text-primary mb-8">{s.h1}</h1>
           <p className="text-lg md:text-xl text-muted max-w-2xl leading-relaxed mb-10">{s.intro}</p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link to={BOOKING_PATHS[lang].book} className="btn-primary w-full sm:w-auto">
@@ -53,6 +54,7 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
             )}
           </div>
           </div>
+          <ServiceVisual serviceKey={serviceKey} lang={lang} />
         </div>
       </section>
 
@@ -78,7 +80,29 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
       <section className="section-padding bg-surface border-b border-border">
         <div className="container mx-auto px-6">
           <h2 className="heading-section mb-12 md:mb-16">{ui.packages}</h2>
-          {s.packages ? (
+          {s.example && s.packages ? (
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-6 mb-8 items-start">
+              <div className="section-dark bg-background border border-border p-8 md:p-10">
+                <p className="text-muted font-display font-medium">{s.example.label}</p>
+                <p className="text-4xl md:text-5xl font-display font-bold text-accent mt-3 mb-5 leading-tight">{s.example.value}</p>
+                <p className="text-muted leading-relaxed mb-8">{s.example.desc}</p>
+                {s.link && (
+                  <a href={s.link.href} target="_blank" rel="noopener noreferrer" className="btn-primary w-full sm:w-auto">
+                    {s.link.label} <ArrowRight aria-hidden="true" className="w-5 h-5" />
+                  </a>
+                )}
+              </div>
+              <dl className="border border-border bg-background divide-y divide-border">
+                {s.packages.map((p) => (
+                  <div key={p.name} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 px-6 py-5">
+                    <dt className="font-display font-semibold text-primary text-lg">{p.name}</dt>
+                    <dd className="font-display font-bold text-accent text-lg tabular-nums text-right">{p.price}</dd>
+                    <dd className="col-span-2 text-muted text-sm leading-relaxed">{p.desc}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ) : s.packages ? (
             <div className={`grid grid-cols-1 md:grid-cols-2 ${s.packages.length > 2 ? 'lg:grid-cols-3' : ''} gap-6 mb-8`}>
               {s.packages.map((p) => (
                 <div key={p.name} className="border border-border bg-background p-8">

@@ -169,8 +169,9 @@
     "title": "Ready for the next step?",
     "sub": "Let's shape your digital future together.",
     "desc": "Get an honest assessment and concrete suggestions for your business in a non-binding consultation.",
-    "phone_text": "Or call us directly:",
-    "callback": "We usually get back to you within 24 hours."
+    "callback": "We usually get back to you within 24 hours.",
+    "alt_title": "Prefer to call or write?",
+    "write": "Write a message"
   },
   "footer": {
     "imprint": "Imprint",

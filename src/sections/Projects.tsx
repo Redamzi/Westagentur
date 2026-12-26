@@ -68,7 +68,7 @@ const Projects = () => {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col h-full hover:bg-background transition-colors duration-300"
+                className="rise-in group flex flex-col h-full hover:bg-background transition-colors duration-300"
               >
                 <div className="overflow-hidden border-b border-border bg-background">
                   <img

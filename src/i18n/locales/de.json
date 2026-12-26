@@ -169,8 +169,9 @@
     "title": "Bereit für den nächsten Schritt?",
     "sub": "Lassen Sie uns gemeinsam Ihre digitale Zukunft gestalten.",
     "desc": "Erhalten Sie in einem unverbindlichen Gespräch eine ehrliche Einschätzung und konkrete Vorschläge für Ihr Unternehmen.",
-    "phone_text": "Oder rufen Sie uns direkt an:",
-    "callback": "Wir melden uns in der Regel innerhalb von 24 Stunden zurück."
+    "callback": "Wir melden uns in der Regel innerhalb von 24 Stunden zurück.",
+    "alt_title": "Lieber anrufen oder schreiben?",
+    "write": "Nachricht schreiben"
   },
   "footer": {
     "imprint": "Impressum",

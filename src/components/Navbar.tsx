@@ -31,6 +31,7 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
   // Pages without a dark hero always get the solid header.
   const hasDarkHero = page.kind === 'home' || page.kind === 'service' || page.kind === 'case' || page.kind === 'guide';
   const solid = isScrolled || !hasDarkHero;
+  const onBooking = page.kind === 'booking' || page.kind === 'manage';
 
   const navLinks = [
     ...SERVICE_KEYS.map((key) => ({ name: SERVICES[lang][key].navLabel, to: SERVICES[lang][key].path })),
@@ -45,8 +46,8 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
       }`}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
-        <Link to={home} aria-label={lang === 'en' ? 'Westagentur – home' : 'Westagentur – Startseite'} className="text-2xl font-display font-bold tracking-tight text-primary flex items-center gap-3 min-h-[44px]">
-          <LogoMark className="w-9 h-9" />
+        <Link to={home} aria-label={lang === 'en' ? 'Westagentur – home' : 'Westagentur – Startseite'} className="text-xl sm:text-2xl font-display font-bold tracking-tight text-primary flex items-center gap-2 sm:gap-3 min-h-[44px]">
+          <LogoMark className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
           <span>WEST<span className="text-accent italic font-normal">AGENTUR</span></span>
         </Link>
 
@@ -79,16 +80,16 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
         </nav>
 
         {/* Mobile Toggle */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <Link
-            to={switchPath}
-            hrefLang={otherLang}
-            aria-label={lang === 'de' ? 'Switch to English' : 'Auf Deutsch wechseln'}
-            className="text-primary flex items-center justify-center gap-1 text-sm font-medium min-h-[44px] min-w-[44px]"
-          >
-            <Globe className="w-4 h-4" />
-            {otherLang.toUpperCase()}
-          </Link>
+        <div className="flex items-center gap-1 lg:hidden">
+          {!onBooking && (
+            <Link
+              to={BOOKING_PATHS[lang].book}
+              aria-label={BOOKING_TEXT[lang].navLabel}
+              className="btn-primary px-3.5 py-0 h-11 text-sm"
+            >
+              {lang === 'de' ? 'Termin' : 'Book'}
+            </Link>
+          )}
           <button
             className="text-primary flex items-center justify-center min-h-[44px] min-w-[44px]"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -116,6 +117,15 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
               {link.name}
             </Link>
           ))}
+          <Link
+            to={switchPath}
+            hrefLang={otherLang}
+            className="flex items-center gap-2 text-lg font-display font-medium text-muted hover:text-primary py-2"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <Globe aria-hidden="true" className="w-4 h-4" />
+            {lang === 'de' ? 'English' : 'Deutsch'}
+          </Link>
           <Link to={BOOKING_PATHS[lang].book} className="btn-primary w-full mt-4" onClick={() => setMobileMenuOpen(false)}>
             {BOOKING_TEXT[lang].navLabel} <ArrowRight className="w-4 h-4" />
           </Link>
