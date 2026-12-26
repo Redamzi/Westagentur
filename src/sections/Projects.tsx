@@ -3,7 +3,7 @@ import { useTranslation } from '../i18n';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import SectionLabel from '../components/SectionLabel';
-import { CASE_STUDIES } from '../content/caseStudies';
+import { CASE_STUDIES_BY_LANG } from '../content/caseStudies';
 import { BOOKING_PATHS } from '../content/booking';
 
 interface ProjectItem {
@@ -36,7 +36,7 @@ const Projects = () => {
           {featured.map((item) => (
             <Link
               key={item.slug}
-              to={CASE_STUDIES.find((c) => c.slug === item.slug)!.path}
+              to={CASE_STUDIES_BY_LANG[lang].find((c) => c.slug === item.slug)!.path}
               className="section-dark group flex flex-col bg-background border border-border p-8 md:p-10 hover:border-accent transition-colors"
             >
               <SectionLabel>{item.label}</SectionLabel>

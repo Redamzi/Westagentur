@@ -6,8 +6,8 @@ import type { LegalKey } from '../content/legal';
 // Titles only – the legal texts themselves are loaded with the legal page.
 const LEGAL_TITLES: Record<LegalKey, string> = { imprint: 'Impressum', privacy: 'Datenschutzerklärung', tos: 'Allgemeine Geschäftsbedingungen' };
 import { BOOKING_PATHS, BOOKING_TEXT } from '../content/booking';
-import { CASE_STUDIES } from '../content/caseStudies';
-import { GUIDES, GUIDE_INDEX, GUIDE_UI } from '../content/guides';
+import { CASE_STUDIES_BY_LANG } from '../content/caseStudies';
+import { GUIDES_BY_LANG, GUIDE_INDEX_BY_LANG, GUIDE_UI_BY_LANG } from '../content/guides.en';
 import { CONTACT, HOME_PATH, OG_IMAGE, SITE_NAME, SITE_URL, SOCIAL, normalizePath, type Lang } from './site';
 
 export type PageKind = 'home' | 'service' | 'legal' | 'booking' | 'manage' | 'admin' | 'case' | 'guide' | 'notfound';
@@ -77,9 +77,11 @@ const breadcrumb = (lang: Lang, name: string, path: string) => ({
   ],
 });
 
-const breadcrumbTrail = (items: { name: string; path: string }[]) => ({
+const LANGS: Lang[] = ['de', 'en'];
+
+const breadcrumbTrail = (lang: Lang, items: { name: string; path: string }[]) => ({
   '@type': 'BreadcrumbList',
-  itemListElement: [{ name: SERVICE_UI.de.home, path: HOME_PATH.de }, ...items].map((item, i) => ({
+  itemListElement: [{ name: SERVICE_UI[lang].home, path: HOME_PATH[lang] }, ...items].map((item, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: item.name,
@@ -87,56 +89,87 @@ const breadcrumbTrail = (items: { name: string; path: string }[]) => ({
   })),
 });
 
-const guideIndexPage: PageDef = {
-  path: GUIDE_INDEX.path,
-  lang: 'de',
-  kind: 'guide',
-  title: GUIDE_INDEX.title,
-  description: GUIDE_INDEX.description,
-  jsonLd: [
-    organization,
-    {
-      '@type': 'CollectionPage',
-      name: GUIDE_INDEX.headline,
-      description: GUIDE_INDEX.description,
-      url: abs(GUIDE_INDEX.path),
-      inLanguage: 'de',
-      hasPart: GUIDES.map((g) => ({ '@type': 'Article', headline: g.headline, url: abs(g.path) })),
-    },
-    breadcrumbTrail([{ name: GUIDE_UI.label, path: GUIDE_INDEX.path }]),
-  ],
+const guideIndexPage = (lang: Lang): PageDef => {
+  const index = GUIDE_INDEX_BY_LANG[lang];
+  return {
+    path: index.path,
+    lang,
+    kind: 'guide',
+    title: index.title,
+    description: index.description,
+    alternates: { de: GUIDE_INDEX_BY_LANG.de.path, en: GUIDE_INDEX_BY_LANG.en.path },
+    jsonLd: [
+      organization,
+      {
+        '@type': 'CollectionPage',
+        name: index.headline,
+        description: index.description,
+        url: abs(index.path),
+        inLanguage: lang,
+        hasPart: GUIDES_BY_LANG[lang].map((g) => ({ '@type': 'Article', headline: g.headline, url: abs(g.path) })),
+      },
+      breadcrumbTrail(lang, [{ name: GUIDE_UI_BY_LANG[lang].label, path: index.path }]),
+    ],
+  };
 };
 
-const guidePages: PageDef[] = GUIDES.map((g) => ({
-  path: g.path,
-  lang: 'de',
-  kind: 'guide',
-  guideSlug: g.slug,
-  title: g.title,
-  description: g.description,
-  jsonLd: [
-    organization,
-    {
-      '@type': 'Article',
-      headline: g.headline,
-      description: g.description,
-      url: abs(g.path),
-      mainEntityOfPage: abs(g.path),
-      inLanguage: 'de',
-      datePublished: g.published,
-      dateModified: g.updated,
-      image: OG_IMAGE,
-      author: { '@id': ORG_ID },
-      publisher: { '@id': ORG_ID },
-      about: g.topic,
-    },
-    breadcrumbTrail([
-      { name: GUIDE_UI.label, path: GUIDE_INDEX.path },
-      { name: g.topic, path: g.path },
-    ]),
-    faqPage(g.faq),
-  ],
-}));
+const guidePages = (lang: Lang): PageDef[] =>
+  GUIDES_BY_LANG[lang].map((g, i) => ({
+    path: g.path,
+    lang,
+    kind: 'guide',
+    guideSlug: g.slug,
+    title: g.title,
+    description: g.description,
+    alternates: { de: GUIDES_BY_LANG.de[i].path, en: GUIDES_BY_LANG.en[i].path },
+    jsonLd: [
+      organization,
+      {
+        '@type': 'Article',
+        headline: g.headline,
+        description: g.description,
+        url: abs(g.path),
+        mainEntityOfPage: abs(g.path),
+        inLanguage: lang,
+        datePublished: g.published,
+        dateModified: g.updated,
+        image: OG_IMAGE,
+        author: { '@id': ORG_ID },
+        publisher: { '@id': ORG_ID },
+        about: g.topic,
+      },
+      breadcrumbTrail(lang, [
+        { name: GUIDE_UI_BY_LANG[lang].label, path: GUIDE_INDEX_BY_LANG[lang].path },
+        { name: g.topic, path: g.path },
+      ]),
+      faqPage(g.faq),
+    ],
+  }));
+
+const casePages = (lang: Lang): PageDef[] =>
+  CASE_STUDIES_BY_LANG[lang].map((c, i) => ({
+    path: c.path,
+    lang,
+    kind: 'case',
+    caseSlug: c.slug,
+    title: c.title,
+    description: c.description,
+    alternates: { de: CASE_STUDIES_BY_LANG.de[i].path, en: CASE_STUDIES_BY_LANG.en[i].path },
+    jsonLd: [
+      organization,
+      {
+        '@type': 'Article',
+        headline: c.title.replace(/ \| Westagentur$/, ''),
+        description: c.description,
+        url: abs(c.path),
+        inLanguage: lang,
+        author: { '@id': ORG_ID },
+        publisher: { '@id': ORG_ID },
+        about: c.tags,
+      },
+      breadcrumb(lang, c.client, c.path),
+    ],
+  }));
 
 const HOME_META: Record<Lang, { title: string; description: string }> = {
   de: {
@@ -233,30 +266,8 @@ export const PAGES: PageDef[] = [
   homePage('de'),
   homePage('en'),
   ...SERVICE_KEYS.flatMap((key) => [servicePage('de', key), servicePage('en', key)]),
-  ...CASE_STUDIES.map((c): PageDef => ({
-    path: c.path,
-    lang: 'de',
-    kind: 'case',
-    caseSlug: c.slug,
-    title: c.title,
-    description: c.description,
-    jsonLd: [
-      organization,
-      {
-        '@type': 'Article',
-        headline: c.title.replace(/ \| Westagentur$/, ''),
-        description: c.description,
-        url: abs(c.path),
-        inLanguage: 'de',
-        author: { '@id': ORG_ID },
-        publisher: { '@id': ORG_ID },
-        about: c.tags,
-      },
-      breadcrumb('de', c.client, c.path),
-    ],
-  })),
-  guideIndexPage,
-  ...guidePages,
+  ...LANGS.flatMap(casePages),
+  ...LANGS.flatMap((lang) => [guideIndexPage(lang), ...guidePages(lang)]),
   bookingPage('de'),
   bookingPage('en'),
   managePage('de'),

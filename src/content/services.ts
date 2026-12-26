@@ -313,6 +313,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { q: 'Do callers know they are talking to an AI?', a: 'Yes. The assistant transparently introduces itself as an AI assistant.' },
         { q: 'What happens with complex requests?', a: 'The assistant records a callback request or forwards the call to you or your team.' },
         { q: 'Can I test it first?', a: 'Yes – right here in your browser or in a free consultation.' },
+        { q: 'What are the running costs of AI telephony?', a: `Operation costs from €65 per month and includes ${TELEPHONY_EXTRAS.includedMinutes} call minutes. Each additional minute costs ${TELEPHONY_EXTRAS.minute.en}. A dedicated phone number costs ${TELEPHONY_EXTRAS.number.en}; call forwarding from your existing number is at no extra charge. All prices net.` },
       ],
       demo: true,
     },

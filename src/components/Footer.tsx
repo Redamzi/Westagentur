@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from '../i18n';
 import { SERVICES, SERVICE_KEYS } from '../content/services';
 import { legalPath } from '../seo/pages';
-import { GUIDE_INDEX, GUIDE_UI } from '../content/guides';
+import { GUIDE_INDEX_BY_LANG, GUIDE_UI_BY_LANG } from '../content/guides.en';
 import { Camera, ThumbsUp, type LucideIcon } from 'lucide-react';
 import { CONTACT, HOME_PATH, SOCIAL, type Lang } from '../seo/site';
 import ProtectedContact from './ProtectedContact';
@@ -72,7 +72,7 @@ const Footer: React.FC<{ lang: Lang }> = ({ lang }) => {
               ))}
               <li><Link to={`${home}#projekte`} className={linkClass}>{t('nav.referenzen')}</Link></li>
               <li><Link to={`${home}#faq`} className={linkClass}>{t('nav.faq')}</Link></li>
-              {lang === 'de' && <li><Link to={GUIDE_INDEX.path} className={linkClass}>{GUIDE_UI.label}</Link></li>}
+              <li><Link to={GUIDE_INDEX_BY_LANG[lang].path} className={linkClass}>{GUIDE_UI_BY_LANG[lang].label}</Link></li>
             </ul>
           </div>
           <div>

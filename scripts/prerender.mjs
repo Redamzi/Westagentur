@@ -79,7 +79,7 @@ ${list((p) => p.lang === 'de' && p.kind !== 'legal' && p.kind !== 'guide')}
 
 ## Ratgeber
 
-${list((p) => p.kind === 'guide')}
+${list((p) => p.lang === 'de' && p.kind === 'guide')}
 
 ## Pages (English)
 

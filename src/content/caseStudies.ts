@@ -146,4 +146,112 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-export const findCaseStudy = (slug: string) => CASE_STUDIES.find((c) => c.slug === slug);
+/** English versions; same slugs, own paths. */
+export const CASE_STUDIES_EN: CaseStudy[] = [
+  {
+    slug: 'mani-werbedienste',
+    path: '/en/references/mani-werbedienste',
+    client: 'Mani Werbedienste GmbH',
+    title: 'Case Study: Automated Route Planning for Mani Werbedienste | Westagentur',
+    headline: 'A full working day of dispatch becomes a few minutes of review',
+    description:
+      'How a custom-built portal automates dispatch for around a thousand distribution districts: a full working day of planning becomes a few minutes of review.',
+    teaser:
+      'A portal that detects orders on its own, checks the documents and gives agencies, drivers and depots exactly their part. A full working day of dispatch becomes a few minutes of review.',
+    tags: ['AI automation', 'Process automation', 'Portal'],
+    situation: [
+      'Mani Werbedienste GmbH distributes leaflets and newspapers on behalf of large advertisers. For every distribution day an extensive order package arrives – with around a thousand individual distribution districts spread over dozens of routes, plus street directories and maps for every district.',
+      'Until now the entire planning was done by hand: which district goes to which distribution agency? Which driver takes which route? Who supplies which depot? With every new distribution day this work started all over again.',
+    ],
+    solution: [
+      {
+        title: 'Orders are detected automatically',
+        text: 'The system checks the inbox regularly and only processes consignments from approved clients – everything else is submitted for review instead of being executed blindly.',
+      },
+      {
+        title: 'Documents are evaluated automatically',
+        text: 'Quantities, districts, streets and house numbers are captured and checked against the client’s specifications. If a detail is wrong, the system reports the error instead of passing it on.',
+      },
+      {
+        title: 'The allocation is prepared',
+        text: 'Districts are grouped by town and assigned to the responsible distribution agency. Recurring orders draw on the saved planning – only deviations still need a decision.',
+      },
+      {
+        title: 'Everyone gets exactly their part',
+        text: 'Agencies receive their districts with the matching street lists and map sections, drivers their route with loading list and delivery points, depots their quantities and time windows.',
+      },
+      {
+        title: 'Complaints are resolved in seconds',
+        text: 'An address is enough to determine the district, the responsible agency and the distribution date.',
+      },
+    ],
+    result: [
+      'A full working day of dispatch becomes a few minutes of review. Every allocation is documented and verifiable.',
+      'And because the system checks every consignment against the specifications, errors are noticed before they reach the customer – not only through a complaint.',
+    ],
+    highlights: [
+      { value: '~1,000', label: 'distribution districts per distribution day' },
+      { value: 'Minutes', label: 'instead of a full working day of dispatch' },
+      { value: '100%', label: 'of allocations documented' },
+    ],
+    service: { path: '/en/ai-automation', label: 'AI automation' },
+  },
+  {
+    slug: 'direktverteilung',
+    path: '/en/references/direktverteilung',
+    client: 'Direktverteilung.com',
+    title: 'Case Study: Direktverteilung – Platform for Leaflet Distribution | Westagentur',
+    headline: 'Leaflet distribution that is simple, plannable and verifiable',
+    description:
+      'How an online platform brings advertisers and vetted distribution agencies together: area planning on a map, quotes at the push of a button, live GPS proof and secure handling.',
+    teaser:
+      'A platform that brings advertisers together with vetted distribution agencies in their region – from area planning through quotes and live proof to billing, all in one place.',
+    tags: ['Platform', 'Web development', 'Automation'],
+    situation: [
+      'Anyone who wants flyers, leaflets or advertising mail delivered to households faces the same questions: which areas reach my target group? How large does the print run have to be? And above all: which distributor is reputable – and does the advertising really arrive?',
+      'Searching for suitable agencies, obtaining quotes and the lack of proof have so far made household advertising laborious and hard to plan. Direktverteilung takes exactly this work off advertisers’ hands.',
+    ],
+    solution: [
+      {
+        title: '1. Plan the area',
+        text: 'With an intelligent advertising planner the customer selects target areas by postcode on a map. An automatic zone and household analysis shows reach and recommended print run.',
+      },
+      {
+        title: '2. Receive quotes',
+        text: 'Suitable agencies in the region are notified automatically and submit their quote. The customer compares and books online.',
+      },
+      {
+        title: '3. Live proof',
+        text: 'During distribution the customer sees the progress in real time via GPS tracking and photo documentation – transparent proof that the advertising arrives.',
+      },
+      {
+        title: '4. Secure handling',
+        text: 'Payment and communication run protected via the platform. The agency is paid out after completion – with a fair complaints and compensation procedure in case something is not right.',
+      },
+    ],
+    features: {
+      title: 'Automation & convenience',
+      items: [
+        'Automatic area and reach analysis at the push of a button',
+        'Automatic quote and notification process between customer and agency',
+        'Live tracking and photo proof of the ongoing distribution',
+        'Automated, secure payment and payout handling',
+        'Integrated messaging system for direct coordination – without disclosing contact details',
+      ],
+    },
+    result: [
+      'Leaflet distribution becomes simple, plannable and verifiable. Advertisers no longer have to search for reputable distributors themselves – suitable agencies come forward with their quote.',
+      'Live proof via GPS and photo builds trust, and the entire collaboration is handled fairly and transparently on a single platform.',
+    ],
+    highlights: [
+      { value: '4 steps', label: 'from area planning to proof' },
+      { value: 'Live', label: 'GPS tracking and photo documentation' },
+      { value: '1 platform', label: 'for planning, quotes, payment and communication' },
+    ],
+    service: { path: '/en/web-design', label: 'Web design & platforms' },
+  },
+];
+
+export const CASE_STUDIES_BY_LANG: Record<Lang, CaseStudy[]> = { de: CASE_STUDIES, en: CASE_STUDIES_EN };
+
+export const findCaseStudy = (slug: string, lang: Lang = 'de') => CASE_STUDIES_BY_LANG[lang].find((c) => c.slug === slug);

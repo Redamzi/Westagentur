@@ -4,11 +4,11 @@ import { ArrowRight, Check } from 'lucide-react';
 import SectionLabel from '../components/SectionLabel';
 import { CASE_UI, findCaseStudy } from '../content/caseStudies';
 import { BOOKING_PATHS } from '../content/booking';
-import { HOME_PATH } from '../seo/site';
+import { HOME_PATH, type Lang } from '../seo/site';
 
-const CaseStudyPage: React.FC<{ slug: string }> = ({ slug }) => {
-  const study = findCaseStudy(slug)!;
-  const ui = CASE_UI.de;
+const CaseStudyPage: React.FC<{ slug: string; lang?: Lang }> = ({ slug, lang = 'de' }) => {
+  const study = findCaseStudy(slug, lang)!;
+  const ui = CASE_UI[lang];
 
   return (
     <>
@@ -18,9 +18,9 @@ const CaseStudyPage: React.FC<{ slug: string }> = ({ slug }) => {
           <div className="max-w-4xl">
             <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
               <ol className="flex flex-wrap items-center gap-2">
-                <li><Link to={HOME_PATH.de} className="hover:text-accent transition-colors inline-block py-2.5">Start</Link></li>
+                <li><Link to={HOME_PATH[lang]} className="hover:text-accent transition-colors inline-block py-2.5">{lang === 'en' ? 'Home' : 'Start'}</Link></li>
                 <li aria-hidden="true">/</li>
-                <li><Link to={`${HOME_PATH.de}#projekte`} className="hover:text-accent transition-colors inline-block py-2.5">Referenzen</Link></li>
+                <li><Link to={`${HOME_PATH[lang]}#projekte`} className="hover:text-accent transition-colors inline-block py-2.5">{lang === 'en' ? 'References' : 'Referenzen'}</Link></li>
                 <li aria-hidden="true">/</li>
                 <li aria-current="page" className="text-primary">{study.client}</li>
               </ol>
@@ -97,7 +97,7 @@ const CaseStudyPage: React.FC<{ slug: string }> = ({ slug }) => {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <Link to={BOOKING_PATHS.de.book} className="btn-primary">
+            <Link to={BOOKING_PATHS[lang].book} className="btn-primary">
               {ui.cta} <ArrowRight aria-hidden="true" className="w-5 h-5" />
             </Link>
             <Link to={study.service.path} className="btn-ghost">{study.service.label}</Link>
