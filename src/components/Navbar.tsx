@@ -33,10 +33,11 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
   const solid = isScrolled || !hasDarkHero;
   const onBooking = page.kind === 'booking' || page.kind === 'manage';
 
+  // `external`: served by another app on the same domain, so the browser has to load it.
   const navLinks = [
     ...SERVICE_KEYS.map((key) => ({ name: SERVICES[lang][key].navLabel, to: SERVICES[lang][key].path, wide: key === 'blog' })),
     { name: t('nav.referenzen'), to: `${home}#projekte`, wide: false },
-    { name: t('nav.vorlagen'), to: `${home}#vorlagen`, wide: false },
+    { name: t('nav.vorlagen'), to: '/vorlagen/', wide: false, external: true },
     { name: t('nav.faq'), to: `${home}#faq`, wide: false },
   ];
 
@@ -58,6 +59,7 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
             <Link
               key={link.to}
               to={link.to}
+              reloadDocument={'external' in link}
               aria-current={link.to === page.path ? 'page' : undefined}
               className={`text-sm font-medium whitespace-nowrap text-muted hover:text-accent aria-[current=page]:text-primary transition-colors ${link.wide ? 'hidden 2xl:inline' : ''}`}
             >
@@ -112,6 +114,7 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
             <Link
               key={link.to}
               to={link.to}
+              reloadDocument={'external' in link}
               className="text-lg font-display font-medium text-muted hover:text-primary py-2"
               onClick={() => setMobileMenuOpen(false)}
             >
