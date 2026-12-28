@@ -54,3 +54,22 @@ test('chat reads text parts and logs empty replies', async () => {
   app = await startApp({ env: { VAPI_API_KEY: 'k' }, fetchImpl: empty.fetchImpl });
   assert.equal((await app.request('POST', '/api/chat', { input: 'Hi' })).status, 502);
 });
+
+test('first chat message tells Toni which page the visitor is on', async () => {
+  const vapi = fakeVapi({ id: 'c', output: [{ role: 'assistant', content: 'Gern!' }] });
+  app = await startApp({ env: { VAPI_API_KEY: 'k' }, fetchImpl: vapi.fetchImpl });
+  await app.request('POST', '/api/chat', {
+    input: 'Was kostet das?', seite: '/vorlagen/maler/hamm/nr-3/', titel: 'Ruhige Farbflächen',
+  });
+  const first = vapi.calls[0].body.input;
+  assert.match(first, /Webseiten-Vorlage der Westagentur/);
+  assert.match(first, /„Ruhige Farbflächen“/);
+  assert.match(first, /https:\/\/westagentur\.de\/vorlagen\/maler\/hamm\/nr-3\//);
+  assert.ok(first.endsWith('Was kostet das?'));
+
+  await app.request('POST', '/api/chat', { input: 'Und?', chatId: 'c', seite: '/vorlagen/' });
+  assert.equal(vapi.calls[1].body.input, 'Und?');
+
+  await app.request('POST', '/api/chat', { input: 'Hallo', seite: 'https://evil.example/' });
+  assert.equal(vapi.calls[2].body.input, 'Hallo');
+});

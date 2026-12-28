@@ -6,6 +6,7 @@ import { Loader2, MessageSquare, Mic, Phone, PhoneOff, X } from 'lucide-react';
 import { legalPath } from '../seo/pages';
 import { useTranslation } from '../i18n';
 import { useToniChat } from '../components/toni/useToniChat';
+import { currentPage, pageHint } from '../components/toni/pageContext';
 
 // Chat UI is loaded when a visitor switches to "Schreiben" – not with the page.
 const ChatView = lazy(() => import('../components/toni/ToniChat').then((m) => ({ default: m.ChatView })));
@@ -59,7 +60,12 @@ const AIAssistant = ({ onClose }: { onClose: () => void }) => {
     if (vapiRef.current) return vapiRef.current;
     const { default: Vapi } = await import('@vapi-ai/web');
     const vapi = new Vapi(VAPI_PUBLIC_KEY);
-    vapi.on('call-start', () => setStatus('connected'));
+    vapi.on('call-start', () => {
+      setStatus('connected');
+      // Toni erfährt, auf welcher Seite der Besucher gerade ist.
+      const hint = pageHint(currentPage());
+      if (hint) vapi.send({ type: 'add-message', message: { role: 'system', content: hint }, triggerResponseEnabled: false });
+    });
     vapi.on('call-end', () => {
       setStatus('finished');
       setVolume(0);

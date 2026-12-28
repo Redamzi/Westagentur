@@ -7,6 +7,8 @@ import ToniLauncher from './components/toni/ToniLauncher';
 import CTA from './sections/CTA';
 import Home from './pages/Home';
 import { LazyPage } from './pages/lazyPages';
+
+const EmbeddedToni = React.lazy(() => import('./pages/EmbeddedToni'));
 import { findPage, notFoundPage, type PageDef } from './seo/pages';
 import { applyHeadTags } from './seo/head';
 import { langFromPath } from './seo/site';
@@ -75,6 +77,14 @@ function App() {
     });
     return () => cancelAnimationFrame(frame);
   }, [pathname, hash]);
+
+  if (page.kind === 'assistant') {
+    return (
+      <Suspense fallback={null}>
+        <EmbeddedToni />
+      </Suspense>
+    );
+  }
 
   if (page.kind === 'admin') {
     return (

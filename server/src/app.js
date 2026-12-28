@@ -5,6 +5,7 @@ import { SlotTakenError } from './services.js';
 import { createSessions, getStats, passwordMatches } from './admin.js';
 import { createVapiHandler, vapiSecretMatches } from './vapi.js';
 import { isLocalDate } from './time.js';
+import { pageContext } from './pageContext.js';
 
 // Vapi end-of-call reports contain the whole transcript and can be several hundred KB.
 const VAPI_MAX_BODY_BYTES = 5_000_000;
@@ -156,7 +157,12 @@ export const createApp = ({ db, services, config, limiters, logger = console, no
         response = await fetchImpl(VAPI_CHAT_URL, {
           method: 'POST',
           headers: { Authorization: `Bearer ${config.vapiApiKey}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ assistantId: config.vapiAssistantId, input, ...(chatId && { previousChatId: chatId }) }),
+          body: JSON.stringify({
+            assistantId: config.vapiAssistantId,
+            // Erste Nachricht: Toni erfährt, auf welcher Seite der Besucher gerade ist.
+            input: chatId ? input : pageContext(body.seite, body.titel) + input,
+            ...(chatId && { previousChatId: chatId }),
+          }),
           signal: AbortSignal.timeout(45_000),
         });
       } catch (err) {

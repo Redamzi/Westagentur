@@ -10,7 +10,7 @@ import { CASE_STUDIES_BY_LANG } from '../content/caseStudies';
 import { GUIDES_BY_LANG, GUIDE_INDEX_BY_LANG, GUIDE_UI_BY_LANG } from '../content/guides.en';
 import { CONTACT, HOME_PATH, OG_IMAGE, SITE_NAME, SITE_URL, SOCIAL, normalizePath, type Lang } from './site';
 
-export type PageKind = 'home' | 'service' | 'legal' | 'booking' | 'manage' | 'admin' | 'case' | 'guide' | 'notfound';
+export type PageKind = 'home' | 'service' | 'legal' | 'booking' | 'manage' | 'admin' | 'assistant' | 'case' | 'guide' | 'notfound';
 
 export interface PageDef {
   path: string;
@@ -273,6 +273,15 @@ export const PAGES: PageDef[] = [
   managePage('de'),
   managePage('en'),
   ...(Object.keys(LEGAL_PATHS) as LegalKey[]).map(legalPage),
+  {
+    path: '/assistent',
+    lang: 'de',
+    kind: 'assistant',
+    title: 'KI-Assistent | Westagentur',
+    description: '',
+    noindex: true,
+    jsonLd: [],
+  },
   {
     path: '/admin',
     lang: 'de',

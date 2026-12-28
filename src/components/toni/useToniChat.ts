@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { formatAppointment } from '../../content/booking';
 import type { Lang } from '../../seo/site';
+import { currentPage } from './pageContext';
 
 type ChatEntry = { from: 'user' | 'toni' | 'error'; text: string } | { from: 'booking' };
 export type ChatItem = ChatEntry & { id: number };
@@ -66,7 +67,7 @@ export const useToniChat = (lang: Lang) => {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ input, chatId: chatIdRef.current }),
+        body: JSON.stringify({ input, chatId: chatIdRef.current, ...(!chatIdRef.current && currentPage()) }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.reply) throw new Error(data.error ?? `HTTP ${res.status}`);
