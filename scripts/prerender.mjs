@@ -19,7 +19,7 @@ const fontPreloads = PRELOAD_FONTS.map((name) => assets.find((f) => f.startsWith
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace('</head>', `  ${fontPreloads}\n  </head>`);
 
 // Display fonts of the pages with their own look (src/visibility.css, src/blog.css).
-const LOOK_FONTS = { visibility: 'archivo-condensed-', blog: 'besley-', telephony: 'rubik-' };
+const LOOK_FONTS = { visibility: 'archivo-condensed-', blog: 'besley-', telephony: 'rubik-', automation: 'barlow-' };
 const lookFont = (html) => {
   const prefix = LOOK_FONTS[html.match(/data-look="(\w+)"/)?.[1]];
   return prefix && assets.find((f) => f.startsWith(prefix) && f.endsWith('.woff2'));

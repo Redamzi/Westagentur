@@ -1,0 +1,163 @@
+/* Look of the AI automation page only: a request on a conveyor belt.
+   Scoped to [data-look='automation'], set in App.tsx. */
+@font-face {
+  font-family: 'Barlow';
+  src: url('./fonts/barlow-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+[data-look='automation'] {
+  --a-red: #d9001b;
+  --a-red-deep: #b00016;
+  --a-steel: #dde2e4;
+  --a-belt: #24292b;
+  --c-background: 255 255 255;
+  --c-surface: 255 255 255;
+  --c-primary: 18 21 22;
+  --c-muted: 74 82 85;
+  --c-border: 205 211 214;
+  --c-accent: 217 0 27;
+  --c-logo-dot: 217 0 27;
+}
+[data-look='automation'] > header.section-dark {
+  --c-background: 255 255 255;
+  --c-primary: 18 21 22;
+  --c-muted: 18 21 22;
+  --c-accent: 18 21 22;
+  --c-logo-dot: 255 74 88;
+}
+[data-look='automation'] > section.section-dark {
+  --c-background: 18 21 22;
+  --c-surface: 34 39 41;
+  --c-primary: 255 255 255;
+  --c-muted: 196 204 207;
+  --c-border: 70 78 81;
+  --c-accent: 255 104 116;
+}
+[data-look='automation'] > section.section-dark > .grid-bg { display: none; }
+
+.a-display,
+[data-look='automation'] > section.section-dark h2 {
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+/* The line. A machine is always taller than the sheet, so the sheet can change unseen below it:
+   the stretch of every sheet begins and ends under a machine. */
+.a-line {
+  --belt: 19rem;
+  --machine: 17.5rem;
+  --gap: 16.5rem;
+  --sheet: 14.5rem;
+}
+.a-belt {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: var(--belt);
+  transform: translateX(-50%);
+  background:
+    linear-gradient(90deg, #8d979b 0 10px, transparent 10px calc(100% - 10px), #8d979b calc(100% - 10px)),
+    repeating-linear-gradient(#3b4346 0 3px, transparent 3px 3.25rem),
+    var(--a-belt);
+}
+/* Phones: the belt starts below the text. */
+.a-text { position: relative; z-index: 5; margin-inline: -1.5rem; padding-inline: 1.5rem; background: var(--a-steel); }
+.a-stretch.a-stretch-first { top: auto; height: calc(var(--sheet) + 6rem + var(--machine)); padding-top: 1.5rem; }
+.a-gap { height: calc(var(--sheet) + 6rem); }
+.a-station { min-height: calc(var(--machine) + var(--gap)); }
+.a-machine { min-height: var(--machine); box-shadow: 0 18px 30px -8px rgb(0 0 0 / 0.5), 0 -10px 24px -10px rgb(0 0 0 / 0.45); }
+.a-stretch {
+  position: absolute;
+  top: 0;
+  bottom: calc(var(--machine) * -1);
+  left: 50%;
+  width: calc(var(--belt) - 3rem);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.a-station:last-child .a-stretch { bottom: 1.5rem; }
+.a-paper {
+  position: sticky;
+  top: calc(50svh - var(--sheet) / 2 + 2.25rem);
+  height: var(--sheet);
+  padding: 1.15rem 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 10px 18px -4px rgb(0 0 0 / 0.55);
+}
+.a-stamp {
+  position: absolute;
+  right: 1rem;
+  bottom: 1.1rem;
+  padding: 0.35rem 0.7rem 0.45rem;
+  border: 4px solid var(--a-red);
+  background: #fff;
+  color: var(--a-red);
+  font-size: 1.9rem;
+  transform: rotate(-9deg);
+}
+
+/* Operating side of the machine: number and lights. */
+.a-panel { position: absolute; right: 1.75rem; top: 1.5rem; }
+.a-lights { display: flex; gap: 0.5rem; }
+.a-lights i { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #fff; }
+/* Rubber strips at the exit. */
+.a-curtain {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: calc(var(--belt) - 20px);
+  height: 1.5rem;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(90deg, #0d0f10 0 1.35rem, transparent 1.35rem 1.5rem);
+}
+
+@media (min-width: 1024px) {
+  .a-line { --belt: 22rem; }
+  .a-belt { top: 6.5rem; left: auto; right: 1.5rem; transform: none; border-radius: 1.5rem 1.5rem 0 0; box-shadow: inset 0 26px 18px -8px rgb(0 0 0 / 0.7); }
+  .a-stretch.a-stretch-first { top: 6.5rem; height: auto; }
+  .a-stretch { left: auto; right: 3rem; transform: none; }
+  .a-curtain { left: auto; right: calc(1.5rem + 10px); transform: none; }
+  .a-text { margin: 0 calc(var(--belt) + 4.5rem) 0 0; padding-inline: 0; background: none; }
+  .a-panel {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: calc(var(--belt) + 1.5rem);
+    padding: 2rem 2.5rem 2.5rem;
+    background:
+      repeating-linear-gradient(#7d000f 0 5px, transparent 5px 15px) 2.5rem calc(100% - 2.5rem) / 8.5rem 65px no-repeat,
+      var(--a-red-deep);
+  }
+}
+
+/* Four arrows in a row. */
+.a-steps > li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); padding: 1.75rem 1.25rem 3rem; background: var(--a-steel); clip-path: polygon(0 0, 50% 1.5rem, 100% 0, 100% calc(100% - 1.5rem), 50% 100%, 0 calc(100% - 1.5rem)); }
+.a-steps > li:first-child { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.5rem), 50% 100%, 0 calc(100% - 1.5rem)); }
+.a-steps > li + li { margin-top: -0.9rem; padding-top: 3rem; }
+.a-steps > li:last-child { background: var(--a-red); color: #fff; }
+@media (min-width: 1280px) {
+  .a-steps > li { display: flex; flex-direction: column; justify-content: space-between; gap: 5rem; min-height: 25rem; padding: 2.25rem 3rem 2.5rem 4.25rem; clip-path: polygon(0 0, calc(100% - 2.75rem) 0, 100% 50%, calc(100% - 2.75rem) 100%, 0 100%, 2.75rem 50%); }
+  .a-steps > li:first-child { padding-left: 2rem; clip-path: polygon(0 0, calc(100% - 2.75rem) 0, 100% 50%, calc(100% - 2.75rem) 100%, 0 100%); }
+  .a-steps > li + li { margin: 0 0 0 -2rem; padding-top: 2.25rem; }
+}
+
+/* Type plate with four screws. */
+.a-screws i { position: absolute; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: linear-gradient(45deg, transparent 44%, #4b5457 44% 56%, transparent 56%), #a9b3b7; }
+.a-screws i:nth-child(1) { left: 1rem; top: 1rem; }
+.a-screws i:nth-child(2) { right: 1rem; top: 1rem; transform: rotate(50deg); }
+.a-screws i:nth-child(3) { left: 1rem; bottom: 1rem; transform: rotate(80deg); }
+.a-screws i:nth-child(4) { right: 1rem; bottom: 1rem; transform: rotate(20deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes a-arrive { from { transform: translateY(-75svh); } }
+  .a-stretch-first .a-paper { animation: a-arrive 1.3s cubic-bezier(0.2, 0.85, 0.3, 1) backwards; }
+  @keyframes a-work { 0%, 100% { opacity: 1; } 40% { opacity: 0.25; } }
+  .a-lights i { animation: a-work 1.5s ease-in-out infinite; }
+  .a-lights i:nth-child(2) { animation-delay: 0.25s; }
+  .a-lights i:nth-child(3) { animation-delay: 0.5s; }
+}

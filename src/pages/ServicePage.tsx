@@ -5,9 +5,8 @@ import { openToni } from '../components/toni/ToniLauncher';
 import { SERVICES, SERVICE_UI, type ServiceKey } from '../content/services';
 import { HOME_PATH, type Lang } from '../seo/site';
 import { BOOKING_PATHS } from '../content/booking';
-import { CASE_STUDIES_BY_LANG, CASE_UI } from '../content/caseStudies';
-import SectionLabel from '../components/SectionLabel';
 import ServiceVisual from '../components/ServiceVisual';
+import { AutomationPage } from '../components/AutomationPage';
 import { BlogPage } from '../components/BlogPage';
 import { TelephonyPage } from '../components/TelephonyPage';
 import { VisibilityPage } from '../components/VisibilitySections';
@@ -23,6 +22,7 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
   // Pages with their own design.
   if (serviceKey === 'visibility') return <VisibilityPage lang={lang} />;
   if (serviceKey === 'blog') return <BlogPage lang={lang} />;
+  if (serviceKey === 'automation') return <AutomationPage lang={lang} />;
   if (serviceKey === 'telephony') return <TelephonyPage lang={lang} />;
 
   return (
@@ -134,23 +134,6 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
           <p className="text-muted text-lg max-w-3xl">{s.priceNote}</p>
         </div>
       </section>
-
-      {serviceKey === 'automation' && (
-        <section className="section-padding bg-background border-b border-border">
-          <div className="container mx-auto px-6">
-            <Link to={CASE_STUDIES_BY_LANG[lang][0].path} className="section-dark group block bg-background border border-border p-8 md:p-12 hover:border-accent transition-colors">
-              <SectionLabel>{CASE_UI[lang].label} · {CASE_STUDIES_BY_LANG[lang][0].client}</SectionLabel>
-              <h2 className="text-2xl md:text-4xl font-display font-bold text-primary mb-4 max-w-3xl leading-tight">
-                {CASE_STUDIES_BY_LANG[lang][0].headline}
-              </h2>
-              <p className="text-muted text-lg max-w-3xl leading-relaxed mb-8">{CASE_STUDIES_BY_LANG[lang][0].teaser}</p>
-              <span className="inline-flex items-center gap-2 font-display font-medium text-accent">
-                {CASE_UI[lang].read} <ArrowRight aria-hidden="true" className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </span>
-            </Link>
-          </div>
-        </section>
-      )}
 
       {/* Process */}
       <section className="section-padding bg-background border-b border-border">

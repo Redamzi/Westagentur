@@ -1,7 +1,6 @@
 import React from 'react';
 import type { ServiceKey } from '../content/services';
 import type { Lang } from '../seo/site';
-import { FlowFigure } from '../sections/Hero';
 
 /** Screenshot of a customer site inside a plain browser frame. */
 const BrowserFrame = ({ src, alt, className = '' }: { src: string; alt: string; className?: string }) => (
@@ -28,8 +27,6 @@ const TEXT = {
 /** What the service delivers, shown next to the headline of its page. */
 const ServiceVisual: React.FC<{ serviceKey: ServiceKey; lang: Lang }> = ({ serviceKey, lang }) => {
   const t = TEXT[lang];
-
-  if (serviceKey === 'automation') return <FlowFigure lang={lang} />;
 
   if (serviceKey === 'webdesign') {
     return (
