@@ -72,6 +72,8 @@ const Footer: React.FC<{ lang: Lang }> = ({ lang }) => {
               ))}
               <li><Link to={`${home}#projekte`} className={linkClass}>{t('nav.referenzen')}</Link></li>
               <li><Link to={`${home}#faq`} className={linkClass}>{t('nav.faq')}</Link></li>
+              <li><Link to={`${home}#about`} className={linkClass}>{t('nav.about')}</Link></li>
+              <li><Link to={`${home}#kontakt`} className={linkClass}>{t('nav.contact')}</Link></li>
               <li><Link to={GUIDE_INDEX_BY_LANG[lang].path} className={linkClass}>{GUIDE_UI_BY_LANG[lang].label}</Link></li>
             </ul>
           </div>
