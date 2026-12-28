@@ -34,10 +34,10 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
   const onBooking = page.kind === 'booking' || page.kind === 'manage';
 
   const navLinks = [
-    ...SERVICE_KEYS.map((key) => ({ name: SERVICES[lang][key].navLabel, to: SERVICES[lang][key].path })),
-    { name: t('nav.referenzen'), to: `${home}#projekte` },
-    { name: t('nav.vorlagen'), to: `${home}#vorlagen` },
-    { name: t('nav.faq'), to: `${home}#faq` },
+    ...SERVICE_KEYS.map((key) => ({ name: SERVICES[lang][key].navLabel, to: SERVICES[lang][key].path, wide: key === 'blog' })),
+    { name: t('nav.referenzen'), to: `${home}#projekte`, wide: false },
+    { name: t('nav.vorlagen'), to: `${home}#vorlagen`, wide: false },
+    { name: t('nav.faq'), to: `${home}#faq`, wide: false },
   ];
 
   return (
@@ -59,7 +59,7 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
               key={link.to}
               to={link.to}
               aria-current={link.to === page.path ? 'page' : undefined}
-              className="text-sm font-medium whitespace-nowrap text-muted hover:text-accent aria-[current=page]:text-primary transition-colors"
+              className={`text-sm font-medium whitespace-nowrap text-muted hover:text-accent aria-[current=page]:text-primary transition-colors ${link.wide ? 'hidden 2xl:inline' : ''}`}
             >
               {link.name}
             </Link>

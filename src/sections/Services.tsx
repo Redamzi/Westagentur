@@ -2,12 +2,12 @@ import React from 'react';
 import { useTranslation } from '../i18n';
 import SectionLabel from '../components/SectionLabel';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MonitorSmartphone, PhoneCall, Search, ShieldCheck, ShoppingCart, Workflow, type LucideIcon } from 'lucide-react';
+import { ArrowRight, MonitorSmartphone, PenLine, PhoneCall, Search, ShieldCheck, ShoppingCart, Workflow, type LucideIcon } from 'lucide-react';
 import { SERVICES, SERVICE_UI, type ServiceKey } from '../content/services';
 import type { Lang } from '../seo/site';
 
 // Service entries by position in services.items: the four with their own
-// detail page are the main cards, the other two are listed below them.
+// detail page are the main cards (the AI blog follows full width), the other two are listed below them.
 const MAIN: { index: number; key: ServiceKey; icon: LucideIcon }[] = [
   { index: 0, key: 'webdesign', icon: MonitorSmartphone },
   { index: 1, key: 'telephony', icon: PhoneCall },
@@ -51,6 +51,17 @@ const Services = () => {
               </span>
             </Link>
           ))}
+          <Link to={SERVICES[lang].blog.path} className="card-swiss group flex flex-col md:flex-row md:items-center gap-6 md:gap-12 md:col-span-2 md:p-10 lg:p-12">
+            <PenLine aria-hidden="true" strokeWidth={1.5} className="w-10 h-10 shrink-0 text-accent" />
+            <div className="flex-1">
+              <h3 className="text-2xl md:text-3xl font-display font-semibold text-primary mb-4 leading-tight">{SERVICES[lang].blog.navLabel}</h3>
+              <p className="text-muted leading-relaxed font-sans max-w-3xl">{SERVICES[lang].blog.intro}</p>
+            </div>
+            <span className="self-start md:self-center inline-flex items-center gap-2 font-display font-medium text-accent group-hover:underline underline-offset-4">
+              {SERVICE_UI[lang].more}
+              <ArrowRight aria-hidden="true" className="w-4 h-4 motion-safe:transition-transform group-hover:translate-x-1" />
+            </span>
+          </Link>
         </div>
 
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12 mt-2">

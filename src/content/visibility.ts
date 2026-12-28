@@ -17,7 +17,7 @@ export const VISIBILITY_TEXT: Record<Lang, {
   example: string;
 }> = {
   de: {
-    note: '5 € Startguthaben geschenkt · kein Abo',
+    note: '500 Credits geschenkt · kein Abo',
     facts: ['Kein Abo', 'Keine Mindestlaufzeit', 'Höchstbetrag je Monat festlegen', 'Nie eine Nachforderung'],
     featuresTitle: 'Messen, vergleichen, verbessern',
     featuresSub: 'Vier Bausteine, die Sie einzeln nutzen oder automatisch laufen lassen.',
@@ -66,7 +66,7 @@ export const VISIBILITY_TEXT: Record<Lang, {
     ],
   },
   en: {
-    note: '€5 starting credit included · no subscription',
+    note: '500 credits included · no subscription',
     facts: ['No subscription', 'No minimum term', 'Set a monthly cap', 'Never additional charges'],
     featuresTitle: 'Track, compare, improve',
     featuresSub: 'Four building blocks you can use one by one or run automatically.',

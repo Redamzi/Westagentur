@@ -1,6 +1,6 @@
 import type { Lang } from '../seo/site';
 
-export type ServiceKey = 'webdesign' | 'automation' | 'telephony' | 'visibility';
+export type ServiceKey = 'webdesign' | 'automation' | 'telephony' | 'visibility' | 'blog';
 
 export interface ServiceContent {
   path: string;
@@ -28,7 +28,7 @@ export const TELEPHONY_EXTRAS = {
   number: { de: '8,55 € / Monat', en: '€8.55 / month' },
 };
 
-export const SERVICE_KEYS: ServiceKey[] = ['webdesign', 'automation', 'telephony', 'visibility'];
+export const SERVICE_KEYS: ServiceKey[] = ['webdesign', 'automation', 'telephony', 'visibility', 'blog'];
 
 export const SERVICE_UI: Record<Lang, {
   home: string;
@@ -176,7 +176,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       navLabel: 'Google & KI-Sichtbarkeit',
       title: 'Google & KI-Sichtbarkeit für Betriebe | Westagentur',
       description:
-        'Wo steht Ihr Betrieb bei Google – und empfehlen ChatGPT, Gemini, Claude und Perplexity Sie? Vollautomatische Messung mit Verbesserungsvorschlägen. Ohne Abo, 5 € Startguthaben geschenkt.',
+        'Wo steht Ihr Betrieb bei Google – und empfehlen ChatGPT, Gemini, Claude und Perplexity Sie? Vollautomatische Messung mit Verbesserungsvorschlägen. Ohne Abo, 500 Credits geschenkt.',
       h1: 'Google & KI-Sichtbarkeit',
       intro:
         'Kunden suchen heute bei Google und fragen immer öfter ChatGPT & Co. Wir messen vollautomatisch, auf welchem Platz Ihr Betrieb bei Google steht und ob KI-Assistenten Sie empfehlen – und liefern fertige Vorschläge, mit denen Sie besser gefunden werden.',
@@ -186,37 +186,73 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { title: 'Technik-Check', desc: 'Geschwindigkeit, Fehler und Google-Tauglichkeit Ihrer Website – mit klarer Liste, was zu tun ist.' },
         { title: 'Verbesserungsvorschläge', desc: 'Bis zu fünf fertige Vorschläge je Lauf: Seitentitel, Beschreibung, FAQ, Firmendaten und Texte. Sie entscheiden, was eingebaut wird.' },
         { title: 'Bericht als PDF', desc: 'Alle Ergebnisse und Verläufe übersichtlich als PDF, auf Wunsch regelmäßig per E-Mail.' },
-        { title: 'Volle Kostenkontrolle', desc: 'Kein Abo, keine Mindestlaufzeit, keine Nachforderung: Sie laden Guthaben auf und legen einen Höchstbetrag je Monat fest.' },
+        { title: 'Volle Kostenkontrolle', desc: 'Kein Abo, keine Mindestlaufzeit, keine Nachforderung: Sie kaufen Credits und legen einen Höchstbetrag je Monat fest.' },
       ],
       packages: [
         { name: 'Gratis-Analyse', price: '0 €', minPrice: 0, desc: 'Kurzprüfung Ihrer Startseite in etwa 30 Sekunden: Technik, Ladezeit auf dem Handy, Angaben für Google und KI.' },
-        { name: 'Google-Plätze', price: '0,50 €', minPrice: 0.5, desc: 'Je Suchbegriff und Lauf, bis zu 10 Suchbegriffe je Website. Wöchentlich bis vierteljährlich oder von Hand.' },
-        { name: 'KI-Sichtbarkeit', price: '1,00 €', minPrice: 1, desc: 'Je Frage und Lauf, geprüft in ChatGPT, Gemini, Claude und Perplexity. Bis zu 10 Fragen je Website.' },
-        { name: 'Technik-Check', price: '3,00 €', minPrice: 3, desc: 'Je Lauf: Geschwindigkeit, Fehler und Google-Tauglichkeit Ihrer Website.' },
-        { name: 'Verbesserungsvorschläge', price: '5,00 €', minPrice: 5, desc: 'Je Lauf: bis zu fünf fertige Vorschläge für Seitentitel, Beschreibung, FAQ, Firmendaten und Texte.' },
-        { name: 'Bericht als PDF', price: '5,00 €', minPrice: 5, desc: 'Je Bericht: alle Ergebnisse und Verläufe als PDF, per E-Mail.' },
+        { name: 'Google-Plätze', price: '50 Credits', minPrice: 0.5, desc: 'Je Suchbegriff und Lauf, bis zu 10 Suchbegriffe je Website. Wöchentlich bis vierteljährlich oder von Hand.' },
+        { name: 'KI-Sichtbarkeit', price: '100 Credits', minPrice: 1, desc: 'Je Frage und Lauf, geprüft in ChatGPT, Gemini, Claude und Perplexity. Bis zu 10 Fragen je Website.' },
+        { name: 'Technik-Check', price: '300 Credits', minPrice: 3, desc: 'Je Lauf: Geschwindigkeit, Fehler und Google-Tauglichkeit Ihrer Website.' },
+        { name: 'Verbesserungsvorschläge', price: '500 Credits', minPrice: 5, desc: 'Je Lauf: bis zu fünf fertige Vorschläge für Seitentitel, Beschreibung, FAQ, Firmendaten und Texte.' },
+        { name: 'Bericht als PDF', price: '500 Credits', minPrice: 5, desc: 'Je Bericht: alle Ergebnisse und Verläufe als PDF, per E-Mail.' },
       ],
       priceNote:
-        'Alle Preise netto, zzgl. MwSt.; Angebot nur für Unternehmen. Sie zahlen nur, was Sie nutzen: 5 € Startguthaben sind geschenkt, danach laden Sie ab 5 € auf. Ohne Guthaben läuft nichts – es gibt nie eine Nachforderung.',
+        '1 € = 100 Credits, netto, zzgl. MwSt.; Angebot nur für Unternehmen. Sie zahlen nur, was Sie nutzen: 500 Credits sind geschenkt, danach kaufen Sie Credits ab 5 €. Ein Credit-Konto gilt für alle Leistungen. Ohne Credits läuft nichts – es gibt nie eine Nachforderung.',
       example: {
         label: 'Typischer Betrieb',
-        value: 'rund 30 € im Monat',
-        desc: '10 Suchbegriffe alle zwei Wochen, 10 KI-Fragen, Technik-Check und Bericht jeden Monat sowie Vorschläge alle drei Monate. Kein Abo, keine Mindestlaufzeit.',
+        value: 'rund 3.000 Credits im Monat',
+        desc: '10 Suchbegriffe alle zwei Wochen, 10 KI-Fragen, Technik-Check und Bericht jeden Monat sowie Vorschläge alle drei Monate. Das sind rund 30 €. Kein Abo, keine Mindestlaufzeit.',
       },
       steps: [
         { title: 'Gratis-Analyse', desc: 'Sie geben Ihre Website ein und sehen in 30 Sekunden, wo sie steht.' },
-        { title: 'Registrieren', desc: 'Konto anlegen, 5 € Startguthaben erhalten, Suchbegriffe und Mitbewerber eintragen.' },
+        { title: 'Registrieren', desc: 'Konto anlegen, 500 Credits geschenkt bekommen, Suchbegriffe und Mitbewerber eintragen.' },
         { title: 'Automatik einstellen', desc: 'Sie legen fest, was wie oft läuft – oder starten einzelne Läufe von Hand.' },
         { title: 'Verbessern', desc: 'Sie erhalten Ergebnisse, Vorschläge und Berichte und sehen, wie sich Ihre Plätze entwickeln.' },
       ],
       faq: [
         { q: 'Was bedeutet KI-Sichtbarkeit?', a: 'Immer mehr Menschen fragen ChatGPT, Gemini, Claude oder Perplexity nach einem Betrieb in ihrer Nähe. KI-Sichtbarkeit zeigt, ob Ihr Betrieb in diesen Antworten genannt wird – und was Sie dafür tun können.' },
-        { q: 'Was kostet Google & KI-Sichtbarkeit?', a: 'Es gibt kein Abo. Sie zahlen je Lauf aus Ihrem Guthaben: Google-Plätze 0,50 € je Suchbegriff, KI-Sichtbarkeit 1,00 € je Frage, Technik-Check 3,00 €, Verbesserungsvorschläge und Bericht je 5,00 €. 5 € Startguthaben sind geschenkt. Alle Preise netto.' },
-        { q: 'Gibt es eine Mindestlaufzeit?', a: 'Nein. Es gibt weder Abo noch Mindestlaufzeit. Ohne Guthaben läuft nichts, und es gibt nie eine Nachforderung.' },
+        { q: 'Was kostet Google & KI-Sichtbarkeit?', a: 'Es gibt kein Abo. Sie zahlen je Lauf mit Credits (1 € = 100 Credits): Google-Plätze 50 Credits je Suchbegriff, KI-Sichtbarkeit 100 Credits je Frage, Technik-Check 300 Credits, Verbesserungsvorschläge und Bericht je 500 Credits. 500 Credits sind geschenkt. Alle Preise netto.' },
+        { q: 'Gibt es eine Mindestlaufzeit?', a: 'Nein. Es gibt weder Abo noch Mindestlaufzeit. Ohne Credits läuft nichts, und es gibt nie eine Nachforderung.' },
         { q: 'Muss ich an meiner Website etwas ändern?', a: 'Für die Messung nicht. Die Verbesserungsvorschläge erhalten Sie fertig formuliert; Sie entscheiden selbst, was eingebaut wird.' },
         { q: 'Für wen ist das Angebot gedacht?', a: 'Für kleine und mittlere Betriebe – Handwerk, Handel und Dienstleister –, die wissen wollen, wo sie bei Google und in KI-Assistenten stehen. Das Angebot richtet sich ausschließlich an Unternehmen.' },
       ],
       link: { label: 'Gratis-Analyse starten', href: 'https://app.westagentur.de/llms-check' },
+    },
+    blog: {
+      path: '/ki-blog',
+      navLabel: 'KI-Blog',
+      title: 'KI-Blog: Beiträge, die sich selbst schreiben | Westagentur',
+      description:
+        'Neue Blogbeiträge zu echten Kundenfragen, geschrieben für Google und KI-Assistenten. Online erst nach Ihrer Freigabe. Ohne Abo, 150 Credits (1,50 €) je Beitrag.',
+      h1: 'Ein Blog, der sich selbst schreibt',
+      intro:
+        'Kunden stellen Google und ChatGPT Fragen, die Ihr Betrieb beantworten kann. Unser KI-Blog schreibt dazu regelmäßig Beiträge für Ihre Website und veröffentlicht sie, sobald Sie zustimmen.',
+      benefits: [
+        { title: 'Echte Kundenfragen', desc: 'Themen kommen aus Ihren Suchbegriffen und KI-Fragen. Eigene Themen merken Sie einfach vor.' },
+        { title: 'Für Google und KI', desc: 'Jeder Beitrag beginnt mit einer kurzen Antwort, hat klare Zwischenfragen und häufige Fragen samt strukturierter Daten.' },
+        { title: 'Sie geben frei', desc: 'Online geht nur, was Sie freigeben. Auf Wunsch schalten Sie die Veröffentlichung ohne Freigabe ein.' },
+        { title: 'Geprüfte Texte', desc: 'Vor der Übergabe prüfen wir automatisch: keine fremde Telefonnummer, keine Kopie anderer Beiträge.' },
+        { title: 'Ein Einbau', desc: 'Per WordPress-Plugin als normale Beiträge oder mit zwei Zeilen Code auf jeder anderen Website.' },
+        { title: 'Volle Kostenkontrolle', desc: 'Sie bestimmen, wie oft geschrieben wird, und legen einen Höchstbetrag je Monat fest. Kein Abo.' },
+      ],
+      packages: [
+        { name: 'KI-Blog', price: '150 Credits', minPrice: 1.5, desc: 'Je Beitrag, das sind 1,50 €. Wöchentlich, alle zwei Wochen, monatlich oder auf Knopfdruck.' },
+      ],
+      priceNote:
+        '1 € = 100 Credits, netto, zzgl. MwSt.; Angebot nur für Unternehmen. 500 Credits sind zum Start geschenkt. Dasselbe Credit-Konto gilt für alle Leistungen. Entsteht kein brauchbarer Beitrag, bekommen Sie die Credits zurück.',
+      steps: [
+        { title: 'Registrieren', desc: 'Konto anlegen, Website eintragen und 500 Credits geschenkt bekommen.' },
+        { title: 'Verbinden', desc: 'WordPress-Plugin installieren oder den Code auf Ihrer Blog-Seite einfügen.' },
+        { title: 'Lesen und freigeben', desc: 'Sie bekommen eine E-Mail, sobald ein Beitrag fertig ist, und können ihn ändern.' },
+        { title: 'Online', desc: 'Der Beitrag erscheint auf Ihrer Website. Herunternehmen geht jederzeit.' },
+      ],
+      faq: [
+        { q: 'Muss ich jeden Beitrag selbst lesen?', a: 'Wir empfehlen es: Nur Sie kennen Ihren Betrieb genau. Wer das nicht möchte, schaltet die Veröffentlichung ohne Freigabe ein und trägt die Verantwortung für den Inhalt.' },
+        { q: 'Funktioniert das ohne WordPress?', a: 'Ja, mit zwei Zeilen Code auf jeder Website. Die Beiträge lädt dann der Browser nach. Google kann das lesen, viele KI-Assistenten nicht. Mit dem WordPress-Plugin oder auf unserem Hosting stehen die Beiträge fest in Ihrer Website, das ist besser.' },
+        { q: 'Garantiert der Blog bessere Plätze bei Google?', a: 'Nein, das kann niemand versprechen. Gute Antworten auf echte Fragen verbessern die Chance, gefunden und als Quelle genannt zu werden.' },
+        { q: 'Was passiert mit den Beiträgen, wenn ich aufhöre?', a: 'In WordPress bleiben sie als normale Beiträge bestehen, auch wenn Sie das Plugin löschen.' },
+      ],
+      link: { label: 'Konto anlegen', href: 'https://app.westagentur.de/registrieren' },
     },
   },
   en: {
@@ -329,7 +365,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       navLabel: 'Google & AI visibility',
       title: 'Google & AI Visibility for Businesses | Westagentur',
       description:
-        'Where does your business rank on Google – and do ChatGPT, Gemini, Claude and Perplexity recommend you? Fully automated tracking with suggestions. No subscription, €5 starting credit included.',
+        'Where does your business rank on Google – and do ChatGPT, Gemini, Claude and Perplexity recommend you? Fully automated tracking with suggestions. No subscription, 500 credits included.',
       h1: 'Google & AI visibility',
       intro:
         'Customers search on Google and increasingly ask ChatGPT and other AI assistants. We automatically track where your business ranks on Google and whether AI assistants recommend you – and deliver ready-made suggestions to help you get found.',
@@ -339,36 +375,72 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { title: 'Technical check', desc: 'Speed, errors and Google readiness of your website – with a clear list of what to fix.' },
         { title: 'Suggestions', desc: 'Up to five ready-made suggestions per run: page title, description, FAQ, business details and copy. You decide what goes live.' },
         { title: 'PDF report', desc: 'All results and trends in one PDF, sent regularly by email if you like.' },
-        { title: 'Full cost control', desc: 'No subscription, no minimum term, no additional charges: you top up credit and set a monthly cap.' },
+        { title: 'Full cost control', desc: 'No subscription, no minimum term, no additional charges: you buy credits and set a monthly cap.' },
       ],
       packages: [
         { name: 'Free analysis', price: '€0', minPrice: 0, desc: 'Quick check of your home page in about 30 seconds: technology, mobile loading time, details for Google and AI.' },
-        { name: 'Google positions', price: '€0.50', minPrice: 0.5, desc: 'Per keyword and run, up to 10 keywords per website. Weekly to quarterly, or on demand.' },
-        { name: 'AI visibility', price: '€1.00', minPrice: 1, desc: 'Per question and run, checked in ChatGPT, Gemini, Claude and Perplexity. Up to 10 questions per website.' },
-        { name: 'Technical check', price: '€3.00', minPrice: 3, desc: 'Per run: speed, errors and Google readiness of your website.' },
-        { name: 'Suggestions', price: '€5.00', minPrice: 5, desc: 'Per run: up to five ready-made suggestions for page title, description, FAQ, business details and copy.' },
-        { name: 'PDF report', price: '€5.00', minPrice: 5, desc: 'Per report: all results and trends as a PDF, by email.' },
+        { name: 'Google positions', price: '50 credits', minPrice: 0.5, desc: 'Per keyword and run, up to 10 keywords per website. Weekly to quarterly, or on demand.' },
+        { name: 'AI visibility', price: '100 credits', minPrice: 1, desc: 'Per question and run, checked in ChatGPT, Gemini, Claude and Perplexity. Up to 10 questions per website.' },
+        { name: 'Technical check', price: '300 credits', minPrice: 3, desc: 'Per run: speed, errors and Google readiness of your website.' },
+        { name: 'Suggestions', price: '500 credits', minPrice: 5, desc: 'Per run: up to five ready-made suggestions for page title, description, FAQ, business details and copy.' },
+        { name: 'PDF report', price: '500 credits', minPrice: 5, desc: 'Per report: all results and trends as a PDF, by email.' },
       ],
       priceNote:
-        'All prices net, plus VAT; for businesses only. You only pay for what you use: €5 starting credit is included, after that you top up from €5. Nothing runs without credit – there are never additional charges.',
+        '€1 = 100 credits, net, plus VAT; for businesses only. You only pay for what you use: 500 credits are included, after that you buy credits from €5. One credit account covers all services. Nothing runs without credits – there are never additional charges.',
       example: {
         label: 'Typical use',
-        value: 'around €30 per month',
-        desc: '10 keywords every two weeks, 10 AI questions, technical check and report every month plus suggestions every three months. No subscription, no minimum term.',
+        value: 'around 3,000 credits per month',
+        desc: '10 keywords every two weeks, 10 AI questions, technical check and report every month plus suggestions every three months. That is around €30. No subscription, no minimum term.',
       },
       steps: [
         { title: 'Free analysis', desc: 'Enter your website and see where it stands in 30 seconds.' },
-        { title: 'Sign up', desc: 'Create an account, receive €5 starting credit, add keywords and competitors.' },
+        { title: 'Sign up', desc: 'Create an account, receive 500 free credits, add keywords and competitors.' },
         { title: 'Set the schedule', desc: 'You decide what runs how often – or start single runs on demand.' },
         { title: 'Improve', desc: 'You receive results, suggestions and reports and see how your positions develop.' },
       ],
       faq: [
         { q: 'What does AI visibility mean?', a: 'More and more people ask ChatGPT, Gemini, Claude or Perplexity for a business nearby. AI visibility shows whether your business is mentioned in those answers – and what you can do about it.' },
-        { q: 'How much does Google & AI visibility cost?', a: 'There is no subscription. You pay per run from your credit: Google positions €0.50 per keyword, AI visibility €1.00 per question, technical check €3.00, suggestions and report €5.00 each. €5 starting credit is included. All prices net.' },
-        { q: 'Is there a minimum term?', a: 'No. There is neither a subscription nor a minimum term. Nothing runs without credit, and there are never additional charges.' },
+        { q: 'How much does Google & AI visibility cost?', a: 'There is no subscription. You pay per run with credits (€1 = 100 credits): Google positions 50 credits per keyword, AI visibility 100 credits per question, technical check 300 credits, suggestions and report 500 credits each. 500 credits are included. All prices net.' },
+        { q: 'Is there a minimum term?', a: 'No. There is neither a subscription nor a minimum term. Nothing runs without credits, and there are never additional charges.' },
         { q: 'Do I have to change my website?', a: 'Not for the tracking. You receive the suggestions ready to use and decide yourself what goes live.' },
       ],
       link: { label: 'Start free analysis (in German)', href: 'https://app.westagentur.de/llms-check' },
+    },
+    blog: {
+      path: '/en/ai-blog',
+      navLabel: 'AI blog',
+      title: 'AI Blog: Posts That Write Themselves | Westagentur',
+      description:
+        'New blog posts answering real customer questions, written for Google and AI assistants. Published only after your approval. No subscription, 150 credits (€1.50) per post.',
+      h1: 'A blog that writes itself',
+      intro:
+        'Customers ask Google and ChatGPT questions your business can answer. Our AI blog regularly writes posts for your website and publishes them once you approve. Posts are written in German.',
+      benefits: [
+        { title: 'Real customer questions', desc: 'Topics come from your keywords and AI questions. You can queue your own topics too.' },
+        { title: 'For Google and AI', desc: 'Every post starts with a short answer and has clear sub-questions plus an FAQ with structured data.' },
+        { title: 'You approve', desc: 'Only what you approve goes live. If you prefer, you can switch on publishing without approval.' },
+        { title: 'Checked copy', desc: 'We check automatically before handing over: no wrong phone number, no copy of other posts.' },
+        { title: 'One integration', desc: 'As regular posts via the WordPress plugin, or with two lines of code on any other website.' },
+        { title: 'Full cost control', desc: 'You decide how often posts are written and set a monthly cap. No subscription.' },
+      ],
+      packages: [
+        { name: 'AI blog', price: '150 credits', minPrice: 1.5, desc: 'Per post, which is €1.50. Weekly, every two weeks, monthly or on demand.' },
+      ],
+      priceNote:
+        '€1 = 100 credits, net, plus VAT; for businesses only. 500 credits are included to start. The same credit account covers all services. If no usable post is produced, you get your credits back.',
+      steps: [
+        { title: 'Sign up', desc: 'Create an account, add your website and receive 500 free credits.' },
+        { title: 'Connect', desc: 'Install the WordPress plugin or add the code to your blog page.' },
+        { title: 'Read and approve', desc: 'You get an email when a post is ready and can edit it.' },
+        { title: 'Online', desc: 'The post appears on your website. You can take it down at any time.' },
+      ],
+      faq: [
+        { q: 'Do I have to read every post?', a: 'We recommend it: only you know your business in detail. If you prefer not to, you can switch on publishing without approval and take responsibility for the content.' },
+        { q: 'Does it work without WordPress?', a: 'Yes, with two lines of code on any website. The browser then loads the posts. Google can read this, many AI assistants cannot. With the WordPress plugin or on our hosting the posts are part of your website, which works better.' },
+        { q: 'Does the blog guarantee better Google rankings?', a: 'No, nobody can promise that. Good answers to real questions improve your chances of being found and cited.' },
+        { q: 'What happens to the posts if I stop?', a: 'In WordPress they remain as regular posts, even if you delete the plugin.' },
+      ],
+      link: { label: 'Create account (in German)', href: 'https://app.westagentur.de/registrieren' },
     },
   },
 };
