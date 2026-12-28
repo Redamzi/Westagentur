@@ -8,6 +8,7 @@ import { BOOKING_PATHS } from '../content/booking';
 import { CASE_STUDIES_BY_LANG, CASE_UI } from '../content/caseStudies';
 import SectionLabel from '../components/SectionLabel';
 import ServiceVisual from '../components/ServiceVisual';
+import { BlogPage } from '../components/BlogPage';
 import { VisibilityPage } from '../components/VisibilitySections';
 
 interface ServicePageProps {
@@ -18,8 +19,9 @@ interface ServicePageProps {
 const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
   const s = SERVICES[lang][serviceKey];
   const ui = SERVICE_UI[lang];
-  // The visibility page has its own design.
+  // Pages with their own design.
   if (serviceKey === 'visibility') return <VisibilityPage lang={lang} />;
+  if (serviceKey === 'blog') return <BlogPage lang={lang} />;
 
   return (
     <>

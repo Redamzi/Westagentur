@@ -87,7 +87,7 @@ const PACKAGE_COLOR = [COLOR.free, COLOR.rank, COLOR.ai, COLOR.tech, COLOR.sugge
 const blockId = (key: BlockKey) => `block-${key}`;
 /** Same container as header, contact section and footer, so all edges line up. */
 const wrap = 'container mx-auto px-6';
-const pill = 'inline-flex items-center justify-center gap-2 rounded-full min-h-[52px] px-7 font-medium text-lg transition-colors duration-300';
+const pill = 'inline-flex items-center justify-center gap-2 rounded-full min-h-[52px] px-5 sm:px-7 font-medium text-lg transition-colors duration-300';
 
 const ExampleTag = ({ lang }: { lang: Lang }) => (
   <span className="shrink-0 rounded-full border border-current px-3 py-1 text-xs font-medium">{VISIBILITY_TEXT[lang].example}</span>
@@ -152,10 +152,10 @@ const Hero = ({ lang }: { lang: Lang }) => {
           <li key={f.key} className={`v-sheet ${['lg:pt-10', 'lg:pt-0', 'lg:pt-14', 'lg:pt-5'][i]} ${i > 1 ? '-mt-4 lg:mt-0' : ''}`} style={{ animationDelay: `${200 + i * 70}ms` }}>
             <Link
               to={`#${blockId(f.key)}`}
-              className="flex h-full min-h-[10rem] md:min-h-[12rem] -mb-4 pb-8 flex-col justify-between gap-5 rounded-t-3xl p-5 md:p-6"
+              className="flex h-full min-h-[10rem] md:min-h-[12rem] -mb-4 pb-8 flex-col justify-between gap-5 rounded-t-3xl p-4 min-[380px]:p-5 md:p-6"
               style={{ background: COLOR[f.key] }}
             >
-              <span className="flex items-start justify-between gap-2 v-display !leading-[0.95] text-[1.6rem] md:text-4xl">
+              <span className="flex items-start justify-between gap-2 v-display !leading-[0.95] text-[1.25rem] min-[380px]:text-[1.6rem] md:text-4xl">
                 {f.title}
                 <ArrowDown aria-hidden="true" className="hidden sm:block shrink-0 w-6 h-6" />
               </span>
@@ -293,9 +293,9 @@ const SuggestObject = ({ lang }: { lang: Lang }) => {
         <ul className="grid grid-cols-2 gap-x-8 gap-y-5">
           {t.metrics.map((m, i) => (
             <li key={m.label}>
-              <p className="text-sm leading-tight">{m.label}</p>
-              <p className="my-1.5 flex items-baseline gap-2 whitespace-nowrap v-display !leading-none text-3xl tabular-nums">
-                {m.value}
+              <p className="text-sm leading-tight [hyphens:auto] [overflow-wrap:anywhere]">{m.label}</p>
+              <p className="my-1.5 flex flex-wrap items-baseline gap-x-2 v-display !leading-none text-2xl min-[380px]:text-3xl tabular-nums">
+                <span className="whitespace-nowrap">{m.value}</span>
                 {m.change && <span className="font-sans text-sm font-medium tracking-normal text-[color:var(--v-suggest)]">{m.change}</span>}
               </p>
               <Sparkline points={m.points} invert={i === 0} />
@@ -327,7 +327,7 @@ const Panel = ({ feature, lang }: { feature: VisibilityFeature; lang: Lang }) =>
       <section aria-labelledby={`${blockId(feature.key)}-title`} onFocus={reveal} className="v-panel text-primary overflow-hidden pt-20 md:pt-24 pb-14 md:pb-10" style={{ background: COLOR[feature.key] }}>
         <div className={wrap}>
           <h3 id={`${blockId(feature.key)}-title`} className="v-display whitespace-nowrap" style={{ fontSize: `min(${size}vw, 24svh, 13.5rem)` }}>{feature.title}</h3>
-          <div className="mt-8 lg:mt-10 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-20 items-start">
+          <div className="mt-8 lg:mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-20 items-start">
             <div>
               <p className="text-2xl md:text-3xl font-medium leading-tight max-w-[24ch] mb-7">{feature.sub}</p>
               <ul className="space-y-4 mb-8 max-w-[34rem]">

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bot, CalendarCheck, PenLine, PhoneIncoming } from 'lucide-react';
+import { Bot, CalendarCheck, PhoneIncoming } from 'lucide-react';
 import type { ServiceKey } from '../content/services';
 import type { Lang } from '../seo/site';
 import { FlowFigure } from '../sections/Hero';
@@ -38,11 +38,6 @@ const TEXT = {
       ['caller', 'Ja, das passt.'],
     ],
     callResult: 'Termin eingetragen · Zusammenfassung per E-Mail',
-    blogTitle: 'Neuer Beitrag',
-    blogHead: 'Wann muss eine Fassade neu gestrichen werden?',
-    blogShort: 'Kurz gesagt: Wenn die Farbe kreidet, Risse zeigt oder abblättert, meist nach 10 bis 15 Jahren. Lage und Untergrund entscheiden mit.',
-    blogSections: ['Woran erkenne ich den richtigen Zeitpunkt?', 'Welche Jahreszeit passt?', 'Was gehört in ein Angebot?'],
-    blogResult: 'Wartet auf Ihre Freigabe',
   },
   en: {
     web: ['Screenshot of the website DPF-Reinigung-Engels.de', 'Screenshot of the website Geokos-Prospektverteilung.de'],
@@ -55,11 +50,6 @@ const TEXT = {
       ['caller', 'Yes, that works.'],
     ],
     callResult: 'Appointment booked · summary by email',
-    blogTitle: 'New post',
-    blogHead: 'When does a façade need repainting?',
-    blogShort: 'In short: when the paint chalks, cracks or peels, usually after 10 to 15 years. Location and surface matter too.',
-    blogSections: ['How do I spot the right moment?', 'Which season works best?', 'What belongs in a quote?'],
-    blogResult: 'Waiting for your approval',
   },
 } as const;
 
@@ -95,24 +85,6 @@ const ServiceVisual: React.FC<{ serviceKey: ServiceKey; lang: Lang }> = ({ servi
         <p className="mt-5 pt-4 border-t border-border flex items-center gap-2 text-sm text-primary">
           <CalendarCheck aria-hidden="true" className="w-4 h-4 text-accent shrink-0" />
           {t.callResult}
-        </p>
-      </Panel>
-    );
-  }
-
-  if (serviceKey === 'blog') {
-    return (
-      <Panel title={t.blogTitle} note={t.example}>
-        <p className="text-xl font-display font-semibold text-primary leading-snug mb-3">{t.blogHead}</p>
-        <p className="text-sm text-muted leading-relaxed mb-5">{t.blogShort}</p>
-        <ul className="border-t border-border">
-          {t.blogSections.map((line) => (
-            <li key={line} className="py-3 border-b border-border text-sm text-primary">{line}</li>
-          ))}
-        </ul>
-        <p className="mt-5 flex items-center gap-2 text-sm text-primary">
-          <PenLine aria-hidden="true" className="w-4 h-4 text-accent shrink-0" />
-          {t.blogResult}
         </p>
       </Panel>
     );

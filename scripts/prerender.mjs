@@ -18,17 +18,22 @@ const fontPreloads = PRELOAD_FONTS.map((name) => assets.find((f) => f.startsWith
   .join('\n    ');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace('</head>', `  ${fontPreloads}\n  </head>`);
 
-// Display font of the visibility page, which has its own look (src/visibility.css).
-const lookFont = assets.find((f) => f.startsWith('archivo-condensed-') && f.endsWith('.woff2'));
+// Display fonts of the pages with their own look (src/visibility.css, src/blog.css).
+const LOOK_FONTS = { visibility: 'archivo-condensed-', blog: 'besley-' };
+const lookFont = (html) => {
+  const prefix = LOOK_FONTS[html.match(/data-look="(\w+)"/)?.[1]];
+  return prefix && assets.find((f) => f.startsWith(prefix) && f.endsWith('.woff2'));
+};
 
 const write = (url, file) => {
   const { html, head, lang } = render(url);
+  const font = lookFont(html);
   const out = template
     .replace('<html lang="de">', `<html lang="${lang}">`)
     .replace('<!--seo-head-->', head)
     .replace('<!--app-html-->', html)
-    .replace('</head>', html.includes('data-look="visibility"') && lookFont
-      ? `  <link rel="preload" href="/assets/${lookFont}" as="font" type="font/woff2" crossorigin>\n  </head>`
+    .replace('</head>', font
+      ? `  <link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin>\n  </head>`
       : '</head>');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, out);

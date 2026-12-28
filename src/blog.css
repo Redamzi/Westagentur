@@ -1,0 +1,112 @@
+/* Look of the AI blog page only: the blog as a packaged product.
+   Scoped to [data-look='blog'], set in App.tsx. */
+@font-face {
+  font-family: 'Besley';
+  src: url('./fonts/besley.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+[data-look='blog'] {
+  --b-green: #0d4a35;
+  --b-pink: #f8c4d3;
+  --b-pink-deep: #f0a5bb;
+  --b-pale: #fdeaf0;
+  --c-background: 255 255 255;
+  --c-surface: 255 255 255;
+  --c-primary: 9 42 30;
+  --c-muted: 61 86 76;
+  --c-border: 205 219 212;
+  --c-accent: 13 90 62;
+}
+[data-look='blog'] > header.section-dark {
+  --c-background: 255 255 255;
+  --c-primary: 9 42 30;
+  --c-muted: 9 42 30;
+  --c-accent: 9 42 30;
+  --c-logo-dot: 248 196 211;
+}
+[data-look='blog'] > section.section-dark {
+  --c-background: 9 42 30;
+  --c-surface: 14 56 41;
+  --c-primary: 255 255 255;
+  --c-muted: 199 217 208;
+  --c-border: 48 92 75;
+  --c-accent: 248 196 211;
+}
+[data-look='blog'] > section.section-dark > .grid-bg { display: none; }
+[data-look='blog'] .btn-primary,
+[data-look='blog'] .btn-ghost { border-radius: 10px; }
+
+.b-display,
+[data-look='blog'] > section.section-dark h2 {
+  font-family: 'Besley', Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+/* The box. Every face is placed from the centre of a w × h × d block. */
+.b-stage { perspective: 1500px; touch-action: pan-y; cursor: grab; user-select: none; }
+.b-stage:active { cursor: grabbing; }
+.b-box {
+  --w: clamp(13rem, 24vw, 21rem);
+  --h: calc(var(--w) * 1.36);
+  --d: calc(var(--w) * 0.36);
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: rotateX(-7deg) rotateY(var(--turn, -30deg));
+  transition: transform 0.9s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.b-box[data-drag='true'] { transition: none; }
+.b-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  container-type: inline-size;
+}
+.b-front, .b-back { width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); }
+.b-left, .b-right { width: var(--d); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--d) / -2); }
+.b-top { width: var(--w); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--w) / -2); }
+.b-front { transform: translateZ(calc(var(--d) / 2)); }
+.b-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.b-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.b-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.b-top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+@keyframes b-turn-in { from { transform: rotateX(-7deg) rotateY(150deg); } }
+.b-box { animation: b-turn-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+
+/* The unfolded box: a cross of six faces, joined at dashed folds. */
+@media (min-width: 1280px) {
+  .b-net { grid-template-columns: repeat(4, minmax(0, 1fr)); perspective: 1600px; }
+  .b-net > li { aspect-ratio: 1; border-radius: 0; }
+  .b-net > li:nth-child(1) { grid-area: 1 / 2; border-radius: 1.5rem 1.5rem 0 0; }
+  .b-net > li:nth-child(2) { grid-area: 2 / 1; border-radius: 1.5rem 0 0 1.5rem; }
+  .b-net > li:nth-child(3) { grid-area: 2 / 2; }
+  .b-net > li:nth-child(4) { grid-area: 2 / 3; }
+  .b-net > li:nth-child(5) { grid-area: 2 / 4; border-radius: 0 1.5rem 1.5rem 0; }
+  .b-net > li:nth-child(6) { grid-area: 3 / 2; border-radius: 0 0 1.5rem 1.5rem; }
+  .b-net > li:nth-child(1), .b-net > li:nth-child(3) { border-bottom: 2px dashed var(--b-pink); }
+  .b-net > li:nth-child(2), .b-net > li:nth-child(3), .b-net > li:nth-child(4) { border-right: 2px dashed var(--b-pink); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes b-fold-up { from { transform: rotateX(-62deg); } }
+      @keyframes b-fold-down { from { transform: rotateX(62deg); } }
+      @keyframes b-fold-left { from { transform: rotateY(62deg); } }
+      @keyframes b-fold-right { from { transform: rotateY(-62deg); } }
+      .b-net { view-timeline: --b-net; }
+      .b-net > li { animation: linear both; animation-timeline: --b-net; animation-range: entry 5% cover 42%; }
+      .b-net > li:nth-child(1) { transform-origin: bottom; animation-name: b-fold-up; }
+      .b-net > li:nth-child(2) { transform-origin: right; animation-name: b-fold-left; }
+      .b-net > li:nth-child(4) { transform-origin: left; animation-name: b-fold-right; }
+      .b-net > li:nth-child(6) { transform-origin: top; animation-name: b-fold-down; }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .b-box { animation: none; transition: none; }
+}
