@@ -3,6 +3,7 @@
     "leistungen": "Leistungen",
     "about": "Über uns",
     "referenzen": "Referenzen",
+    "vorlagen": "Vorlagen",
     "faq": "FAQ",
     "contact": "Kontakt"
   },
@@ -125,6 +126,15 @@
       "cta": "Erstgespräch buchen"
     }
   },
+  "templates": {
+    "title": "Fertige Webseiten-Vorlagen für Ihr Gewerk",
+    "intro": "Sehen Sie sich Webseiten an, die wir für Handwerk und Mittelstand gestaltet haben. Gefällt Ihnen eine Vorlage, passen wir sie mit Ihren Texten, Bildern und Ihrem Logo an Ihren Betrieb an.",
+    "alt": "Vorschau der Webseiten-Vorlage",
+    "card": "Vorlage ansehen",
+    "tag": "Alle Gewerke",
+    "next": "Die passende Vorlage für Ihren Betrieb finden",
+    "cta": "Alle Vorlagen ansehen"
+  },
   "whyus": {
     "title": "Warum Unternehmen mit uns zusammenarbeiten",
     "reasons": [
@@ -219,6 +229,7 @@
     "about": "Über uns",
     "projects": "Referenzen",
     "whyus": "Warum wir",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "templates": "Vorlagen"
   }
 }

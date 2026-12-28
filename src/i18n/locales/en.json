@@ -3,6 +3,7 @@
     "leistungen": "Services",
     "about": "About us",
     "referenzen": "References",
+    "vorlagen": "Templates",
     "faq": "FAQ",
     "contact": "Contact"
   },
@@ -125,6 +126,15 @@
       "cta": "Book a consultation"
     }
   },
+  "templates": {
+    "title": "Ready-made website templates for your trade",
+    "intro": "Browse websites we designed for trades and small businesses. If you like a template, we adapt it to your business with your texts, images and logo.",
+    "alt": "Preview of the website template",
+    "card": "View template",
+    "tag": "All trades",
+    "next": "Find the right template for your business",
+    "cta": "View all templates"
+  },
   "whyus": {
     "title": "Why companies work with us",
     "reasons": [
@@ -219,6 +229,7 @@
     "about": "About",
     "projects": "Work",
     "whyus": "Why us",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "templates": "Templates"
   }
 }

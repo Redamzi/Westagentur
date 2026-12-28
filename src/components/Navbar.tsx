@@ -36,6 +36,7 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
   const navLinks = [
     ...SERVICE_KEYS.map((key) => ({ name: SERVICES[lang][key].navLabel, to: SERVICES[lang][key].path })),
     { name: t('nav.referenzen'), to: `${home}#projekte` },
+    { name: t('nav.vorlagen'), to: `${home}#vorlagen` },
     { name: t('nav.faq'), to: `${home}#faq` },
   ];
 
@@ -45,20 +46,20 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
         solid ? 'bg-background border-border' : 'section-dark bg-transparent border-transparent'
       }`}
     >
-      <div className="container mx-auto px-6 flex items-center justify-between">
+      <div className="container mx-auto px-6 flex items-center justify-between gap-8">
         <Link to={home} aria-label={lang === 'en' ? 'Westagentur – home' : 'Westagentur – Startseite'} className="text-xl sm:text-2xl font-display font-bold tracking-tight text-primary flex items-center gap-2 sm:gap-3 min-h-[44px]">
           <LogoMark className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
           <span>WEST<span className="text-accent italic font-normal">AGENTUR</span></span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main navigation'} className="hidden lg:flex items-center gap-8">
+        <nav aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main navigation'} className="hidden xl:flex items-center gap-5 2xl:gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
               aria-current={link.to === page.path ? 'page' : undefined}
-              className="text-sm font-medium text-muted hover:text-accent aria-[current=page]:text-primary transition-colors"
+              className="text-sm font-medium whitespace-nowrap text-muted hover:text-accent aria-[current=page]:text-primary transition-colors"
             >
               {link.name}
             </Link>
@@ -74,13 +75,13 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
             {otherLang.toUpperCase()}
           </Link>
 
-          <Link to={BOOKING_PATHS[lang].book} className="btn-primary py-2.5 px-6 text-sm">
+          <Link to={BOOKING_PATHS[lang].book} className="btn-primary py-2.5 px-6 text-sm whitespace-nowrap">
             {BOOKING_TEXT[lang].navLabel} <ArrowRight className="w-4 h-4" />
           </Link>
         </nav>
 
         {/* Mobile Toggle */}
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 xl:hidden">
           {!onBooking && (
             <Link
               to={BOOKING_PATHS[lang].book}
@@ -105,7 +106,7 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
       {mobileMenuOpen && (
         <nav
           aria-label={lang === 'de' ? 'Mobile Navigation' : 'Mobile navigation'}
-          className="reveal-in absolute top-full left-0 right-0 bg-background border-b border-border p-6 flex flex-col gap-2 lg:hidden"
+          className="reveal-in absolute top-full left-0 right-0 bg-background border-b border-border p-6 flex flex-col gap-2 xl:hidden"
         >
           {navLinks.map((link) => (
             <Link
