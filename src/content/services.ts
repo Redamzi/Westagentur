@@ -88,7 +88,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { name: 'Starter', price: '499 €', minPrice: 499, desc: 'Professioneller Onepager oder kompakte Website für einen schnellen, sauberen Auftritt.' },
         { name: 'Pro', price: 'ab 1.329 €', minPrice: 1329, desc: 'Mehrseitige Website mit individuellem Design, SEO-Struktur und Anbindung von Formularen oder Automatisierungen.' },
       ],
-      priceNote: 'Den genauen Umfang und Preis klären wir im kostenlosen Erstgespräch.',
+      priceNote: 'Beim Pro-Paket klären wir den genauen Umfang und Preis im kostenlosen Erstgespräch.',
       steps: [
         { title: 'Erstgespräch & Analyse', desc: 'Wir klären Ziele, Zielgruppe und Umfang.' },
         { title: 'Konzept & Design', desc: 'Struktur, Inhalte und Design werden mit Ihnen abgestimmt.' },
@@ -281,7 +281,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { name: 'Starter', price: '€499', minPrice: 499, desc: 'Professional one-pager or compact website for a fast, clean presence.' },
         { name: 'Pro', price: 'from €1,329', minPrice: 1329, desc: 'Multi-page website with custom design, SEO structure and integrated forms or automations.' },
       ],
-      priceNote: 'We clarify the exact scope and price in a free initial consultation.',
+      priceNote: 'For the Pro package we clarify the exact scope and price in a free initial consultation.',
       steps: [
         { title: 'Consultation & analysis', desc: 'We clarify goals, audience and scope.' },
         { title: 'Concept & design', desc: 'Structure, content and design are agreed with you.' },
