@@ -116,6 +116,15 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
                   <h3 className="text-2xl font-display font-bold text-primary">{p.name}</h3>
                   <p className="text-3xl md:text-4xl font-display font-bold text-accent my-4">{p.price}</p>
                   <p className="text-muted leading-relaxed">{p.desc}</p>
+                  {p.actions && (
+                    <div className="flex flex-col gap-3 mt-6">
+                      {p.actions.map((a, i) => (
+                        <a key={a.href} href={a.href} className={`${i === 0 ? 'btn-primary' : 'btn-ghost'} px-6 text-base text-center w-full`}>
+                          {a.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

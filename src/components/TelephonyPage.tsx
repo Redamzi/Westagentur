@@ -211,7 +211,18 @@ const Prices = ({ lang }: { lang: Lang }) => {
                 <h3 className="text-xl md:text-2xl font-medium">{p.name}</h3>
                 <p className="t-display mt-3 !leading-none text-[length:clamp(2.3rem,5.4vw,4.9rem)]">{p.price}</p>
               </div>
-              <p className="text-lg leading-relaxed">{p.desc}</p>
+              <div className="min-w-0">
+                <p className="text-lg leading-relaxed">{p.desc}</p>
+                {p.actions && (
+                  <div className="mt-6 flex flex-col gap-3">
+                    {p.actions.map((a, n) => (
+                      <a key={a.href} href={a.href} className={`${book} ${n ? 'border-2 border-primary hover:bg-primary hover:text-white' : 'bg-primary text-white hover:opacity-85'}`}>
+                        {a.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           ))}
         </div>

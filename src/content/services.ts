@@ -10,7 +10,7 @@ export interface ServiceContent {
   h1: string;
   intro: string;
   benefits: { title: string; desc: string }[];
-  packages?: { name: string; price: string; minPrice: number; desc: string; /** Price per month instead of one-off. */ monthly?: boolean }[];
+  packages?: { name: string; price: string; minPrice: number; desc: string; /** Price per month instead of one-off. */ monthly?: boolean; /** Buttons below the package (e.g. sign up, order). */ actions?: { label: string; href: string }[] }[];
   priceNote: string;
   steps: { title: string; desc: string }[];
   faq: { q: string; a: string }[];
@@ -155,8 +155,12 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       packages: [
         { name: 'Einrichtung', price: 'ab 1.890 €', minPrice: 1890, desc: 'Einmalig: Gesprächsablauf, Wissen und Stimme auf Ihr Unternehmen abgestimmt, Anbindung von Kalender und E-Mail, Testphase.' },
         { name: 'Betrieb', price: 'ab 65 € / Monat', minPrice: 65, monthly: true, desc: `Laufend: Betrieb des Assistenten inklusive ${TELEPHONY_EXTRAS.includedMinutes} Gesprächsminuten, Auswertung der Gespräche und Anpassungen.` },
+        { name: 'Nach Verbrauch', price: 'ab 30 Credits', minPrice: 0.3, desc: 'Ohne Abo, bequem über Westagentur bezahlt: KI-Assistent für Chat und Anruf auf Ihrer Webseite, angepasst an Ihre Seite und Ihr Angebot, gesteuert über Ihr Konto bei westagentur.de. Chat 30 Credits je Gespräch, Anruf 39 Credits je angefangene Minute.', actions: [
+          { label: 'Mit eigener Webseite: Konto anlegen', href: 'https://app.westagentur.de/registrieren' },
+          { label: 'Ohne Webseite: Webseite bestellen', href: '/vorlagen/' },
+        ] },
       ],
-      priceNote: `Netto-Einstiegspreise. Jede weitere Gesprächsminute kostet ${TELEPHONY_EXTRAS.minute.de}. Eine eigene Rufnummer kostet ${TELEPHONY_EXTRAS.number.de}; Ihre bestehende Nummer nutzen Sie per Rufumleitung ohne Aufpreis. Der genaue Preis hängt von Gesprächsvolumen und Anbindungen ab – nach dem kostenlosen Check erhalten Sie ein konkretes Angebot.`,
+      priceNote: `Nach Verbrauch: 1 € = 100 Credits, netto zzgl. MwSt.; Sie zahlen nur, was Sie nutzen, ohne Credits läuft nichts und es gibt nie eine Nachforderung. Einrichtung und Betrieb: Netto-Einstiegspreise. Jede weitere Gesprächsminute kostet ${TELEPHONY_EXTRAS.minute.de}. Eine eigene Rufnummer kostet ${TELEPHONY_EXTRAS.number.de}; Ihre bestehende Nummer nutzen Sie per Rufumleitung ohne Aufpreis. Der genaue Preis hängt von Gesprächsvolumen und Anbindungen ab – nach dem kostenlosen Check erhalten Sie ein konkretes Angebot.`,
       steps: [
         { title: 'Check', desc: 'Wir klären typische Anrufe, Fragen und Ziele.' },
         { title: 'Einrichtung', desc: 'Stimme, Wissen und Gesprächsablauf werden auf Ihr Unternehmen abgestimmt.' },
@@ -344,8 +348,12 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       packages: [
         { name: 'Setup', price: 'from €1,890', minPrice: 1890, desc: 'One-off: conversation flow, knowledge and voice tailored to your business, calendar and email integration, test phase.' },
         { name: 'Operation', price: 'from €65 / month', minPrice: 65, monthly: true, desc: `Ongoing: running the assistant including ${TELEPHONY_EXTRAS.includedMinutes} call minutes, reviewing calls and adjustments.` },
+        { name: 'Pay as you go', price: 'from 30 credits', minPrice: 0.3, desc: 'No subscription, paid conveniently through Westagentur: AI assistant for chat and calls on your website, tailored to your site and your offer, managed in your account at westagentur.de. Chat 30 credits per conversation, call 39 credits per started minute.', actions: [
+          { label: 'With your own website: create account (in German)', href: 'https://app.westagentur.de/registrieren' },
+          { label: 'No website yet: order a website (in German)', href: '/vorlagen/' },
+        ] },
       ],
-      priceNote: `Net starting prices. Each additional call minute costs ${TELEPHONY_EXTRAS.minute.en}. A dedicated phone number costs ${TELEPHONY_EXTRAS.number.en}; your existing number works via call forwarding at no extra charge. The exact price depends on call volume and integrations – after the free check you receive a concrete quote.`,
+      priceNote: `Pay as you go: €1 = 100 credits, net, plus VAT; you only pay for what you use, nothing runs without credits and there are never additional charges. Setup and operation: net starting prices. Each additional call minute costs ${TELEPHONY_EXTRAS.minute.en}. A dedicated phone number costs ${TELEPHONY_EXTRAS.number.en}; your existing number works via call forwarding at no extra charge. The exact price depends on call volume and integrations – after the free check you receive a concrete quote.`,
       steps: [
         { title: 'Check', desc: 'We clarify typical calls, questions and goals.' },
         { title: 'Setup', desc: 'Voice, knowledge and call flow are tailored to your business.' },
