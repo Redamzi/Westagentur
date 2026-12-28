@@ -19,7 +19,7 @@ const fontPreloads = PRELOAD_FONTS.map((name) => assets.find((f) => f.startsWith
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace('</head>', `  ${fontPreloads}\n  </head>`);
 
 // Display fonts of the pages with their own look (src/visibility.css, src/blog.css).
-const LOOK_FONTS = { visibility: 'archivo-condensed-', blog: 'besley-', telephony: 'rubik-', automation: 'barlow-', references: 'public-sans-' };
+const LOOK_FONTS = { visibility: 'archivo-condensed-', blog: 'besley-', telephony: 'rubik-', automation: 'barlow-', references: 'public-sans-', webdesign: 'krona-one-' };
 const lookFont = (html) => {
   const prefix = LOOK_FONTS[html.match(/data-look="(\w+)"/)?.[1]];
   return prefix && assets.find((f) => f.startsWith(prefix) && f.endsWith('.woff2'));
@@ -73,8 +73,8 @@ const llms = `# Westagentur
 
 ## Leistungen und Preise
 
-- Webdesign Starter: ab 759 € (professioneller Onepager oder kompakte Website)
-- Webdesign Pro: ab 1.329 € (mehrseitige Website mit individuellem Design, SEO-Struktur und Anbindung von Formularen oder Automatisierungen)
+- Webdesign Starter: 499 € einmalig zzgl. MwSt. (professioneller Onepager oder kompakte Website)
+- Webdesign Pro: ab 1.329 € einmalig zzgl. MwSt. (mehrseitige Website mit individuellem Design, SEO-Struktur und Anbindung von Formularen oder Automatisierungen)
 - KI-Automatisierung: Aufbau ab 1.890 € einmalig, Betrieb ab 95 € im Monat; konkretes Angebot nach kostenlosem Prozess-Check
 - KI-Telefonie: KI-Assistent, der Anrufe annimmt, Fragen beantwortet und Termine bucht; Einrichtung ab 1.890 € einmalig, Betrieb ab 65 € im Monat inklusive 100 Gesprächsminuten, jede weitere Minute 0,285 €, eigene Rufnummer 8,55 € im Monat (Rufumleitung von der bestehenden Nummer ohne Aufpreis)
 - Erstgespräch: kostenlos, 30 Minuten per Telefon, online buchbar

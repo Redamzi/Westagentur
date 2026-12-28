@@ -10,6 +10,7 @@ import { AutomationPage } from '../components/AutomationPage';
 import { BlogPage } from '../components/BlogPage';
 import { TelephonyPage } from '../components/TelephonyPage';
 import { VisibilityPage } from '../components/VisibilitySections';
+import { WebdesignPage } from '../components/WebdesignPage';
 
 interface ServicePageProps {
   serviceKey: ServiceKey;
@@ -24,6 +25,7 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
   if (serviceKey === 'blog') return <BlogPage lang={lang} />;
   if (serviceKey === 'automation') return <AutomationPage lang={lang} />;
   if (serviceKey === 'telephony') return <TelephonyPage lang={lang} />;
+  if (serviceKey === 'webdesign') return <WebdesignPage lang={lang} />;
 
   return (
     <>

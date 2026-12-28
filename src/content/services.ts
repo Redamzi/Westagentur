@@ -72,7 +72,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       navLabel: 'Webdesign',
       title: 'Webdesign für den Mittelstand – bundesweit | Westagentur',
       description:
-        'Schnelle, conversion-starke Websites für KMU – individuell entwickelt, SEO-optimiert und DSGVO-konform. Starter ab 759 €, Pro ab 1.329 €.',
+        'Schnelle, conversion-starke Websites für KMU – individuell entwickelt, SEO-optimiert und DSGVO-konform. Starter 499 €, Pro ab 1.329 €, zzgl. MwSt.',
       h1: 'Webdesign für den Mittelstand',
       intro:
         'Wir entwickeln Websites, die nicht nur gut aussehen, sondern Anfragen bringen: schnell geladen, klar strukturiert, auf jedem Gerät stark und von Anfang an für Google optimiert.',
@@ -85,7 +85,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { title: 'Hosting & Wartung', desc: 'Auf Wunsch übernehmen wir Hosting, Updates, Backups und Weiterentwicklung.' },
       ],
       packages: [
-        { name: 'Starter', price: 'ab 759 €', minPrice: 759, desc: 'Professioneller Onepager oder kompakte Website für einen schnellen, sauberen Auftritt.' },
+        { name: 'Starter', price: '499 €', minPrice: 499, desc: 'Professioneller Onepager oder kompakte Website für einen schnellen, sauberen Auftritt.' },
         { name: 'Pro', price: 'ab 1.329 €', minPrice: 1329, desc: 'Mehrseitige Website mit individuellem Design, SEO-Struktur und Anbindung von Formularen oder Automatisierungen.' },
       ],
       priceNote: 'Den genauen Umfang und Preis klären wir im kostenlosen Erstgespräch.',
@@ -97,7 +97,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       ],
       faq: [
         { q: 'Wie lange dauert ein Webdesign-Projekt?', a: 'In der Regel 4–8 Wochen, abhängig vom Umfang und davon, wie schnell Inhalte vorliegen.' },
-        { q: 'Was kostet eine Website?', a: 'Das Starter-Paket beginnt bei 759 €, das Pro-Paket bei 1.329 €. Nach dem Erstgespräch erhalten Sie ein konkretes Angebot.' },
+        { q: 'Was kostet eine Website?', a: 'Das Starter-Paket kostet 499 €, das Pro-Paket beginnt bei 1.329 €, jeweils einmalig zzgl. MwSt. Nach dem Erstgespräch erhalten Sie ein konkretes Angebot.' },
         { q: 'Übernehmen Sie auch bestehende Websites?', a: 'Ja. Wir analysieren Ihre aktuelle Seite und modernisieren sie oder bauen sie gezielt neu auf.' },
       ],
     },
@@ -265,7 +265,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       navLabel: 'Web design',
       title: 'Web Design for SMEs | Westagentur',
       description:
-        'Fast, conversion-focused websites for small and medium-sized businesses – custom built, SEO-optimised and GDPR-compliant. Starter from €759, Pro from €1,329.',
+        'Fast, conversion-focused websites for small and medium-sized businesses – custom built, SEO-optimised and GDPR-compliant. Starter €499, Pro from €1,329, plus VAT.',
       h1: 'Web design for SMEs',
       intro:
         'We build websites that do more than look good – they generate enquiries: fast, clearly structured, strong on every device and optimised for Google from day one.',
@@ -278,7 +278,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
         { title: 'Hosting & maintenance', desc: 'On request we take care of hosting, updates, backups and further development.' },
       ],
       packages: [
-        { name: 'Starter', price: 'from €759', minPrice: 759, desc: 'Professional one-pager or compact website for a fast, clean presence.' },
+        { name: 'Starter', price: '€499', minPrice: 499, desc: 'Professional one-pager or compact website for a fast, clean presence.' },
         { name: 'Pro', price: 'from €1,329', minPrice: 1329, desc: 'Multi-page website with custom design, SEO structure and integrated forms or automations.' },
       ],
       priceNote: 'We clarify the exact scope and price in a free initial consultation.',
@@ -290,7 +290,7 @@ export const SERVICES: Record<Lang, Record<ServiceKey, ServiceContent>> = {
       ],
       faq: [
         { q: 'How long does a web design project take?', a: 'Usually 4–8 weeks, depending on scope and how quickly content is available.' },
-        { q: 'How much does a website cost?', a: 'The Starter package starts at €759, the Pro package at €1,329. After the consultation you receive a concrete quote.' },
+        { q: 'How much does a website cost?', a: 'The Starter package costs €499, the Pro package starts at €1,329, each one-off plus VAT. After the consultation you receive a concrete quote.' },
         { q: 'Do you take over existing websites?', a: 'Yes. We analyse your current site and modernise or rebuild it.' },
       ],
     },
