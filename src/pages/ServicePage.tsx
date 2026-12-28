@@ -9,6 +9,7 @@ import { CASE_STUDIES_BY_LANG, CASE_UI } from '../content/caseStudies';
 import SectionLabel from '../components/SectionLabel';
 import ServiceVisual from '../components/ServiceVisual';
 import { BlogPage } from '../components/BlogPage';
+import { TelephonyPage } from '../components/TelephonyPage';
 import { VisibilityPage } from '../components/VisibilitySections';
 
 interface ServicePageProps {
@@ -22,6 +23,7 @@ const ServicePage: React.FC<ServicePageProps> = ({ serviceKey, lang }) => {
   // Pages with their own design.
   if (serviceKey === 'visibility') return <VisibilityPage lang={lang} />;
   if (serviceKey === 'blog') return <BlogPage lang={lang} />;
+  if (serviceKey === 'telephony') return <TelephonyPage lang={lang} />;
 
   return (
     <>

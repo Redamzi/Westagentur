@@ -1,5 +1,4 @@
 import React from 'react';
-import { Bot, CalendarCheck, PhoneIncoming } from 'lucide-react';
 import type { ServiceKey } from '../content/services';
 import type { Lang } from '../seo/site';
 import { FlowFigure } from '../sections/Hero';
@@ -16,40 +15,12 @@ const BrowserFrame = ({ src, alt, className = '' }: { src: string; alt: string; 
   </div>
 );
 
-const Panel = ({ title, note, children }: { title: string; note: string; children: React.ReactNode }) => (
-  <div className="border border-border bg-surface p-6 xl:p-7 shadow-2xl shadow-black">
-    <div className="flex items-baseline justify-between gap-4 pb-4 mb-5 border-b border-border">
-      <p className="font-display font-semibold text-primary">{title}</p>
-      <p className="text-xs text-muted uppercase tracking-wider">{note}</p>
-    </div>
-    {children}
-  </div>
-);
-
 const TEXT = {
   de: {
     web: ['Bildschirmfoto der Website DPF-Reinigung-Engels.de', 'Bildschirmfoto der Website Geokos-Prospektverteilung.de'],
-    callTitle: 'So klingt ein Anruf',
-    example: 'Beispiel',
-    call: [
-      ['bot', 'Guten Tag, hier ist der KI-Assistent der Firma Muster. Wie kann ich Ihnen helfen?'],
-      ['caller', 'Meine Heizung ist ausgefallen. Ich brauche möglichst schnell einen Termin.'],
-      ['bot', 'Das tut mir leid. Morgen um 8:30 Uhr ist ein Termin frei – passt das für Sie?'],
-      ['caller', 'Ja, das passt.'],
-    ],
-    callResult: 'Termin eingetragen · Zusammenfassung per E-Mail',
   },
   en: {
     web: ['Screenshot of the website DPF-Reinigung-Engels.de', 'Screenshot of the website Geokos-Prospektverteilung.de'],
-    callTitle: 'What a call sounds like',
-    example: 'Example',
-    call: [
-      ['bot', 'Hello, this is the AI assistant of Sample Ltd. How can I help you?'],
-      ['caller', 'My heating has failed. I need an appointment as soon as possible.'],
-      ['bot', 'I am sorry to hear that. There is a slot tomorrow at 8:30 am – does that suit you?'],
-      ['caller', 'Yes, that works.'],
-    ],
-    callResult: 'Appointment booked · summary by email',
   },
 } as const;
 
@@ -66,27 +37,6 @@ const ServiceVisual: React.FC<{ serviceKey: ServiceKey; lang: Lang }> = ({ servi
         <BrowserFrame src="/projects/dpf-reinigung-engels.webp" alt={t.web[0]} />
         <BrowserFrame src="/projects/geokos.webp" alt={t.web[1]} className="absolute bottom-0 right-0 w-[62%]" />
       </div>
-    );
-  }
-
-  if (serviceKey === 'telephony') {
-    return (
-      <Panel title={t.callTitle} note={t.example}>
-        <ol className="space-y-3">
-          {t.call.map(([who, line]) => (
-            <li key={line} className={`flex gap-3 ${who === 'caller' ? 'flex-row-reverse text-right' : ''}`}>
-              <span className={`shrink-0 w-9 h-9 flex items-center justify-center border ${who === 'bot' ? 'border-accent/60 bg-accent/10 text-accent' : 'border-border text-muted'}`}>
-                {who === 'bot' ? <Bot aria-hidden="true" className="w-4 h-4" /> : <PhoneIncoming aria-hidden="true" className="w-4 h-4" />}
-              </span>
-              <p className={`px-4 py-2.5 border text-sm leading-relaxed ${who === 'bot' ? 'border-border bg-background text-primary' : 'border-border text-muted'}`}>{line}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-5 pt-4 border-t border-border flex items-center gap-2 text-sm text-primary">
-          <CalendarCheck aria-hidden="true" className="w-4 h-4 text-accent shrink-0" />
-          {t.callResult}
-        </p>
-      </Panel>
     );
   }
 

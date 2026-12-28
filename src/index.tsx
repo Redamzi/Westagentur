@@ -15,6 +15,7 @@ import { langFromPath } from './seo/site';
 import './index.css';
 import './visibility.css';
 import './blog.css';
+import './telephony.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
