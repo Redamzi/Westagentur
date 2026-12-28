@@ -1,0 +1,78 @@
+/* Look of the Google & AI visibility page only. Everything is scoped to [data-look='visibility'],
+   set in App.tsx, so header, contact section and footer follow without changing their code. */
+@font-face {
+  font-family: 'Archivo Condensed';
+  src: url('./fonts/archivo-condensed.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+[data-look='visibility'] {
+  --ink: 22 16 13;
+  --v-hero: #ff6038;
+  --v-ai: #c9b8ff;
+  --v-rank: #b9e657;
+  --v-tech: #93cfff;
+  --v-suggest: #ffd94d;
+  --c-background: 255 255 255;
+  --c-surface: 255 255 255;
+  --c-primary: var(--ink);
+  --c-muted: 86 74 68;
+  --c-border: 222 214 209;
+  --c-accent: 178 48 14;
+}
+/* Header while it lies on the coloured hero */
+[data-look='visibility'] > header.section-dark {
+  --c-background: 255 255 255;
+  --c-primary: var(--ink);
+  --c-muted: var(--ink);
+  --c-accent: var(--ink);
+  --c-logo-dot: 255 96 56;
+}
+/* Contact section */
+[data-look='visibility'] > section.section-dark {
+  --c-background: var(--ink);
+  --c-surface: 34 26 22;
+  --c-primary: 255 255 255;
+  --c-muted: 205 195 189;
+  --c-border: 74 61 54;
+  --c-accent: 255 122 84;
+}
+[data-look='visibility'] > section.section-dark > .grid-bg { display: none; }
+[data-look='visibility'] .btn-primary,
+[data-look='visibility'] .btn-ghost { border-radius: 999px; }
+
+.v-display {
+  font-family: 'Archivo Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.84;
+}
+[data-look='visibility'] > section.section-dark h2 {
+  font-family: 'Archivo Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+/* Entrance: the headline rises, then the four sheets come up from the bottom edge. */
+@keyframes v-rise { from { translate: 0 60%; opacity: 0; } }
+@keyframes v-sheet { from { translate: 0 100%; } }
+.v-rise { animation: v-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.v-sheet { animation: v-sheet 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.v-sheet > a { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.v-sheet > a:hover, .v-sheet > a:focus-visible { transform: translateY(-14px); }
+
+/* Each building block stays put while the next colour floods over it. */
+@media (min-width: 1024px) and (min-height: 760px) {
+  .v-panel { position: sticky; top: 0; min-height: 100svh; }
+}
+@supports (animation-timeline: view()) {
+  @keyframes v-object { from { translate: 0 9rem; rotate: 5deg; } }
+  .v-object { animation: v-object linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-rise, .v-sheet, .v-object { animation: none; }
+  .v-sheet > a { transition: none; }
+  .v-panel { position: relative; }
+}

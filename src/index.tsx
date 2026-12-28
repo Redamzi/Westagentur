@@ -13,6 +13,7 @@ import { loadPage } from './pages/lazyPages';
 import i18n from './i18n';
 import { langFromPath } from './seo/site';
 import './index.css';
+import './visibility.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

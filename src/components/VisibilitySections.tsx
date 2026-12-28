@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, FileText, Minus, Search, Sparkles, TrendingUp } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, Minus, Plus, TrendingUp } from 'lucide-react';
 import { SERVICES, SERVICE_UI } from '../content/services';
 import { VISIBILITY_TEXT, type VisibilityFeature } from '../content/visibility';
 import { BOOKING_PATHS } from '../content/booking';
@@ -69,7 +69,29 @@ const SAMPLE = {
 } as const;
 
 const AI_NAMES: [string, boolean][] = [['ChatGPT', true], ['Gemini', true], ['Claude', false], ['Perplexity', true]];
-const RIVAL_BARS = [78, 61, 46, 30];
+/** Sample ranking for the first keyword: place -> index in [you, ...rivals]. */
+const LADDER: Record<number, number> = { 2: 1, 4: 0, 6: 2, 9: 3 };
+
+type BlockKey = VisibilityFeature['key'];
+/** Every building block has one colour: on its sheet in the hero, its panel and its price. */
+const COLOR: Record<BlockKey | 'free', string> = {
+  free: 'var(--v-hero)',
+  ai: 'var(--v-ai)',
+  rank: 'var(--v-rank)',
+  tech: 'var(--v-tech)',
+  suggest: 'var(--v-suggest)',
+};
+/** Colour of each entry in SERVICES[lang].visibility.packages, same order. */
+const PACKAGE_COLOR = [COLOR.free, COLOR.rank, COLOR.ai, COLOR.tech, COLOR.suggest, COLOR.suggest];
+
+const blockId = (key: BlockKey) => `block-${key}`;
+/** Same container as header, contact section and footer, so all edges line up. */
+const wrap = 'container mx-auto px-6';
+const pill = 'inline-flex items-center justify-center gap-2 rounded-full min-h-[52px] px-7 font-medium text-lg transition-colors duration-300';
+
+const ExampleTag = ({ lang }: { lang: Lang }) => (
+  <span className="shrink-0 rounded-full border border-current px-3 py-1 text-xs font-medium">{VISIBILITY_TEXT[lang].example}</span>
+);
 
 const Sparkline = ({ points, invert = false }: { points: readonly number[]; invert?: boolean }) => {
   const min = Math.min(...points);
@@ -80,240 +102,379 @@ const Sparkline = ({ points, invert = false }: { points: readonly number[]; inve
     return `${(i / (points.length - 1)) * 120},${y.toFixed(1)}`;
   });
   return (
-    <svg aria-hidden="true" viewBox="0 0 120 32" preserveAspectRatio="none" className="w-full h-8 text-accent">
-      <polyline points={coords.join(' ')} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+    <svg aria-hidden="true" viewBox="0 0 120 32" preserveAspectRatio="none" className="w-full h-6">
+      <polyline points={coords.join(' ')} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 };
 
-const ExampleTag = ({ lang }: { lang: Lang }) => (
-  <span className="text-[11px] font-display uppercase tracking-[0.2em] text-muted">{VISIBILITY_TEXT[lang].example}</span>
-);
-
-/** Centered hero with a sample dashboard, used instead of the two-column service hero. */
-export const VisibilityHero = ({ lang }: { lang: Lang }) => {
+const Hero = ({ lang }: { lang: Lang }) => {
   const s = SERVICES[lang].visibility;
   const ui = SERVICE_UI[lang];
   const v = VISIBILITY_TEXT[lang];
-  const t = SAMPLE[lang];
+  const cut = s.h1.indexOf('& ') + 2;
 
   return (
-    <section className="section-dark relative bg-background border-b border-border overflow-hidden pt-28 md:pt-36 pb-14 md:pb-20">
-      <div className="absolute inset-0 grid-bg opacity-40" />
-      <div className="absolute left-1/2 top-[55%] -translate-x-1/2 w-[90vw] max-w-[1100px] aspect-[2/1] bg-[radial-gradient(closest-side,rgb(var(--c-accent)/0.14),transparent)] pointer-events-none" />
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
-            <ol className="flex flex-wrap items-center justify-center gap-2">
-              <li>
-                <Link to={HOME_PATH[lang]} className="hover:text-accent transition-colors inline-block py-2.5">{ui.home}</Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-primary">{s.navLabel}</li>
-            </ol>
-          </nav>
-          <h1 className="heading-xl lg:text-[clamp(3rem,5.4vw,5rem)] text-primary mb-6 [text-wrap:balance]">{s.h1}</h1>
-          <p className="text-lg md:text-xl text-muted leading-relaxed mb-10 max-w-3xl mx-auto [text-wrap:pretty]">{s.intro}</p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            {s.link && (
-              <a href={s.link.href} target="_blank" rel="noopener noreferrer" className="btn-primary w-full sm:w-auto">
-                {s.link.label} <ArrowRight aria-hidden="true" className="w-5 h-5" />
-              </a>
-            )}
-            <Link to={BOOKING_PATHS[lang].book} className="btn-ghost w-full sm:w-auto">{ui.cta}</Link>
-          </div>
-          <p className="mt-5 text-sm text-muted">{v.note}</p>
-        </div>
-
-        {/* Sample dashboard */}
-        <div aria-hidden="true" className="relative max-w-5xl mx-auto mt-14 md:mt-20">
-          <div className="hidden md:grid grid-cols-4 gap-3 px-10 opacity-60">
-            {t.back.map((label) => (
-              <div key={label} className="border border-border border-b-0 bg-surface px-4 pt-3 pb-8 text-[11px] font-display uppercase tracking-[0.18em] text-muted truncate">{label}</div>
-            ))}
-          </div>
-          <div className="relative md:-mt-4 border border-border bg-surface shadow-2xl shadow-black">
-            <div className="flex flex-wrap items-center justify-between gap-3 px-5 md:px-6 py-4 border-b border-border">
-              <div className="inline-flex border border-border text-sm font-display">
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-primary/10 text-primary"><Search className="w-3.5 h-3.5" />{t.google}</span>
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 text-muted"><Sparkles className="w-3.5 h-3.5 text-accent" />{t.ai}</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <span className="hidden sm:inline text-xs text-muted">ChatGPT · Gemini · Claude · Perplexity</span>
-                <ExampleTag lang={lang} />
-              </div>
+    <section className="relative overflow-hidden bg-[var(--v-hero)] text-primary pt-24 md:pt-28">
+      <div className={wrap}>
+        <nav aria-label="Breadcrumb" className="mb-3 text-sm">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li>
+              <Link to={HOME_PATH[lang]} className="inline-block py-2.5 underline-offset-4 hover:underline">{ui.home}</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="font-medium">{s.navLabel}</li>
+          </ol>
+        </nav>
+        <h1 className="v-display !leading-[0.95] text-[length:min(15.2vw,24svh)]">
+          <span className="block v-rise">{s.h1.slice(0, cut)}</span>
+          <span className="block v-rise whitespace-nowrap [animation-delay:80ms]">{s.h1.slice(cut)}</span>
+        </h1>
+        <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+          <p className="max-w-[44rem] text-lg md:text-xl leading-relaxed [text-wrap:pretty]">{s.intro}</p>
+          <div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              {s.link && (
+                <a href={s.link.href} target="_blank" rel="noopener noreferrer" className={`${pill} bg-primary text-white hover:bg-white hover:text-primary`}>
+                  {s.link.label} <ArrowRight aria-hidden="true" className="w-5 h-5" />
+                </a>
+              )}
+              <Link to={BOOKING_PATHS[lang].book} className={`${pill} border-2 border-primary hover:bg-primary hover:text-white`}>{ui.cta}</Link>
             </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-border">
-              {t.metrics.map((m, i) => (
-                <div key={m.label} className="bg-surface p-5 md:p-6">
-                  <p className="text-[11px] font-display uppercase tracking-[0.16em] text-muted min-h-[2.5em]">{m.label}</p>
-                  <p className="mt-2 flex flex-wrap items-baseline gap-x-2 font-display font-bold text-primary text-2xl md:text-3xl tabular-nums">
-                    {m.value}
-                    {m.change && <span className="inline-flex items-center gap-1 text-sm font-medium text-accent"><TrendingUp className="w-3.5 h-3.5" />{m.change}</span>}
-                  </p>
-                  <div className="mt-4"><Sparkline points={m.points} invert={i === 0} /></div>
-                </div>
-              ))}
-            </div>
+            <p className="mt-3 text-base sm:text-center">{v.note}</p>
           </div>
         </div>
-
-        <ul className="mt-10 md:mt-14 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-muted">
-          {v.facts.map((fact) => (
-            <li key={fact} className="flex items-center gap-2"><Check aria-hidden="true" className="w-4 h-4 text-accent" />{fact}</li>
-          ))}
-        </ul>
       </div>
+
+      {/* Four coloured sheets, one per building block; they lead to the panels below. */}
+      <ul className={`${wrap} mt-10 md:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-2 md:gap-x-3`}>
+        {v.features.map((f, i) => (
+          <li key={f.key} className={`v-sheet ${['lg:pt-10', 'lg:pt-0', 'lg:pt-14', 'lg:pt-5'][i]} ${i > 1 ? '-mt-4 lg:mt-0' : ''}`} style={{ animationDelay: `${200 + i * 70}ms` }}>
+            <Link
+              to={`#${blockId(f.key)}`}
+              className="flex h-full min-h-[10rem] md:min-h-[12rem] -mb-4 pb-8 flex-col justify-between gap-5 rounded-t-3xl p-5 md:p-6"
+              style={{ background: COLOR[f.key] }}
+            >
+              <span className="flex items-start justify-between gap-2 v-display !leading-[0.95] text-[1.6rem] md:text-4xl">
+                {f.title}
+                <ArrowDown aria-hidden="true" className="hidden sm:block shrink-0 w-6 h-6" />
+              </span>
+              <span className="text-[0.95rem] md:text-base leading-snug">{f.sub}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 };
 
-const Frame = ({ lang, title, children }: { lang: Lang; title: string; children: React.ReactNode }) => (
-  <div aria-hidden="true" className="section-dark bg-background border border-border p-5 sm:p-8">
-    <div className="border border-border bg-surface">
-      <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-border">
-        <p className="font-display font-semibold text-primary text-sm">{title}</p>
-        <ExampleTag lang={lang} />
-      </div>
-      <div className="p-5">{children}</div>
+const Sheet = ({ lang, title, className = '', children }: { lang: Lang; title: string; className?: string; children: React.ReactNode }) => (
+  <div aria-hidden="true" className={`rounded-[2rem] bg-white p-6 md:p-8 ${className}`}>
+    <div className="mb-6 flex items-center justify-between gap-4">
+      <p className="font-medium">{title}</p>
+      <ExampleTag lang={lang} />
     </div>
+    {children}
   </div>
 );
 
-const FeatureVisual = ({ feature, lang }: { feature: VisibilityFeature; lang: Lang }) => {
+/** A question from a customer and what the four assistants make of it. */
+const AiObject = ({ lang }: { lang: Lang }) => {
   const t = SAMPLE[lang];
+  return (
+    <div aria-hidden="true">
+      <div className="relative rounded-[2rem] rounded-bl-none bg-white p-7 md:p-9">
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <p>{t.asked}</p>
+          <ExampleTag lang={lang} />
+        </div>
+        <p className="v-display !leading-[0.98] text-4xl md:text-[3.4rem]">{t.question}</p>
+      </div>
+      <ul className="mt-4 grid sm:grid-cols-2 gap-3">
+        {AI_NAMES.map(([name, yes]) => (
+          <li key={name} className={`flex items-center justify-between gap-3 rounded-full px-6 py-4 ${yes ? 'bg-primary text-white' : 'border-2 border-dashed border-primary'}`}>
+            <span className="font-medium text-lg">{name}</span>
+            <span className="inline-flex items-center gap-1.5">
+              {yes ? <Check className="w-5 h-5" /> : <Minus className="w-5 h-5" />}
+              {yes ? t.yes : t.no}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
 
-  if (feature.key === 'ai') {
-    return (
-      <Frame lang={lang} title={feature.title}>
-        <p className="text-[11px] font-display uppercase tracking-[0.18em] text-muted mb-2">{t.asked}</p>
-        <p className="border border-border bg-background px-4 py-3 text-sm text-primary leading-relaxed mb-5">{t.question}</p>
-        <ul className="divide-y divide-border border-t border-border">
-          {AI_NAMES.map(([name, yes]) => (
-            <li key={name} className="flex items-center justify-between gap-4 py-3 text-sm">
-              <span className="font-display font-medium text-primary">{name}</span>
-              <span className={`inline-flex items-center gap-1.5 ${yes ? 'text-accent' : 'text-muted'}`}>
-                {yes ? <Check className="w-4 h-4" /> : <Minus className="w-4 h-4" />}
-                {yes ? t.yes : t.no}
-              </span>
+/** The first ten places as a ladder: your business against three competitors. */
+const RankObject = ({ lang }: { lang: Lang }) => {
+  const t = SAMPLE[lang];
+  const names = [t.you, ...t.rivals];
+  const [first, ...others] = t.keywords;
+  return (
+    <Sheet lang={lang} title={first[0]}>
+      <ol className="space-y-1">
+        {Array.from({ length: 10 }, (_, i) => i + 1).map((place) => {
+          const who = LADDER[place];
+          const you = who === 0;
+          return (
+            <li key={place} className={`grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-3 ${you ? 'bg-primary text-white py-2' : who ? 'bg-primary/10 py-1' : 'py-0.5'}`}>
+              <span className={`v-display !leading-none tabular-nums ${you ? 'text-4xl' : 'text-xl'}`}>{place}</span>
+              {who === undefined ? <span className="h-1.5 rounded-full bg-primary/10" /> : <span className={you ? 'font-medium text-lg' : ''}>{names[who]}</span>}
+              {you && <span className="inline-flex items-center gap-1 text-[color:var(--v-rank)] font-medium"><TrendingUp className="w-4 h-4" />{first[2]}</span>}
             </li>
-          ))}
-        </ul>
-      </Frame>
-    );
-  }
+          );
+        })}
+      </ol>
+      <ul className="mt-5 border-t border-primary/20 pt-4 space-y-1.5">
+        {others.map(([keyword, place, change]) => (
+          <li key={keyword} className="flex items-center justify-between gap-4">
+            <span className="min-w-0 truncate">{keyword}</span>
+            <span className="shrink-0 tabular-nums font-medium">{t.place} {place} <span className="ml-2 font-normal">{change}</span></span>
+          </li>
+        ))}
+      </ul>
+    </Sheet>
+  );
+};
 
-  if (feature.key === 'rank') {
-    return (
-      <Frame lang={lang} title={feature.title}>
-        <ul className="divide-y divide-border mb-6">
-          {t.keywords.map(([keyword, place, change]) => (
-            <li key={keyword} className="flex items-center justify-between gap-4 py-2.5 text-sm">
-              <span className="text-primary min-w-0 truncate">{keyword}</span>
-              <span className="shrink-0 flex items-center gap-3 tabular-nums">
-                <span className="font-display font-semibold text-primary">{t.place} {place}</span>
-                <span className={`w-9 text-right ${change.startsWith('+') ? 'text-accent' : 'text-muted'}`}>{change}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="text-[11px] font-display uppercase tracking-[0.18em] text-muted mb-3">{t.compare}</p>
-        <ul className="space-y-2.5">
-          {[t.you, ...t.rivals].map((name, i) => (
-            <li key={name} className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-3 text-xs">
-              <span className={i === 0 ? 'text-primary font-medium' : 'text-muted'}>{name}</span>
-              <span className="h-2 bg-border">
-                <span className={`block h-full ${i === 0 ? 'bg-accent' : 'bg-muted/50'}`} style={{ width: `${RIVAL_BARS[i]}%` }} />
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Frame>
-    );
-  }
-
-  if (feature.key === 'tech') {
-    return (
-      <Frame lang={lang} title={feature.title}>
-        <ul className="divide-y divide-border mb-6">
+/** The check on a phone, because that is where the loading time counts. */
+const TechObject = ({ lang, title }: { lang: Lang; title: string }) => {
+  const t = SAMPLE[lang];
+  return (
+    <div aria-hidden="true" className="mx-auto max-w-[25rem] rounded-[3rem] bg-primary p-3">
+      <div className="rounded-[2.3rem] bg-white px-6 pt-4 pb-7">
+        <span className="mx-auto mb-5 block h-1.5 w-20 rounded-full bg-primary/20" />
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <p className="font-medium">{title}</p>
+          <ExampleTag lang={lang} />
+        </div>
+        <ul>
           {t.tech.map(([label, value, ok]) => (
-            <li key={label} className="flex items-center justify-between gap-4 py-3 text-sm">
-              <span className="text-primary">{label}</span>
-              <span className={`inline-flex items-center gap-1.5 font-display font-medium ${ok ? 'text-accent' : 'text-primary'}`}>
-                {ok && <Check className="w-4 h-4" />}
+            <li key={label} className="border-b border-primary/20 py-3">
+              <span className="block text-base">{label}</span>
+              <span className="mt-1 flex items-center justify-between gap-3 v-display !leading-none text-4xl">
                 {value}
+                <span className={`grid h-9 w-9 place-items-center rounded-full ${ok ? 'bg-[var(--v-tech)]' : 'bg-primary text-white'}`}>
+                  {ok ? <Check className="w-5 h-5" /> : <Minus className="w-5 h-5" />}
+                </span>
               </span>
             </li>
           ))}
         </ul>
-        <p className="text-[11px] font-display uppercase tracking-[0.18em] text-muted mb-3">{t.todo}</p>
-        <ul className="space-y-2">
+        <p className="mt-5 mb-3 font-medium">{t.todo}</p>
+        <ul className="space-y-2.5">
           {t.todos.map((todo) => (
-            <li key={todo} className="flex gap-3 border border-border bg-background px-4 py-2.5 text-sm text-primary">
-              <span className="mt-1 w-3 h-3 shrink-0 border border-muted" />
+            <li key={todo} className="flex gap-3 leading-snug">
+              <span className="mt-0.5 h-5 w-5 shrink-0 rounded-md border-2 border-primary" />
               {todo}
             </li>
           ))}
         </ul>
-      </Frame>
-    );
-  }
-
-  return (
-    <Frame lang={lang} title={t.suggestion}>
-      <p className="text-[11px] font-display uppercase tracking-[0.18em] text-muted mb-2">{t.before}</p>
-      <p className="border border-border px-4 py-3 text-sm text-muted line-through decoration-muted/60 mb-4">{t.beforeText}</p>
-      <p className="text-[11px] font-display uppercase tracking-[0.18em] text-accent mb-2">{t.after}</p>
-      <p className="border border-accent/60 bg-accent/10 px-4 py-3 text-sm text-primary leading-relaxed">{t.afterText}</p>
-      <p className="mt-6 pt-4 border-t border-border flex items-center gap-2 text-sm text-primary">
-        <FileText className="w-4 h-4 text-accent shrink-0" />
-        {t.report}
-      </p>
-    </Frame>
+      </div>
+    </div>
   );
 };
 
-/** Alternating feature rows: text with three points on one side, a sample picture on the other. */
-export const VisibilityFeatures = ({ lang }: { lang: Lang }) => {
+/** One page title before and after, on top of the printed report. */
+const SuggestObject = ({ lang }: { lang: Lang }) => {
+  const t = SAMPLE[lang];
+  return (
+    <div aria-hidden="true">
+      <Sheet lang={lang} title={t.suggestion} className="relative z-10">
+        <p>{t.before}</p>
+        <p className="mt-1 mb-5 text-xl line-through decoration-2 text-muted">{t.beforeText}</p>
+        <p>{t.after}</p>
+        <p className="mt-2 v-display !leading-[1.12] text-3xl md:text-[2.6rem]">
+          <span className="bg-[var(--v-suggest)] [box-decoration-break:clone] [-webkit-box-decoration-break:clone] px-1.5">{t.afterText}</span>
+        </p>
+      </Sheet>
+      <div className="mx-5 md:mx-10 -mt-6 rounded-b-[2rem] bg-primary text-white px-6 md:px-8 pt-12 pb-6">
+        <p className="mb-5 font-medium">{t.report}</p>
+        <ul className="grid grid-cols-2 gap-x-8 gap-y-5">
+          {t.metrics.map((m, i) => (
+            <li key={m.label}>
+              <p className="text-sm leading-tight">{m.label}</p>
+              <p className="my-1.5 flex items-baseline gap-2 whitespace-nowrap v-display !leading-none text-3xl tabular-nums">
+                {m.value}
+                {m.change && <span className="font-sans text-sm font-medium tracking-normal text-[color:var(--v-suggest)]">{m.change}</span>}
+              </p>
+              <Sparkline points={m.points} invert={i === 0} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};
+
+const Panel = ({ feature, lang }: { feature: VisibilityFeature; lang: Lang }) => {
   const s = SERVICES[lang].visibility;
-  const v = VISIBILITY_TEXT[lang];
+  const anchor = React.useRef<HTMLSpanElement>(null);
+  // Long titles get smaller, so each one fills the width on a single line.
+  const size = Math.min(14, 190 / feature.title.length);
+
+  // A panel can lie under the next one; bring it back when the keyboard focus enters it.
+  const reveal = (event: React.FocusEvent) => {
+    const top = anchor.current?.getBoundingClientRect().top ?? 0;
+    if (event.target.matches(':focus-visible') && top < -window.innerHeight / 3 && window.matchMedia('(min-width: 1024px)').matches) {
+      anchor.current?.scrollIntoView();
+    }
+  };
 
   return (
-    <section className="section-padding bg-background border-b border-border">
-      <div className="container mx-auto px-6">
-        <div className="max-w-3xl mx-auto text-center mb-16 md:mb-24">
-          <h2 className="heading-section [hyphens:manual] mb-4">{v.featuresTitle}</h2>
-          <p className="text-lg text-muted">{v.featuresSub}</p>
-        </div>
-        <div className="space-y-16 md:space-y-28">
-          {v.features.map((feature, i) => (
-            <div key={feature.key} className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-              <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
-                <h3 className="text-3xl md:text-4xl font-display font-bold text-primary leading-tight">{feature.title}</h3>
-                <p className="text-lg text-muted mt-3 mb-8">{feature.sub}</p>
-                <ul className="space-y-5 mb-8">
-                  {feature.points.map((point) => (
-                    <li key={point.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4">
-                      <span aria-hidden="true" className="mt-2.5 w-2 h-2 bg-accent" />
-                      <div>
-                        <p className="font-display font-semibold text-primary text-lg">{point.title}</p>
-                        <p className="text-muted leading-relaxed">{point.desc}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-                {s.link && (
-                  <a href={s.link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 py-2.5 font-display font-medium text-accent hover:underline underline-offset-4">
-                    {s.link.label}<span className="sr-only">: {feature.title}</span>
-                    <ArrowRight aria-hidden="true" className="w-4 h-4" />
-                  </a>
-                )}
-              </div>
-              <FeatureVisual feature={feature} lang={lang} />
+    <>
+      <span ref={anchor} id={blockId(feature.key)} className="block h-0" />
+      <section aria-labelledby={`${blockId(feature.key)}-title`} onFocus={reveal} className="v-panel text-primary overflow-hidden pt-20 md:pt-24 pb-14 md:pb-10" style={{ background: COLOR[feature.key] }}>
+        <div className={wrap}>
+          <h3 id={`${blockId(feature.key)}-title`} className="v-display whitespace-nowrap" style={{ fontSize: `min(${size}vw, 24svh, 13.5rem)` }}>{feature.title}</h3>
+          <div className="mt-8 lg:mt-10 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-20 items-start">
+            <div>
+              <p className="text-2xl md:text-3xl font-medium leading-tight max-w-[24ch] mb-7">{feature.sub}</p>
+              <ul className="space-y-4 mb-8 max-w-[34rem]">
+                {feature.points.map((point) => (
+                  <li key={point.title} className="border-t-2 border-primary pt-3">
+                    <p className="font-medium text-lg">{point.title}</p>
+                    <p className="leading-relaxed [text-wrap:pretty]">{point.desc}</p>
+                  </li>
+                ))}
+              </ul>
+              {s.link && (
+                <a href={s.link.href} target="_blank" rel="noopener noreferrer" className={`${pill} bg-primary text-white hover:bg-white hover:text-primary`}>
+                  {s.link.label}<span className="sr-only">: {feature.title}</span>
+                  <ArrowRight aria-hidden="true" className="w-5 h-5" />
+                </a>
+              )}
             </div>
+            <div className={`v-object ${feature.key === 'tech' ? '' : 'lg:-mt-16'}`}>
+              {feature.key === 'ai' && <AiObject lang={lang} />}
+              {feature.key === 'rank' && <RankObject lang={lang} />}
+              {feature.key === 'tech' && <TechObject lang={lang} title={feature.title} />}
+              {feature.key === 'suggest' && <SuggestObject lang={lang} />}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+const Blocks = ({ lang }: { lang: Lang }) => {
+  const v = VISIBILITY_TEXT[lang];
+  return (
+    <>
+      <section className="relative bg-white text-primary py-20 md:py-28">
+        <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-20 lg:items-end`}>
+          <h2 className="v-display !leading-[0.9] text-[length:clamp(3.2rem,8.4vw,8.5rem)] [text-wrap:balance]">{v.featuresTitle}</h2>
+          <div>
+            <p className="text-xl md:text-2xl leading-snug mb-6">{v.featuresSub}</p>
+            <ul className="grid gap-2.5">
+              {v.facts.map((fact) => (
+                <li key={fact} className="flex items-center gap-3 text-lg"><Check aria-hidden="true" className="w-5 h-5 shrink-0" />{fact}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+      <div className="relative">
+        {v.features.map((feature) => <Panel key={feature.key} feature={feature} lang={lang} />)}
+      </div>
+    </>
+  );
+};
+
+const Prices = ({ lang }: { lang: Lang }) => {
+  const s = SERVICES[lang].visibility;
+  return (
+    <section className="relative bg-white text-primary py-20 md:py-32">
+      <div className={wrap}>
+        <h2 className="v-display !leading-[0.9] text-[length:clamp(3.2rem,8.4vw,8.5rem)] mb-12 md:mb-16">{SERVICE_UI[lang].packages}</h2>
+        <dl className="border-t-2 border-primary">
+          {s.packages?.map((p, i) => (
+            <div key={p.name} className="grid grid-cols-[1.25rem_minmax(0,1fr)] md:grid-cols-[1.75rem_minmax(0,1.05fr)_minmax(0,1.25fr)_auto] items-center gap-x-4 md:gap-x-8 gap-y-2 border-b-2 border-primary py-5 md:py-6">
+              <span aria-hidden="true" className="h-5 w-5 md:h-7 md:w-7 rounded-full" style={{ background: PACKAGE_COLOR[i] }} />
+              <dt className="v-display !leading-none text-3xl md:text-[2.6rem] [overflow-wrap:anywhere] [hyphens:auto]">{p.name}</dt>
+              <dd className="order-last md:order-none col-start-2 md:col-start-auto leading-relaxed text-muted max-w-[34rem]">{p.desc}</dd>
+              <dd className="col-start-2 md:col-start-auto v-display !leading-none text-3xl md:text-[2.6rem] tabular-nums md:text-right md:min-w-[12rem]">{p.price}</dd>
+            </div>
+          ))}
+        </dl>
+        {s.example && (
+          <div className="mt-12 md:mt-16 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16 rounded-[2rem] bg-[var(--v-hero)] p-7 md:p-12 lg:items-end">
+            <div>
+              <p className="text-lg font-medium mb-3">{s.example.label}</p>
+              <p className="v-display !leading-[0.9] text-[length:clamp(2.9rem,6.4vw,6.2rem)]">{s.example.value}</p>
+            </div>
+            <div>
+              <p className="leading-relaxed text-lg mb-6">{s.example.desc}</p>
+              {s.link && (
+                <a href={s.link.href} target="_blank" rel="noopener noreferrer" className={`${pill} w-full sm:w-auto bg-primary text-white hover:bg-white hover:text-primary`}>
+                  {s.link.label} <ArrowRight aria-hidden="true" className="w-5 h-5" />
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+        <p className="mt-8 text-lg leading-relaxed text-muted max-w-[52rem]">{s.priceNote}</p>
+      </div>
+    </section>
+  );
+};
+
+/** The four steps as a staircase: every step ends higher than the one before. */
+const Steps = ({ lang }: { lang: Lang }) => {
+  const s = SERVICES[lang].visibility;
+  return (
+    <section className="relative overflow-hidden bg-[#f3efff] text-primary pt-20 md:pt-28">
+      <div className={wrap}>
+        <h2 className="v-display !leading-[0.9] text-[length:clamp(3.2rem,8.4vw,8.5rem)] mb-12 lg:mb-0">{SERVICE_UI[lang].process}</h2>
+        <ol className="grid lg:grid-cols-4 lg:items-end gap-3 lg:gap-0">
+          {s.steps.map((step, i) => (
+            <li
+              key={step.title}
+              className={`bg-primary text-white p-6 md:p-8 rounded-3xl lg:rounded-b-none lg:rounded-tr-none ${['lg:min-h-[17rem]', 'lg:min-h-[21rem]', 'lg:min-h-[25rem]', 'lg:min-h-[29rem] lg:!rounded-tr-3xl'][i]} ${i === 3 ? 'max-lg:mb-16' : ''}`}
+            >
+              <span className="v-display !leading-none text-6xl md:text-7xl text-[color:var(--v-hero)]">{i + 1}</span>
+              <h3 className="v-display !leading-none text-3xl mt-5 mb-3">{step.title}</h3>
+              <p className="leading-relaxed">{step.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+};
+
+const Questions = ({ lang }: { lang: Lang }) => {
+  const s = SERVICES[lang].visibility;
+  return (
+    <section className="relative bg-white text-primary py-20 md:py-32">
+      <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20 items-start`}>
+        <h2 className="v-display !leading-[0.9] text-[length:clamp(3.2rem,7vw,7rem)] lg:sticky lg:top-28">{SERVICE_UI[lang].faq}</h2>
+        <div className="border-t-2 border-primary">
+          {s.faq.map((item) => (
+            <details key={item.q} className="group border-b-2 border-primary">
+              <summary className="flex items-center justify-between gap-6 py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-xl md:text-2xl font-medium">
+                {item.q}
+                <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--v-ai)] group-open:rotate-45 motion-safe:transition-transform">
+                  <Plus className="w-5 h-5" />
+                </span>
+              </summary>
+              <p className="pb-7 text-lg leading-relaxed text-muted max-w-[44rem]">{item.a}</p>
+            </details>
           ))}
         </div>
       </div>
     </section>
   );
 };
+
+/** The whole Google & AI visibility page; it has its own look (see visibility.css). */
+export const VisibilityPage = ({ lang }: { lang: Lang }) => (
+  <>
+    <Hero lang={lang} />
+    <Blocks lang={lang} />
+    <Prices lang={lang} />
+    <Steps lang={lang} />
+    <Questions lang={lang} />
+  </>
+);

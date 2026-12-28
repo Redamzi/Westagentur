@@ -18,12 +18,18 @@ const fontPreloads = PRELOAD_FONTS.map((name) => assets.find((f) => f.startsWith
   .join('\n    ');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace('</head>', `  ${fontPreloads}\n  </head>`);
 
+// Display font of the visibility page, which has its own look (src/visibility.css).
+const lookFont = assets.find((f) => f.startsWith('archivo-condensed-') && f.endsWith('.woff2'));
+
 const write = (url, file) => {
   const { html, head, lang } = render(url);
   const out = template
     .replace('<html lang="de">', `<html lang="${lang}">`)
     .replace('<!--seo-head-->', head)
-    .replace('<!--app-html-->', html);
+    .replace('<!--app-html-->', html)
+    .replace('</head>', html.includes('data-look="visibility"') && lookFont
+      ? `  <link rel="preload" href="/assets/${lookFont}" as="font" type="font/woff2" crossorigin>\n  </head>`
+      : '</head>');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, out);
   console.log(`prerendered ${url} -> ${path.relative(root, file)}`);
