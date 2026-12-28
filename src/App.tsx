@@ -28,6 +28,8 @@ const PageContent = ({ page }: { page: PageDef }) => {
       return <LazyPage kind="booking" lang={page.lang} />;
     case 'case':
       return <LazyPage kind="case" slug={page.caseSlug!} lang={page.lang} />;
+    case 'references':
+      return <LazyPage kind="references" lang={page.lang} />;
     case 'guide':
       return <LazyPage kind="guide" slug={page.guideSlug} lang={page.lang} />;
     case 'manage':
@@ -99,7 +101,7 @@ function App() {
   const showCta = page.kind !== 'booking' && page.kind !== 'manage';
 
   return (
-    <div data-look={page.serviceKey} className="min-h-screen bg-background text-primary">
+    <div data-look={page.kind === 'references' ? 'references' : page.serviceKey} className="min-h-screen bg-background text-primary">
       <Navbar page={page} />
       <main>
         <Suspense fallback={<div className="min-h-screen" />}>

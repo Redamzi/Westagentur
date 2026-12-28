@@ -5,6 +5,7 @@ import { useTranslation } from '../i18n';
 import { SERVICES, SERVICE_KEYS } from '../content/services';
 import { HOME_PATH } from '../seo/site';
 import { BOOKING_PATHS, BOOKING_TEXT } from '../content/booking';
+import { REFERENCES } from '../content/references';
 import LogoMark from './LogoMark';
 import type { PageDef } from '../seo/pages';
 
@@ -29,14 +30,14 @@ const Navbar: React.FC<{ page: PageDef }> = ({ page }) => {
   useEffect(() => setMobileMenuOpen(false), [page.path]);
 
   // Pages without a dark hero always get the solid header.
-  const hasDarkHero = page.kind === 'home' || page.kind === 'service' || page.kind === 'case' || page.kind === 'guide';
+  const hasDarkHero = page.kind === 'home' || page.kind === 'service' || page.kind === 'case' || page.kind === 'references' || page.kind === 'guide';
   const solid = isScrolled || !hasDarkHero;
   const onBooking = page.kind === 'booking' || page.kind === 'manage';
 
   // `external`: served by another app on the same domain, so the browser has to load it.
   const navLinks = [
     ...SERVICE_KEYS.map((key) => ({ name: SERVICES[lang][key].navLabel, to: SERVICES[lang][key].path, wide: key === 'blog' })),
-    { name: t('nav.referenzen'), to: `${home}#projekte`, wide: false },
+    { name: t('nav.referenzen'), to: REFERENCES[lang].path, wide: false },
     { name: t('nav.vorlagen'), to: '/vorlagen/', wide: false, external: true },
     { name: t('nav.faq'), to: `${home}#faq`, wide: false },
   ];

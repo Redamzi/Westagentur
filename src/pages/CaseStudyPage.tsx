@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import SectionLabel from '../components/SectionLabel';
 import { CASE_UI, findCaseStudy } from '../content/caseStudies';
+import { REFERENCES } from '../content/references';
 import { BOOKING_PATHS } from '../content/booking';
 import { HOME_PATH, type Lang } from '../seo/site';
 
@@ -20,7 +21,7 @@ const CaseStudyPage: React.FC<{ slug: string; lang?: Lang }> = ({ slug, lang = '
               <ol className="flex flex-wrap items-center gap-2">
                 <li><Link to={HOME_PATH[lang]} className="hover:text-accent transition-colors inline-block py-2.5">{lang === 'en' ? 'Home' : 'Start'}</Link></li>
                 <li aria-hidden="true">/</li>
-                <li><Link to={`${HOME_PATH[lang]}#projekte`} className="hover:text-accent transition-colors inline-block py-2.5">{lang === 'en' ? 'References' : 'Referenzen'}</Link></li>
+                <li><Link to={REFERENCES[lang].path} className="hover:text-accent transition-colors inline-block py-2.5">{lang === 'en' ? 'References' : 'Referenzen'}</Link></li>
                 <li aria-hidden="true">/</li>
                 <li aria-current="page" className="text-primary">{study.client}</li>
               </ol>
