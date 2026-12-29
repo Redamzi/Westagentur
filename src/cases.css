@@ -1,0 +1,211 @@
+/* Looks of the two case studies. Scoped by data-look = slug of the case study, set in App.tsx. */
+
+/* ---------- Direktverteilung: a town map on which leaflets are delivered ---------- */
+@font-face { font-family: 'Overpass'; src: url('./fonts/overpass-800.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+
+[data-look='direktverteilung'] {
+  --l-blue: #1f5eea;
+  --l-yellow: #ffd21f;
+  --l-ink: #14202b;
+  --l-land: #e4ebdf;
+  --c-background: 255 255 255;
+  --c-surface: 255 255 255;
+  --c-primary: 20 32 43;
+  --c-muted: 74 88 98;
+  --c-border: 205 214 204;
+  --c-accent: 31 94 234;
+  --c-logo-dot: 255 210 31;
+}
+[data-look='direktverteilung'] > section.section-dark {
+  --c-background: 20 32 43;
+  --c-surface: 30 45 58;
+  --c-primary: 255 255 255;
+  --c-muted: 196 208 218;
+  --c-border: 66 84 100;
+  --c-accent: 255 210 31;
+}
+[data-look='direktverteilung'] > section.section-dark > .grid-bg { display: none; }
+.l-display,
+[data-look='direktverteilung'] > section.section-dark h2 { font-family: 'Overpass', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
+.l-heading,
+[data-look='direktverteilung'] > section.section-dark h2 { font-size: clamp(2.2rem, 4.8vw, 4.6rem); text-wrap: balance; }
+
+.l-hero { position: relative; overflow: hidden; background: #fff; color: var(--l-ink); }
+.l-map { display: block; width: 100%; }
+.l-block { fill: var(--l-land); }
+.l-park { fill: #b9dba6; }
+.l-houses { fill: #c9d3c4; }
+.l-done { fill: var(--l-yellow); }
+.l-hero .l-done, .l-tile-3 .l-done { animation: l-deliver 0.35s calc(0.5s + var(--at) * 5.2s) both; }
+.l-route { fill: none; stroke: var(--l-blue); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; animation: l-walk 5.5s 0.5s cubic-bezier(0.35, 0, 0.45, 1) both; }
+.l-start { fill: #fff; stroke: var(--l-blue); stroke-width: 7; }
+.l-here { fill: var(--l-blue); animation: l-deliver 0.4s 5.8s both; }
+.l-here circle:first-child { opacity: 0.25; }
+.l-here circle:last-child { stroke: #fff; stroke-width: 5; }
+@keyframes l-walk { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes l-deliver { from { opacity: 0; } to { opacity: 1; } }
+
+.l-title h1 { font-size: clamp(min(2.35rem, 10.4vw), 4.3vw, 4.6rem); hyphens: manual; }
+.l-title p { margin-top: 1.4rem; font-size: clamp(1.0625rem, 1.35vw, 1.3rem); line-height: 1.55; }
+@media (max-width: 1023px) {
+  .l-hero { display: flex; flex-direction: column-reverse; padding-top: 5.5rem; }
+  .l-map { height: 20rem; margin-top: 2.25rem; }
+  .l-title { margin-top: 1rem; max-width: 40rem; }
+}
+@media (min-width: 1024px) {
+  .l-hero { min-height: min(100svh, 62rem); padding-top: 6rem; display: flex; }
+  .l-map { position: absolute; inset: 0 0 0 auto; width: 48%; height: 100%; }
+  .l-hero > .container { display: flex; flex-direction: column; }
+  .l-title { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 46%; margin: 1.5rem 0 4rem; }
+}
+
+/* Facts as yellow town signs */
+.l-signs { padding: clamp(3rem, 5vw, 5rem) 0; background: var(--l-blue); color: var(--l-ink); }
+.l-signs ul { display: grid; gap: 1.25rem; }
+.l-signs li { display: grid; align-content: center; justify-items: center; gap: 0.5rem; min-height: 10.5rem; padding: 1.5rem; text-align: center; background: var(--l-yellow); border: 4px solid var(--l-ink); border-radius: 14px; outline: 5px solid var(--l-yellow); }
+.l-signs strong { font-size: clamp(2.1rem, 3.5vw, 3.4rem); }
+.l-signs span { font-size: 1.0625rem; line-height: 1.4; max-width: 17rem; }
+@media (min-width: 800px) { .l-signs ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
+
+.l-situation { padding: clamp(5rem, 9vw, 9rem) 0; }
+.l-situation .container > div { display: grid; gap: 1.5rem; margin-top: 1.75rem; font-size: clamp(1.125rem, 1.5vw, 1.4rem); line-height: 1.6; }
+@media (min-width: 1024px) { .l-situation .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; } .l-situation .container > div { margin-top: 0.3rem; } }
+
+/* Four stops along one route */
+.l-solution { padding: clamp(5rem, 9vw, 9rem) 0; background: #eef2ea; }
+.l-solution ol { --way: 1; position: relative; display: grid; gap: clamp(3rem, 6vw, 6rem); margin-top: clamp(2.5rem, 5vw, 5rem); padding-left: 2.75rem; }
+.l-solution ol::before, .l-solution ol::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0.55rem; width: 9px; border-radius: 9px; background: #fff; }
+.l-solution ol::after { background: var(--l-blue); transform: scaleY(var(--way)); transform-origin: 0 0; }
+.l-solution li { position: relative; display: grid; gap: 1.5rem; align-items: center; }
+.l-solution li::before { content: ''; position: absolute; z-index: 1; top: 0; left: calc(-2.75rem + 0.55rem - 7px); width: 23px; height: 23px; border: 6px solid var(--l-blue); border-radius: 50%; background: #fff; }
+.l-solution h3 { font-size: clamp(1.6rem, 3vw, 2.9rem); }
+.l-solution li p { margin-top: 0.9rem; max-width: 32rem; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.55; }
+.l-tile { display: block; width: 100%; aspect-ratio: 16 / 10; background: #fff; }
+.l-area { fill: rgb(31 94 234 / 0.2); stroke: var(--l-blue); stroke-width: 7; stroke-linejoin: round; }
+.l-pin { fill: #fff; stroke: var(--l-ink); stroke-width: 6; }
+.l-pin-on { fill: var(--l-yellow); }
+.l-check circle { fill: var(--l-blue); }
+.l-check path { fill: none; stroke: #fff; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.l-tile-3 .l-done, .l-tile-3 .l-route, .l-tile-3 .l-here { animation: none; }
+@media (min-width: 900px) {
+  .l-solution ol { padding-left: 0; }
+  .l-solution ol::before, .l-solution ol::after { left: calc(50% - 4.5px); }
+  .l-solution li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9rem; }
+  .l-solution li::before { top: 50%; left: 50%; translate: -50% -50%; width: 30px; height: 30px; border-width: 8px; }
+  .l-solution li:nth-child(even) > div { order: 2; }
+}
+
+.l-features { padding: clamp(5rem, 9vw, 9rem) 0 0; background: var(--l-yellow); color: var(--l-ink); overflow: hidden; }
+.l-features .container { display: grid; gap: 3rem; }
+.l-features ul { margin-top: 2rem; }
+.l-features li { padding: 1.1rem 0; border-top: 2px solid var(--l-ink); font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.45; }
+.l-screen { align-self: end; max-height: 24rem; overflow: hidden; border: 8px solid var(--l-ink); border-bottom: 0; border-radius: 16px 16px 0 0; background: #fff; }
+.l-screen img { display: block; width: 100%; height: auto; }
+@media (min-width: 1024px) {
+  .l-features .container { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; }
+  .l-features .container > div:first-child { padding-bottom: 6rem; }
+  .l-screen { max-height: 44rem; }
+}
+
+.l-result { padding: clamp(5rem, 9vw, 9rem) 0; }
+.l-result p { max-width: 54rem; margin-top: 1.5rem; font-size: clamp(1.2rem, 1.9vw, 1.8rem); line-height: 1.5; }
+.l-tags { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; margin-top: 2rem; color: rgb(var(--c-muted)); }
+.l-links, .p-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.25rem; margin-top: 2.5rem; }
+.l-button, .p-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 60px; padding: 0.75rem 1.75rem; font-size: 1.125rem; font-weight: 500; transition: background-color 0.2s; }
+.l-button { background: var(--l-blue); color: #fff; border-radius: 10px; }
+.l-button:hover { background: var(--l-ink); }
+.l-more, .p-more { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.125rem; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; }
+.l-button:focus-visible, .l-more:focus-visible, .p-button:focus-visible, .p-more:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* ---------- Mani Werbedienste: a thousand districts put themselves in order ---------- */
+@font-face { font-family: 'Chivo'; src: url('./fonts/chivo-800.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+
+[data-look='mani-werbedienste'] {
+  --p-green: #2fd08c;
+  --p-ink: #062417;
+  --p-pale: #e4f7ed;
+  --c-background: 255 255 255;
+  --c-surface: 255 255 255;
+  --c-primary: 6 36 23;
+  --c-muted: 66 92 80;
+  --c-border: 196 224 210;
+  --c-accent: 0 112 70;
+  --c-logo-dot: 47 208 140;
+}
+[data-look='mani-werbedienste'] > header.section-dark {
+  --c-background: 47 208 140;
+  --c-primary: 6 36 23;
+  --c-muted: 6 36 23;
+  --c-border: 6 36 23;
+  --c-accent: 6 36 23;
+}
+[data-look='mani-werbedienste'] > section.section-dark {
+  --c-background: 6 36 23;
+  --c-surface: 13 52 35;
+  --c-primary: 255 255 255;
+  --c-muted: 188 219 204;
+  --c-border: 46 94 71;
+  --c-accent: 47 208 140;
+}
+[data-look='direktverteilung'] > header.section-dark {
+  --c-background: 255 255 255;
+  --c-primary: 20 32 43;
+  --c-muted: 20 32 43;
+  --c-border: 205 214 204;
+  --c-accent: 31 94 234;
+}
+[data-look='mani-werbedienste'] > section.section-dark > .grid-bg { display: none; }
+.p-display,
+[data-look='mani-werbedienste'] > section.section-dark h2 { font-family: 'Chivo', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; }
+.p-heading,
+[data-look='mani-werbedienste'] > section.section-dark h2 { font-size: clamp(2.2rem, 5vw, 4.9rem); text-wrap: balance; }
+
+.p-hero { padding: 5.75rem 0 clamp(3rem, 5vw, 5rem); background: var(--p-green); color: var(--p-ink); }
+.p-hero h1 { margin-top: clamp(0.75rem, 2.5svh, 2rem); max-width: 17em; font-size: clamp(2.2rem, 5.3vw, 5.6rem); text-wrap: balance; hyphens: manual; }
+.p-districts { display: block; width: 100%; aspect-ratio: 77 / 17; max-height: 24rem; margin: clamp(2rem, 5svh, 3.5rem) 0; }
+.p-teaser { max-width: 46rem; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.5; }
+@media (max-width: 699px) { .p-districts { aspect-ratio: 41 / 35; } }
+
+.p-situation { padding: clamp(5rem, 9vw, 9rem) 0; }
+.p-situation .container > div { display: grid; gap: 1.5rem 4rem; margin-top: clamp(1.75rem, 3vw, 3rem); font-size: clamp(1.0625rem, 1.35vw, 1.3rem); line-height: 1.6; }
+@media (min-width: 900px) { .p-situation .container > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.p-solution { padding: clamp(5rem, 9vw, 9rem) 0; background: var(--p-ink); color: #fff; }
+.p-solution ol { margin-top: clamp(2.5rem, 5vw, 5rem); }
+.p-solution li { display: grid; gap: 1.1rem; padding: 2.25rem 0; border-top: 2px solid #2e5e47; }
+.p-solution h3 { font-size: clamp(1.5rem, 2.5vw, 2.5rem); line-height: 1.08; hyphens: manual; }
+.p-solution li p { font-size: clamp(1.0625rem, 1.25vw, 1.2rem); line-height: 1.55; color: #cfe6da; }
+.p-picture { width: 10rem; fill: #7fa792; }
+.p-picture .p-on { fill: var(--p-green); }
+.p-picture .p-error { fill: #ff7a5c; }
+.p-faint { fill: #356450; }
+@media (min-width: 1024px) { .p-solution li { grid-template-columns: 11rem minmax(0, 5fr) minmax(0, 5fr); gap: 4rem; align-items: center; padding: 2.75rem 0; } .p-picture { width: 100%; } }
+
+.p-result { padding: clamp(5rem, 9vw, 9rem) 0; background: var(--p-pale); color: var(--p-ink); }
+.p-bars { display: grid; gap: 1.75rem; margin-top: clamp(2rem, 4vw, 4rem); font-size: 1.125rem; }
+.p-bars dt { margin-bottom: 0.5rem; font-weight: 500; }
+.p-bars dd { display: flex; align-items: center; gap: 1rem; }
+.p-bars i { display: block; height: clamp(3rem, 5vw, 5rem); background: #a5c7b5; }
+.p-bars > div:first-child dd { position: relative; }
+.p-bars > div:first-child i { width: 100%; }
+.p-bars > div:first-child span { position: absolute; left: 1.25rem; }
+.p-bars > div:last-child i { width: 14px; background: #00a866; }
+.p-result-text { max-width: 54rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); font-size: clamp(1.2rem, 1.9vw, 1.75rem); line-height: 1.5; }
+.p-result-text p + p { margin-top: 1.25rem; }
+.p-facts { display: grid; gap: 2rem; margin-top: clamp(2.5rem, 5vw, 5rem); }
+.p-facts strong { display: block; font-size: clamp(2.6rem, 5.4vw, 5.2rem); }
+.p-facts span { display: block; margin-top: 0.5rem; max-width: 17rem; font-size: 1.0625rem; line-height: 1.45; }
+@media (min-width: 800px) { .p-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.p-button { background: var(--p-ink); color: #fff; }
+.p-button:hover { background: #00704a; }
+.p-tags { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; margin-top: 2rem; color: rgb(var(--c-muted)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .l-hero .l-done, .l-route, .l-here { animation: none; }
+}
+
+/* The menu needs a calm background: the map reaches up to the edge of the window. */
+[data-look='direktverteilung'] > header.section-dark { background: #fff; }
+[data-look='direktverteilung'] > section.section-dark h2,
+[data-look='mani-werbedienste'] > section.section-dark h2 { hyphens: manual; }
+.l-features .l-heading { font-size: clamp(2.1rem, 3.9vw, 3.9rem); }

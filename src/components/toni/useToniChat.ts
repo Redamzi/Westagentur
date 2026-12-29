@@ -37,8 +37,8 @@ export const useToniChat = (lang: Lang) => {
   const transcript = () => {
     const lines = items
       .filter((item): item is Extract<ChatItem, { text: string }> => item.from === 'user' || item.from === 'toni')
-      .map((item) => `${item.from === 'user' ? 'Besucher' : 'Toni'}: ${item.text}`);
-    const text = lines.length ? `Gebucht im Chat mit Toni. Verlauf:\n${lines.join('\n')}` : 'Gebucht im Chat mit Toni.';
+      .map((item) => `${item.from === 'user' ? 'Besucher' : 'KI-Assistent'}: ${item.text}`);
+    const text = lines.length ? `Gebucht im Chat mit dem KI-Assistenten. Verlauf:\n${lines.join('\n')}` : 'Gebucht im Chat mit dem KI-Assistenten.';
     return text.length > 1900 ? `…${text.slice(-1900)}` : text;
   };
 
@@ -79,7 +79,7 @@ export const useToniChat = (lang: Lang) => {
         from: 'error',
         text: limited
           ? de ? 'Sie haben viele Nachrichten gesendet. Bitte versuchen Sie es später erneut.' : 'You have sent many messages. Please try again later.'
-          : de ? 'Toni ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'Toni is not available right now. Please try again shortly.',
+          : de ? 'Der KI-Assistent ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.' : 'The AI assistant is not available right now. Please try again shortly.',
       });
     } finally {
       setSending(false);

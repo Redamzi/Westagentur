@@ -42,7 +42,7 @@ export const ChatView: React.FC<ChatViewProps> = ({ chat, examples, fill = false
         className={`${fill ? 'flex-1 min-h-0' : 'h-96'} relative overflow-y-auto overscroll-contain border border-border bg-background p-4 space-y-3 mb-3`}
       >
         <p className="max-w-[85%] px-4 py-3 bg-surface border border-border text-primary text-sm leading-relaxed">
-          {de ? 'Hallo, ich bin Toni. Was kann ich für Sie tun?' : 'Hi, I am Toni. How can I help you?'}
+          {de ? 'Hallo, ich bin der KI-Assistent der Westagentur. Was kann ich für Sie tun?' : 'Hi, I am the AI assistant of Westagentur. How can I help you?'}
         </p>
         {!items.length && (
           <div className="flex flex-wrap justify-end gap-2">
@@ -74,7 +74,7 @@ export const ChatView: React.FC<ChatViewProps> = ({ chat, examples, fill = false
                     : 'bg-surface border border-border text-primary'
               }`}
             >
-              <span className="sr-only">{item.from === 'user' ? (de ? 'Sie: ' : 'You: ') : 'Toni: '}</span>
+              <span className="sr-only">{item.from === 'user' ? (de ? 'Sie: ' : 'You: ') : de ? 'KI-Assistent: ' : 'AI assistant: '}</span>
               {item.text}
             </p>
           )
@@ -82,7 +82,7 @@ export const ChatView: React.FC<ChatViewProps> = ({ chat, examples, fill = false
         {sending && (
           <p className="inline-flex items-center gap-2 px-4 py-3 bg-surface border border-border text-muted text-sm">
             <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
-            {de ? 'Toni schreibt …' : 'Toni is typing …'}
+            {de ? 'Der KI-Assistent schreibt …' : 'The AI assistant is typing …'}
           </p>
         )}
       </div>
@@ -106,7 +106,7 @@ export const ChatView: React.FC<ChatViewProps> = ({ chat, examples, fill = false
           <CalendarPlus aria-hidden="true" className="w-5 h-5" />
         </button>
         <label htmlFor={fill ? 'toni-chat-input-full' : 'toni-chat-input'} className="sr-only">
-          {de ? 'Nachricht an Toni' : 'Message to Toni'}
+          {de ? 'Nachricht an den KI-Assistenten' : 'Message to the AI assistant'}
         </label>
         <input
           id={fill ? 'toni-chat-input-full' : 'toni-chat-input'}

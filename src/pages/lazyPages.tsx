@@ -8,6 +8,7 @@ const loaders = {
   booking: () => import('./BookingPage'),
   case: () => import('./CaseStudyPage'),
   references: () => import('./ReferencesPage'),
+  redesign: () => import('./RedesignPage'),
   guide: () => import('./GuidePage'),
   manage: () => import('./ManageBookingPage'),
   admin: () => import('./AdminPage'),

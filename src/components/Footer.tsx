@@ -1,4 +1,5 @@
 import React from 'react';
+import { REDESIGN } from '../content/redesign';
 import { REFERENCES } from '../content/references';
 import { Link } from 'react-router-dom';
 import { useTranslation } from '../i18n';
@@ -71,6 +72,7 @@ const Footer: React.FC<{ lang: Lang }> = ({ lang }) => {
                   <Link to={SERVICES[lang][key].path} className={linkClass}>{SERVICES[lang][key].navLabel}</Link>
                 </li>
               ))}
+              <li><Link to={REDESIGN[lang].path} className={linkClass}>{REDESIGN[lang].navLabel}</Link></li>
               <li><Link to={REFERENCES[lang].path} className={linkClass}>{t('nav.referenzen')}</Link></li>
               <li><Link to={`${home}#faq`} className={linkClass}>{t('nav.faq')}</Link></li>
               <li><Link to={`${home}#about`} className={linkClass}>{t('nav.about')}</Link></li>

@@ -8,11 +8,12 @@ const LEGAL_TITLES: Record<LegalKey, string> = { imprint: 'Impressum', privacy: 
 import { BOOKING_PATHS, BOOKING_TEXT } from '../content/booking';
 import { CASE_STUDIES_BY_LANG } from '../content/caseStudies';
 import { REFERENCES } from '../content/references';
+import { REDESIGN } from '../content/redesign';
 import { HOME } from '../content/home';
 import { GUIDES_BY_LANG, GUIDE_INDEX_BY_LANG, GUIDE_UI_BY_LANG } from '../content/guides.en';
 import { CONTACT, HOME_PATH, OG_IMAGE, SITE_NAME, SITE_URL, SOCIAL, normalizePath, type Lang } from './site';
 
-export type PageKind = 'home' | 'service' | 'legal' | 'booking' | 'manage' | 'admin' | 'assistant' | 'case' | 'references' | 'guide' | 'notfound';
+export type PageKind = 'home' | 'service' | 'legal' | 'booking' | 'manage' | 'admin' | 'assistant' | 'case' | 'references' | 'redesign' | 'guide' | 'notfound';
 
 export interface PageDef {
   path: string;
@@ -173,6 +174,35 @@ const referencesPage = (lang: Lang): PageDef => {
   };
 };
 
+const redesignPage = (lang: Lang): PageDef => {
+  const r = REDESIGN[lang];
+  return {
+    path: r.path,
+    lang,
+    kind: 'redesign',
+    // Preselects "web design" in the contact form.
+    serviceKey: 'webdesign',
+    title: r.title,
+    description: r.description,
+    alternates: { de: REDESIGN.de.path, en: REDESIGN.en.path },
+    jsonLd: [
+      organization,
+      {
+        '@type': 'Service',
+        name: 'Website-Redesign',
+        serviceType: 'Website redesign',
+        description: r.description,
+        url: abs(r.path),
+        image: `${SITE_URL}/redesign/laden.webp`,
+        provider: { '@id': ORG_ID },
+        areaServed: { '@type': 'Country', name: 'Deutschland' },
+      },
+      breadcrumb(lang, r.navLabel, r.path),
+      faqPage(r.faq),
+    ],
+  };
+};
+
 const casePages = (lang: Lang): PageDef[] =>
   CASE_STUDIES_BY_LANG[lang].map((c, i) => ({
     path: c.path,
@@ -329,6 +359,7 @@ export const PAGES: PageDef[] = [
   homePage('de'),
   homePage('en'),
   ...SERVICE_KEYS.flatMap((key) => [servicePage('de', key), servicePage('en', key)]),
+  ...LANGS.map(redesignPage),
   ...LANGS.map(referencesPage),
   ...LANGS.flatMap(casePages),
   ...LANGS.flatMap((lang) => [guideIndexPage(lang), ...guidePages(lang)]),

@@ -53,58 +53,54 @@ const SlotPicker: React.FC<SlotPickerProps> = ({ lang, selected, onSelect, reloa
   if (!days.length) return <p className="text-muted">{text.noSlots}</p>;
 
   const active = days.find((d) => d.date === activeDate) ?? days[0];
-  const dayLabel = (date: string) => {
-    const noon = `${date}T12:00:00Z`;
-    return {
-      weekday: formatSlot(noon, lang, 'UTC', { weekday: 'short' }),
-      day: formatSlot(noon, lang, 'UTC', { day: 'numeric', month: 'short' }),
-    };
-  };
+  // The month sheet: columns from Monday to the last weekday with free slots, one row per week.
+  const noon = (date: string) => `${date}T12:00:00Z`;
+  const weekday = (date: string) => (new Date(noon(date)).getUTCDay() + 6) % 7;
+  const monday = (date: string) => Date.parse(noon(date)) / 864e5 - weekday(date);
+  const firstMonday = monday(days[0].date);
+  const columns = Math.max(5, ...days.map((d) => weekday(d.date) + 1));
+  const part = (date: string, options: Intl.DateTimeFormatOptions) => formatSlot(noon(date), lang, 'UTC', options);
 
   return (
-    <div>
-      <h2 className="text-lg font-display font-semibold text-primary mb-4">{text.chooseDay}</h2>
-      <div role="group" aria-label={text.chooseDay} className="flex gap-2 overflow-x-auto pb-3 mb-6 -mx-1 px-1">
-        {days.map((d) => {
-          const label = dayLabel(d.date);
-          const isActive = d.date === active.date;
-          return (
+    <div className="b-picker">
+      <p aria-hidden="true" className="b-leaf">
+        <span>{part(active.date, { month: 'long' })}</span>
+        <strong>{Number(active.date.slice(8))}</strong>
+        <span>{part(active.date, { weekday: 'long' })}</span>
+      </p>
+      <div>
+        <h2 className="b-label">{text.chooseDay}</h2>
+        <div role="group" aria-label={text.chooseDay} className="b-month" style={{ '--columns': columns } as React.CSSProperties}>
+          {Array.from({ length: columns }, (_, i) => (
+            <span key={i} aria-hidden="true" className="b-weekday">{formatSlot(new Date((firstMonday + i) * 864e5).toISOString(), lang, 'UTC', { weekday: 'short' })}</span>
+          ))}
+          {days.map((d, i) => (
             <button
               key={d.date}
               type="button"
-              aria-pressed={isActive}
+              aria-pressed={d.date === active.date}
+              aria-label={part(d.date, { weekday: 'long', day: 'numeric', month: 'long' })}
               onClick={() => setActiveDate(d.date)}
-              className={`shrink-0 min-w-[72px] px-3 py-3 border text-center transition-colors ${
-                isActive ? 'bg-primary text-background border-primary' : 'bg-surface text-primary border-border hover:border-primary'
-              }`}
+              style={{ gridColumn: weekday(d.date) + 1, gridRow: (monday(d.date) - firstMonday) / 7 + 2 }}
             >
-              <span className="block text-xs uppercase tracking-widest opacity-80">{label.weekday}</span>
-              <span className="block font-display font-semibold">{label.day}</span>
+              {Number(d.date.slice(8))}
+              {(i === 0 || days[i - 1].date.slice(0, 7) !== d.date.slice(0, 7)) && <small>{part(d.date, { month: 'short' })}</small>}
             </button>
-          );
-        })}
+          ))}
+        </div>
       </div>
 
-      <h2 className="text-lg font-display font-semibold text-primary mb-4">{text.chooseTime}</h2>
-      <div role="group" aria-label={text.chooseTime} className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
-        {active.slots.map((iso) => {
-          const isSelected = iso === selected;
-          return (
-            <button
-              key={iso}
-              type="button"
-              aria-pressed={isSelected}
-              onClick={() => onSelect(iso, timeZone)}
-              className={`min-h-[44px] px-2 py-2 border font-display font-medium transition-colors ${
-                isSelected ? 'bg-accent text-surface border-accent' : 'bg-surface text-primary border-border hover:border-accent hover:text-accent'
-              }`}
-            >
+      <div className="b-times">
+        <h2 className="b-label">{text.chooseTime}</h2>
+        <div role="group" aria-label={text.chooseTime}>
+          {active.slots.map((iso) => (
+            <button key={iso} type="button" aria-pressed={iso === selected} onClick={() => onSelect(iso, timeZone)}>
               {formatSlot(iso, lang, timeZone, { hour: '2-digit', minute: '2-digit' })}
             </button>
-          );
-        })}
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-muted">{text.timezone}</p>
       </div>
-      <p className="text-sm text-muted mt-4">{text.timezone}</p>
     </div>
   );
 };

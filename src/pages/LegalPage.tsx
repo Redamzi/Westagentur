@@ -18,17 +18,22 @@ const LegalPage: React.FC<{ legalKey: LegalKey }> = ({ legalKey }) => {
   const content = LEGAL_CONTENT[legalKey];
 
   return (
-    <section className="pt-28 md:pt-40 pb-20 md:pb-32 bg-background">
-      <div className="container mx-auto px-6 max-w-3xl">
-        <h1 className="heading-section mb-4">{content.title}</h1>
-        {content.updated && <p className="text-sm text-muted mb-12">{content.updated}</p>}
-        <div className={`space-y-10 ${content.updated ? '' : 'mt-12'}`}>
-          {content.sections.map((section) => (
-            <div key={section.heading}>
-              <h2 className="text-xl font-display font-semibold text-primary mb-3">{section.heading}</h2>
-              <p className="text-muted leading-relaxed whitespace-pre-line">{renderBody(section.body)}</p>
-            </div>
-          ))}
+    <section className="a-page">
+      <div className="container mx-auto px-6">
+        <h1>{content.title}</h1>
+        {content.updated && <p className="a-date">{content.updated}</p>}
+        <div className="a-body">
+          <nav aria-label="Inhalt">
+            <ol>{content.sections.map((section, i) => <li key={section.heading}><a href={`#abschnitt-${i + 1}`}>{section.heading}</a></li>)}</ol>
+          </nav>
+          <div>
+            {content.sections.map((section, i) => (
+              <section key={section.heading} id={`abschnitt-${i + 1}`}>
+                <h2>{section.heading}</h2>
+                <p>{renderBody(section.body)}</p>
+              </section>
+            ))}
+          </div>
         </div>
       </div>
     </section>

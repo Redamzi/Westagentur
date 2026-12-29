@@ -89,25 +89,25 @@ const BookingPage: React.FC<{ lang: Lang }> = ({ lang }) => {
     errors[field] ? <p id={`booking-${field}-error`} className={errorClass}>{t(`form.errors.${field}`)}</p> : null;
 
   return (
-    <section className="pt-28 md:pt-40 pb-20 md:pb-32 bg-background">
-      <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-16">
-        <div>
-          <h1 className="heading-section mb-6">{text.h1}</h1>
-          <p className="text-lg text-muted leading-relaxed mb-8">{text.intro}</p>
-          <ul className="space-y-3">
+    <section className="b-page">
+      <div className="container mx-auto px-6">
+        <div className="b-intro">
+          <h1 className="b-display">{text.h1}</h1>
+          <p>{text.intro}</p>
+          <ul>
             {text.points.map((point) => (
-              <li key={point} className="flex items-center gap-3 text-primary">
-                <Check aria-hidden="true" className="w-5 h-5 text-accent shrink-0" /> {point}
+              <li key={point}>
+                <Check aria-hidden="true" className="w-5 h-5 shrink-0" /> {point}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="min-w-0">
+        <div className="b-sheet">
           {status === 'done' && slot ? (
-            <div ref={doneRef} tabIndex={-1} role="status" className="bg-surface border border-border p-8 outline-none">
+            <div ref={doneRef} tabIndex={-1} role="status" className="outline-none">
               <CalendarCheck aria-hidden="true" className="w-10 h-10 text-accent mb-4" />
-              <h2 className="text-2xl font-display font-bold text-primary mb-2">{text.successTitle}</h2>
+              <h2 className="b-display text-2xl md:text-4xl text-primary mb-4">{text.successTitle}</h2>
               <p className="text-xl font-display text-primary mb-4">{formatAppointment(slot.start, lang, slot.timeZone)}</p>
               <p className="text-muted leading-relaxed">{text.success}</p>
             </div>
@@ -116,16 +116,16 @@ const BookingPage: React.FC<{ lang: Lang }> = ({ lang }) => {
               {status === 'taken' && <p role="alert" className={`${errorClass} mb-6 text-base`}>{text.taken}</p>}
               {!slot ? (
                 <>
-                  <p className="text-sm font-display font-bold uppercase tracking-widest text-accent mb-6">{text.step1}</p>
+                  <p className="b-step mb-6">{text.step1}</p>
                   <SlotPicker lang={lang} onSelect={(start, timeZone) => { setSlot({ start, timeZone }); setStatus('idle'); }} reloadKey={reloadKey} />
                 </>
               ) : (
-                <form ref={formRef} onSubmit={onSubmit} noValidate className="relative bg-surface border border-border p-6 md:p-8 space-y-5 scroll-mt-24">
-                  <p className="text-sm font-display font-bold uppercase tracking-widest text-accent">{text.step2}</p>
-                  <div className="flex flex-wrap items-center justify-between gap-4 p-5 border-2 border-accent bg-accent/5">
+                <form ref={formRef} onSubmit={onSubmit} noValidate className="relative space-y-5 scroll-mt-32">
+                  <p className="b-step">{text.step2}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-4 b-chosen">
                     <div>
                       <p className="text-sm text-muted">{text.selected}</p>
-                      <p className="text-xl md:text-2xl font-display font-bold text-primary">{formatAppointment(slot.start, lang, slot.timeZone)}</p>
+                      <p className="text-xl md:text-2xl font-bold text-primary">{formatAppointment(slot.start, lang, slot.timeZone)}</p>
                     </div>
                     <button type="button" onClick={() => setSlot(undefined)} className="text-accent underline underline-offset-2 min-h-[44px]">
                       {text.change}

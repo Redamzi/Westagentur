@@ -58,7 +58,7 @@ const ChatOverlay: React.FC<ChatOverlayProps> = ({ chat, examples, open, onClose
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={de ? 'Chat mit Toni' : 'Chat with Toni'}
+      aria-label={de ? 'Chat mit dem KI-Assistenten' : 'Chat with the AI assistant'}
       // The dark backdrop covers the whole screen (also behind keyboard and browser bars) ...
       // chat-open: grows from the card to full screen (index.css)
       className="chat-open section-dark fixed inset-0 z-[60] bg-background"
@@ -71,13 +71,13 @@ const ChatOverlay: React.FC<ChatOverlayProps> = ({ chat, examples, open, onClose
       >
         <header className={`relative flex items-center gap-3 px-4 ${keyboard ? 'py-2' : 'pt-[max(0.75rem,env(safe-area-inset-top))] pb-3'} border-b border-border bg-surface`}>
           <div className={`${keyboard ? 'w-9 h-9 text-base' : 'w-11 h-11 text-lg'} shrink-0 rounded-full bg-gradient-to-br from-accent to-[#0E7490] flex items-center justify-center font-display font-bold text-background`}>
-            T
+            {de ? 'KI' : 'AI'}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="font-display font-bold text-primary leading-tight">Toni</p>
+            <p className="font-display font-bold text-primary leading-tight">{de ? 'KI-Assistent' : 'AI assistant'}</p>
             <p role="status" className="flex items-center gap-1.5 text-xs text-muted">
               <span aria-hidden="true" className={`w-1.5 h-1.5 rounded-full ${chat.sending ? 'bg-yellow-400 animate-pulse' : 'bg-green-400'}`} />
-              {chat.sending ? (de ? 'schreibt …' : 'typing …') : de ? 'online · KI-Assistent' : 'online · AI assistant'}
+              {chat.sending ? (de ? 'schreibt …' : 'typing …') : 'online'}
             </p>
           </div>
           <button

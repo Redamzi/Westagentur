@@ -135,12 +135,12 @@ const AIAssistant = ({ onClose }: { onClose: () => void }) => {
         <div className="relative shrink-0">
           {live && <span aria-hidden="true" className="absolute inset-0 rounded-full bg-accent/40 animate-ping" />}
           <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-accent to-[#0E7490] flex items-center justify-center text-2xl font-display font-bold text-background">
-            T
+            {de ? 'KI' : 'AI'}
           </div>
         </div>
         <div className="min-w-0">
-          <h3 className="text-2xl font-display font-bold text-primary">Toni</h3>
-          <p className="text-sm text-muted">{de ? 'KI-Assistent der Westagentur' : 'AI assistant at Westagentur'}</p>
+          <h3 className="text-2xl font-display font-bold text-primary">{de ? 'KI-Assistent' : 'AI assistant'}</h3>
+          <p className="text-sm text-muted">{de ? 'von Westagentur' : 'by Westagentur'}</p>
           <p role="status" className="mt-2 inline-flex items-center gap-2 text-sm text-primary">
             <span aria-hidden="true" className={`w-2 h-2 rounded-full ${mode === 'chat' ? (sending ? 'bg-yellow-400 animate-pulse' : 'bg-accent') : STATUS[status].dot}`} />
             {mode === 'chat'
@@ -151,7 +151,7 @@ const AIAssistant = ({ onClose }: { onClose: () => void }) => {
       </div>
 
       {/* Mode switch */}
-      <div role="tablist" aria-label={de ? 'Mit Toni sprechen oder schreiben' : 'Talk or write to Toni'} className="grid grid-cols-2 mb-6 border border-border">
+      <div role="tablist" aria-label={de ? 'Mit dem KI-Assistenten sprechen oder schreiben' : 'Talk or write to the AI assistant'} className="grid grid-cols-2 mb-6 border border-border">
         {([
           ['call', Phone, de ? 'Anrufen' : 'Call'],
           ['chat', MessageSquare, de ? 'Schreiben' : 'Write'],
@@ -206,8 +206,8 @@ const AIAssistant = ({ onClose }: { onClose: () => void }) => {
           >
             <Phone aria-hidden="true" className="w-5 h-5" />
             {status === 'finished' || status === 'error'
-              ? de ? 'Erneut mit Toni sprechen' : 'Talk to Toni again'
-              : de ? 'Gespräch mit Toni starten' : 'Start talking to Toni'}
+              ? de ? 'Erneut sprechen' : 'Talk again'
+              : de ? 'Gespräch starten' : 'Start the call'}
           </button>
         )}
 
@@ -260,7 +260,7 @@ const AIAssistant = ({ onClose }: { onClose: () => void }) => {
         ref={dialogRef}
         role="dialog"
         aria-modal={fullScreen}
-        aria-label={de ? 'KI-Assistent Toni' : 'AI assistant Toni'}
+        aria-label={de ? 'KI-Assistent' : 'AI assistant'}
         tabIndex={-1}
         className="reveal-in relative flex flex-col w-full h-full md:h-auto md:w-[26rem] md:max-h-[calc(100vh-3rem)] overflow-y-auto overscroll-contain bg-surface md:border border-border px-6 pt-16 pb-6 md:p-8 shadow-2xl shadow-black outline-none"
       >

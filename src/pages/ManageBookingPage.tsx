@@ -64,16 +64,17 @@ const ManageBookingPage: React.FC<{ lang: Lang }> = ({ lang }) => {
   const isPast = booking ? Date.parse(booking.start_utc) < Date.now() : false;
 
   return (
-    <section className="pt-28 md:pt-40 pb-20 md:pb-32 bg-background">
-      <div className="container mx-auto px-6 max-w-3xl">
-        <h1 className="heading-section mb-10">{text.manageTitle}</h1>
+    <section className="b-page">
+      <div className="container mx-auto px-6">
+        <div className="b-intro"><h1 className="b-display">{text.manageTitle}</h1></div>
+        <div className="b-sheet">
 
         {booking === undefined && <p className="text-muted" role="status">{text.manageLoading}</p>}
         {booking === null && <p className="text-muted">{text.manageNotFound}</p>}
 
         {booking && (
           <div className="space-y-8">
-            <div className="bg-surface border border-border p-6 md:p-8">
+            <div className="b-chosen">
               <p className="text-sm text-muted mb-1">
                 {booking.status === 'confirmed' ? text.statusConfirmed : text.statusCancelled}
               </p>
@@ -126,6 +127,7 @@ const ManageBookingPage: React.FC<{ lang: Lang }> = ({ lang }) => {
             )}
           </div>
         )}
+        </div>
       </div>
     </section>
   );

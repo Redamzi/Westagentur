@@ -19,6 +19,11 @@ import './telephony.css';
 import './automation.css';
 import './references.css';
 import './webdesign.css';
+import './redesign.css';
+import './cases.css';
+import './booking.css';
+import './guide.css';
+import './legal.css';
 import './home.css';
 
 const rootElement = document.getElementById('root');

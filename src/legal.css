@@ -1,0 +1,49 @@
+/* Looks of the legal texts (calm, with a table of contents) and of the page for wrong addresses.
+   Scoped by data-look, set in App.tsx. */
+[data-look='legal'] {
+  --c-background: 255 255 255;
+  --c-surface: 239 241 243;
+  --c-primary: 24 29 34;
+  --c-muted: 80 90 99;
+  --c-border: 206 212 217;
+  --c-accent: 0 92 138;
+  --c-logo-dot: 126 200 240;
+}
+.a-page { padding: 7.5rem 0 clamp(4rem, 8vw, 8rem); }
+.a-page h1 { font-size: clamp(min(2.2rem, 9vw), 6.6vw, 6.5rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1; hyphens: auto; }
+.a-date { margin-top: 1.25rem; color: rgb(var(--c-muted)); }
+.a-body { margin-top: clamp(2.5rem, 5vw, 5rem); padding-top: 2rem; border-top: 3px solid rgb(var(--c-primary)); }
+.a-body nav { margin-bottom: 3rem; padding: 1.25rem 1.5rem; background: rgb(var(--c-surface)); font-size: 1rem; line-height: 1.4; }
+.a-body nav a { display: block; padding: 0.5rem 0; hyphens: auto; }
+.a-body nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.a-body section { scroll-margin-top: 7rem; }
+.a-body section + section { margin-top: 2.75rem; padding-top: 2.75rem; border-top: 1px solid rgb(var(--c-border)); }
+.a-body h2 { margin-bottom: 0.9rem; font-size: 1.5rem; font-weight: 700; line-height: 1.25; text-wrap: balance; hyphens: auto; }
+.a-body section p { font-size: 1.125rem; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+@media (min-width: 1024px) {
+  .a-page { padding-top: 10rem; }
+  .a-body { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 46rem); gap: clamp(3rem, 8vw, 8rem); }
+  .a-body nav { position: sticky; top: 6.5rem; align-self: start; max-height: calc(100svh - 8rem); margin: 0; overflow-y: auto; }
+}
+
+[data-look='notfound'] {
+  --c-background: 255 184 160;
+  --c-surface: 255 255 255;
+  --c-primary: 62 16 8;
+  --c-muted: 92 40 28;
+  --c-border: 226 142 114;
+  --c-accent: 62 16 8;
+  --c-logo-dot: 255 184 160;
+}
+.n-page { padding: 7rem 0 clamp(4rem, 8vw, 7rem); }
+.n-page h1 { font-size: clamp(min(2.1rem, 9vw), 5vw, 5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.04; }
+.n-code { display: flex; align-items: center; gap: 0.05em; margin-bottom: clamp(1.5rem, 4vw, 3rem); font: 700 clamp(9rem, 32vw, 28rem)/0.85 'Space Grotesk', sans-serif; letter-spacing: -0.06em; }
+.n-code .n-mark { width: 0.68em; height: 0.68em; }
+.n-text { margin: 1.25rem 0 2.25rem; font-size: 1.25rem; }
+
+[data-look='legal'] > section.section-dark { --c-background: 24 29 34; --c-surface: 36 43 50; --c-primary: 255 255 255; --c-muted: 196 205 212; --c-border: 72 83 93; --c-accent: 126 200 240; }
+[data-look='notfound'] > section.section-dark { --c-background: 62 16 8; --c-surface: 82 28 18; --c-primary: 255 255 255; --c-muted: 246 210 198; --c-border: 124 66 52; --c-accent: 255 184 160; }
+[data-look='legal'] > section.section-dark > .grid-bg,
+[data-look='notfound'] > section.section-dark > .grid-bg { display: none; }
+[data-look='legal'] > section.section-dark h2,
+[data-look='notfound'] > section.section-dark h2 { font-size: clamp(2.1rem, 4.6vw, 4.4rem); hyphens: manual; }
