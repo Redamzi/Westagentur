@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowRight, MoveHorizontal, Plus } from 'lucide-react';
 import { SERVICES, SERVICE_UI } from '../content/services';
 import { BOOKING_PATHS } from '../content/booking';
 import { HOME_PATH, type Lang } from '../seo/site';
-import { openOrderWindow } from './orderWindow';
+import OrderButton from './OrderButton';
 
 const wrap = 'container mx-auto px-6';
 const heading = 'w-display w-heading';
@@ -180,31 +180,6 @@ const SiteMap = ({ pages }: { pages: 1 | 5 }) => {
   );
 };
 
-/** Opens the order window; without JavaScript or without the shop it leads to the booking page. */
-const OrderButton = ({ lang }: { lang: Lang }) => {
-  const navigate = useNavigate();
-  const [busy, setBusy] = useState(false);
-  const booking = BOOKING_PATHS[lang].book;
-  const open = async (e: React.MouseEvent) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    if (busy) return;
-    setBusy(true);
-    try {
-      await openOrderWindow();
-    } catch {
-      navigate(booking);
-      return;
-    }
-    setBusy(false);
-  };
-  return (
-    <a href={booking} onClick={open} aria-busy={busy} aria-haspopup="dialog" className="w-button w-button-blue mt-8">
-      {UI[lang].order} <ArrowRight aria-hidden="true" className="h-5 w-5" />
-    </a>
-  );
-};
-
 const Packages = ({ lang }: { lang: Lang }) => {
   const s = SERVICES[lang].webdesign;
   const ui = SERVICE_UI[lang];
@@ -221,7 +196,7 @@ const Packages = ({ lang }: { lang: Lang }) => {
                 <p className="mt-2 text-lg">{UI[lang].net}</p>
                 <p className="w-sheet-text">{p.desc}</p>
                 {i === 0
-                  ? <OrderButton lang={lang} />
+                  ? <OrderButton lang={lang} className="w-button w-button-blue mt-8">{UI[lang].order}</OrderButton>
                   : <Link to={BOOKING_PATHS[lang].book} className="w-button mt-8">{ui.cta} <ArrowRight aria-hidden="true" className="h-5 w-5" /></Link>}
               </div>
               <SiteMap pages={i === 0 ? 1 : 5} />

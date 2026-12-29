@@ -101,7 +101,7 @@ function App() {
   const showCta = page.kind !== 'booking' && page.kind !== 'manage';
 
   return (
-    <div data-look={page.kind === 'references' ? 'references' : page.serviceKey} className="min-h-screen bg-background text-primary">
+    <div data-look={page.kind === 'references' || page.kind === 'home' ? page.kind : page.serviceKey} className="min-h-screen bg-background text-primary">
       <Navbar page={page} />
       <main>
         <Suspense fallback={<div className="min-h-screen" />}>

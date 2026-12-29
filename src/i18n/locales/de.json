@@ -11,8 +11,7 @@
     "h1": "Webdesign & KI-Automatisierung für den Mittelstand",
     "subheadline": "Wir bauen keine Standard-Webseiten. Wir entwickeln leistungsstarke, moderne digitale Lösungen, die echte Kunden bringen, Prozesse automatisieren und Ihr Unternehmen nachhaltig voranbringen.",
     "cta_primary": "Jetzt Beratungsgespräch buchen",
-    "cta_secondary": "Projekte ansehen",
-    "trust": "100% deutsche Server • Persönliche Betreuung • Transparente Preise ohne versteckte Kosten"
+    "cta_secondary": "Projekte ansehen"
   },
   "services": {
     "title": "Unsere Leistungen",
@@ -54,7 +53,7 @@
       "Fokus auf messbare Ergebnisse statt reiner Ästhetik",
       "Faire, transparente Preise ohne versteckte Kosten",
       "Langfristige Partnerschaft und echte Unterstützung",
-      "DSGVO-konform und auf deutschen Servern"
+      "DSGVO-konform, Websites auf Servern in Deutschland"
     ]
   },
   "projects": {
@@ -150,12 +149,24 @@
     "title": "Häufig gestellte Fragen",
     "items": [
       {
+        "q": "Was macht die Westagentur?",
+        "a": "Die Westagentur ist eine Digitalagentur aus Hamm. Wir entwickeln Websites, KI-Telefonassistenten und Automatisierungen für kleine und mittlere Unternehmen, prüfen ihre Sichtbarkeit bei Google und in KI-Assistenten und schreiben mit dem KI-Blog Beiträge für ihre Websites."
+      },
+      {
         "q": "Wie lange dauert die Erstellung einer neuen Website?",
         "a": "Je nach Umfang dauert ein komplettes Projekt in der Regel 4–8 Wochen. Wir arbeiten mit klaren Meilensteinen und halten Sie laufend auf dem aktuellen Stand."
       },
       {
         "q": "Was kostet eine professionelle Website?",
         "a": "Unsere Webdesign-Pakete kosten 499 € (Starter) bzw. ab 1.329 € (Pro), jeweils zzgl. MwSt. KI-Telefonie richten wir ab 1.890 € ein, der Betrieb kostet ab 65 € im Monat. Automatisierungen beginnen bei 1.890 € für den Aufbau und 95 € im Monat für den Betrieb. Sie erhalten immer ein konkretes Angebot."
+      },
+      {
+        "q": "Was kostet ein KI-Telefonassistent?",
+        "a": "Die Einrichtung beginnt bei 1.890 € einmalig, der Betrieb bei 65 € im Monat inklusive 100 Gesprächsminuten. Jede weitere Minute kostet 0,285 €. Auf der eigenen Website läuft der KI-Assistent auch ohne Abo nach Verbrauch: ab 30 Credits, das sind 0,30 €. Alle Preise netto, zzgl. MwSt."
+      },
+      {
+        "q": "Wie erfahre ich, ob ChatGPT meinen Betrieb empfiehlt?",
+        "a": "Wir stellen ChatGPT, Gemini, Claude und Perplexity die Fragen, die Ihre Kunden stellen, und halten fest, ob Ihr Betrieb genannt wird. Eine Frage kostet 100 Credits (1 €) je Lauf, zum Start sind 500 Credits geschenkt. Ein Abo gibt es nicht."
       },
       {
         "q": "Bieten Sie auch laufende Betreuung an?",

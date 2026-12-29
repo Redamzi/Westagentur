@@ -1,55 +1,33 @@
 import React from 'react';
 import { useTranslation } from '../i18n';
-import SectionLabel from '../components/SectionLabel';
+import { HOME } from '../content/home';
 
 const About = () => {
-  const { t } = useTranslation();
-  const advantages = t('about.advantages', { returnObjects: true });
+  const { t, i18n } = useTranslation();
+  const { facts } = HOME[i18n.language === 'en' ? 'en' : 'de'];
+  const advantages: string[] = t('about.advantages', { returnObjects: true });
 
   return (
-    <section id="about" className="relative section-padding bg-background border-b border-border overflow-hidden">
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="mb-12 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <section id="about" className="h-about scroll-mt-16">
+      <div className="container mx-auto px-6">
+        <h2 className="h-display h-heading">{t('about.title')}</h2>
+        <div className="h-about-grid">
+          <div className="h-about-text">
+            <p>{t('about.p1')}</p>
+            <p>{t('about.p2')}</p>
+            <p>{t('about.p3')}</p>
+          </div>
           <div>
-          <SectionLabel>{t('labels.about')}</SectionLabel>
-          <h2
-            className="heading-section"
-          >
-            {t('about.title')}
-          </h2>
+            <h3 className="h-small-title">{facts.title}</h3>
+            <dl>
+              {facts.rows.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+            </dl>
           </div>
         </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
-          {/* Text Content */}
-          <div className="space-y-6 md:space-y-8 text-lg md:text-xl font-sans text-muted leading-relaxed">
-            <p>
-              {t('about.p1')}
-            </p>
-            <p>
-              {t('about.p2')}
-            </p>
-            <p>
-              {t('about.p3')}
-            </p>
-          </div>
-
-          {/* Advantages List */}
-          <div
-            className="border-l border-border pl-6 md:pl-16 flex flex-col justify-center"
-          >
-            <h3 className="text-sm font-display text-accent uppercase tracking-widest mb-8">{t('about.advantages_title')}</h3>
-            <ul className="space-y-6">
-              {advantages.map((adv, index) => (
-                <li key={index} className="flex items-start gap-4 text-primary font-display text-lg">
-                  <span aria-hidden="true" className="text-accent mt-1">→</span>
-                  <span>{adv}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <h3 className="h-small-title h-adv-title">{t('about.advantages_title')}</h3>
+        <ul className="h-adv">
+          {advantages.map((adv) => <li key={adv}>{adv}</li>)}
+        </ul>
       </div>
     </section>
   );

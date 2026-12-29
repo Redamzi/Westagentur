@@ -5,6 +5,7 @@ import { SERVICES, SERVICE_UI } from '../content/services';
 import { BOOKING_PATHS } from '../content/booking';
 import { HOME_PATH, type Lang } from '../seo/site';
 import { openToni } from './toni/ToniLauncher';
+import { cordPath } from './cord';
 
 /** Sample call and labels of the keypad. */
 const SAMPLE = {
@@ -40,23 +41,6 @@ const wrap = 'container mx-auto px-6';
 const heading = 't-display text-[length:clamp(2.4rem,5.6vw,5rem)] [text-wrap:balance]';
 const book = 'inline-flex items-center justify-center gap-2 rounded-full min-h-[60px] px-8 sm:whitespace-nowrap font-medium text-lg transition-colors duration-300';
 
-/**
- * Coiled telephone cord as one line. `radius` and `sag` describe the size of the
- * loops and the height of the cord at a position between 0 and 1.
- */
-const cordPath = (width: number, loops: number, radius: (t: number) => number, sag: (t: number) => number) => {
-  const steps = loops * 9;
-  const points = Array.from({ length: steps + 1 }, (_, i) => {
-    const t = i / steps;
-    const angle = t * loops * Math.PI * 2;
-    return [t * width - radius(t) * 0.62 * Math.sin(angle), sag(t) - radius(t) * Math.cos(angle)];
-  });
-  // Smooth curve: through the middle between two points, bent by the points.
-  return points.slice(1).reduce((path, [x, y], i) => {
-    const [px, py] = points[i];
-    return `${path}Q${px.toFixed(1)} ${py.toFixed(1)} ${((px + x) / 2).toFixed(1)} ${((py + y) / 2).toFixed(1)}`;
-  }, `M${points[0].map((n) => n.toFixed(1)).join(' ')}`);
-};
 const HERO_CORD = cordPath(2400, 76, () => 40, (t) => {
   // Level behind the call, then swinging up on the left and down on the right.
   const out = Math.max(0, Math.abs(t - 0.5) - 0.14);

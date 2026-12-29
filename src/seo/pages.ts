@@ -8,6 +8,7 @@ const LEGAL_TITLES: Record<LegalKey, string> = { imprint: 'Impressum', privacy: 
 import { BOOKING_PATHS, BOOKING_TEXT } from '../content/booking';
 import { CASE_STUDIES_BY_LANG } from '../content/caseStudies';
 import { REFERENCES } from '../content/references';
+import { HOME } from '../content/home';
 import { GUIDES_BY_LANG, GUIDE_INDEX_BY_LANG, GUIDE_UI_BY_LANG } from '../content/guides.en';
 import { CONTACT, HOME_PATH, OG_IMAGE, SITE_NAME, SITE_URL, SOCIAL, normalizePath, type Lang } from './site';
 
@@ -197,27 +198,63 @@ const casePages = (lang: Lang): PageDef[] =>
     ],
   }));
 
-const HOME_META: Record<Lang, { title: string; description: string }> = {
-  de: {
-    title: 'Webdesign & KI-Automatisierung für den Mittelstand | Westagentur',
-    description:
-      'Websites, die Anfragen bringen – und KI, die sie automatisch bearbeitet. Webdesign, KI-Telefonie und Prozessautomatisierung – bundesweit. Jetzt kostenlos beraten lassen.',
-  },
-  en: {
-    title: 'Web Design & AI Automation for SMEs | Westagentur',
-    description:
-      'Websites that generate enquiries – and AI that handles them automatically. Web design, AI telephony and process automation across Germany.',
-  },
+const HOME_TITLE: Record<Lang, string> = {
+  de: 'Webdesign & KI-Automatisierung für den Mittelstand | Westagentur',
+  en: 'Web Design & AI Automation for SMEs | Westagentur',
 };
 
-const homePage = (lang: Lang): PageDef => ({
-  path: HOME_PATH[lang],
-  lang,
-  kind: 'home',
-  ...HOME_META[lang],
-  alternates: HOME_PATH,
-  jsonLd: [organization, website, faqPage((lang === 'de' ? de : en).faq.items)],
+/** Every service with its page and its prices in euros (credit prices are converted: 100 credits = 1 €). */
+const serviceCatalog = (lang: Lang) => ({
+  '@type': 'OfferCatalog',
+  name: (lang === 'de' ? de : en).services.title,
+  itemListElement: SERVICE_KEYS.map((key) => {
+    const s = SERVICES[lang][key];
+    // The first packages carry the entry price; optional extras stay on the page of the service.
+    const main = s.packages!.slice(0, key === 'visibility' ? 1 : 3);
+    return {
+      '@type': 'Service',
+      name: s.navLabel,
+      description: s.description,
+      url: abs(s.path),
+      provider: { '@id': ORG_ID },
+      areaServed: { '@type': 'Country', name: 'Deutschland' },
+      offers: main.map((p) => {
+        const exact = !/^(ab|from) /.test(p.price);
+        return {
+          '@type': 'Offer',
+          name: p.name,
+          priceSpecification: {
+            '@type': p.monthly ? 'UnitPriceSpecification' : 'PriceSpecification',
+            [exact ? 'price' : 'minPrice']: p.minPrice,
+            priceCurrency: 'EUR',
+            valueAddedTaxIncluded: false,
+            ...(p.monthly && { unitCode: 'MON' }),
+          },
+        };
+      }),
+    };
+  }),
 });
+
+const homePage = (lang: Lang): PageDef => {
+  const { description, intro } = HOME[lang];
+  const title = HOME_TITLE[lang];
+  const url = abs(HOME_PATH[lang]);
+  return {
+    path: HOME_PATH[lang],
+    lang,
+    kind: 'home',
+    title,
+    description,
+    alternates: HOME_PATH,
+    jsonLd: [
+      { ...organization, description: intro, knowsAbout: SERVICE_KEYS.map((key) => SERVICES[lang][key].navLabel), hasOfferCatalog: serviceCatalog(lang) },
+      website,
+      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: lang, isPartOf: { '@id': website['@id'] }, about: { '@id': ORG_ID } },
+      faqPage((lang === 'de' ? de : en).faq.items),
+    ],
+  };
+};
 
 const servicePage = (lang: Lang, key: ServiceKey): PageDef => {
   const s = SERVICES[lang][key];

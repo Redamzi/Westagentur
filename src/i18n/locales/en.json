@@ -8,11 +8,10 @@
     "contact": "Contact"
   },
   "hero": {
-    "h1": "Web Design & AI Automation for SME",
+    "h1": "Web Design & AI Automation for SMEs",
     "subheadline": "We don't build standard websites. We develop powerful, modern digital solutions that bring real customers, automate processes and sustainably advance your business.",
     "cta_primary": "Book a consultation now",
-    "cta_secondary": "View projects",
-    "trust": "100% German servers • Personal support • Transparent pricing without hidden costs"
+    "cta_secondary": "View projects"
   },
   "services": {
     "title": "Our Services",
@@ -54,7 +53,7 @@
       "Focus on measurable results instead of pure aesthetics",
       "Fair, transparent pricing without hidden costs",
       "Long-term partnership and real support",
-      "GDPR compliant and on German servers"
+      "GDPR compliant, websites on servers in Germany"
     ]
   },
   "projects": {
@@ -150,12 +149,24 @@
     "title": "Frequently Asked Questions",
     "items": [
       {
+        "q": "What does Westagentur do?",
+        "a": "Westagentur is a digital agency from Hamm, Germany. We develop websites, AI phone assistants and automations for small and medium-sized businesses, check their visibility on Google and in AI assistants, and write posts for their websites with the AI blog."
+      },
+      {
         "q": "How long does it take to create a new website?",
         "a": "Depending on the scope, a complete project usually takes 4-8 weeks. We work with clear milestones and keep you updated at all times."
       },
       {
         "q": "How much does a professional website cost?",
         "a": "Our web design packages cost €499 (Starter) and from €1,329 (Pro), each plus VAT. AI telephony setup starts at €1,890, operation at €65 per month. Automations start at €1,890 for setup and €95 per month for operation. You always receive a concrete quote."
+      },
+      {
+        "q": "What does an AI phone assistant cost?",
+        "a": "Setup starts at €1,890 one-off, operation at €65 per month including 100 minutes. Each further minute costs €0.285. On your own website the AI assistant is also available per use without a subscription: from 30 credits, which is €0.30. All prices net, plus VAT."
+      },
+      {
+        "q": "How do I find out whether ChatGPT recommends my business?",
+        "a": "We ask ChatGPT, Gemini, Claude and Perplexity the questions your customers ask and record whether your business is mentioned. One question costs 100 credits (€1) per run, and 500 credits are free to start with. There is no subscription."
       },
       {
         "q": "Do you also offer ongoing support?",

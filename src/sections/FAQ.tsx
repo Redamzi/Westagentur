@@ -1,59 +1,49 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from '../i18n';
-import SectionLabel from '../components/SectionLabel';
-import { Plus, Minus } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Plus } from 'lucide-react';
+import { GUIDES_BY_LANG, GUIDE_INDEX_BY_LANG } from '../content/guides.en';
+import { HOME } from '../content/home';
 
 const FAQ = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language === 'en' ? 'en' : 'de';
   const items: { q: string; a: string }[] = t('faq.items', { returnObjects: true });
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { guides } = HOME[lang];
 
   return (
-    <section id="faq" className="relative section-padding bg-background border-b border-border overflow-hidden">
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="mb-12 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <>
+      <section id="faq" className="h-faq scroll-mt-16">
+        <div className="container mx-auto px-6 h-faq-grid">
+          <h2 className="h-display h-heading">{t('faq.title')}</h2>
+          {/* <details> keeps every answer in the page for search engines and AI assistants. */}
           <div>
-          <SectionLabel>{t('labels.faq')}</SectionLabel>
-          <h2
-            className="heading-section"
-          >
-            {t('faq.title')}
-          </h2>
+            {items.map((item, index) => (
+              <details key={item.q} open={index === 0} className="group">
+                <summary>
+                  <h3>{item.q}</h3>
+                  <Plus aria-hidden="true" className="h-6 w-6 shrink-0 transition-transform group-open:rotate-45" />
+                </summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
           </div>
         </div>
-
-        <div className="border-t border-border">
-          {items.map((item, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <div
-                key={index}
-                className="border-b border-border transition-colors hover:bg-surface/50"
-              >
-                <button
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between py-6 md:py-8 text-left group"
-                >
-                  <span className="text-lg md:text-2xl font-display font-medium text-primary pr-4 md:pr-8 group-hover:text-accent transition-colors">
-                    {item.q}
-                  </span>
-                  <div aria-hidden="true" className="w-8 h-8 flex items-center justify-center border border-border shrink-0 text-muted group-hover:border-accent group-hover:text-accent transition-colors">
-                    {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                  </div>
-                </button>
-                {isOpen && (
-                  <div className="reveal-in pb-6 md:pb-8 text-base md:text-lg text-muted font-sans max-w-4xl leading-relaxed">
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+      </section>
+      <section className="h-guides">
+        <div className="container mx-auto px-6">
+          <div className="h-head">
+            <h2 className="h-display h-heading">{guides.title}</h2>
+            <Link to={GUIDE_INDEX_BY_LANG[lang].path} className="h-textlink">{guides.all}</Link>
+          </div>
+          <ul>
+            {GUIDES_BY_LANG[lang].map((g) => (
+              <li key={g.slug}><Link to={g.path}><span>{g.topic}</span><h3>{g.headline}</h3></Link></li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 };
 
