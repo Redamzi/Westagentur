@@ -61,7 +61,7 @@ export const createScheduler = ({ db, mailer, services, config, logger = console
     const openLeads = db.raw.prepare("SELECT * FROM leads WHERE status = 'new' ORDER BY created_at").all();
     await mailer.send({
       to: mailer.owner,
-      ...ownerDigest({ appointments, openLeads, tz: timezone, adminUrl: `${config.publicUrl}/admin` }),
+      ...ownerDigest({ appointments, openLeads, tz: timezone, adminUrl: config.dashboardUrl ? `${config.dashboardUrl}/akquise/termine` : `${config.publicUrl}/admin` }),
     });
     logger.info('[scheduler] daily digest sent');
   };

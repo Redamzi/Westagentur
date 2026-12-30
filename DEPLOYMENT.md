@@ -71,7 +71,7 @@ Im Log erscheint nach dem Start `[mail] SMTP connection ok`, wenn die Zugangsdat
 | Kontaktformular | `POST /api/contact` | Anfrage speichern, Mail an Inhaber + Bestätigung |
 | Terminbuchung | `/termin`, `GET /api/slots`, `POST /api/bookings` | Freie Zeiten, Buchung, .ics-Einladung |
 | Termin verwalten | `/termin/verwalten?t=…` | Verschieben/Absagen per Link aus der Mail |
-| Admin | `/admin` | Anfragen, Pipeline, Termine, Verfügbarkeit, Statistik |
+| Admin | `https://admin.westagentur.de` | Anfragen, Termine, Verfügbarkeit, Statistik (Repo kundenwebseiten); `/admin` leitet dorthin um. Die Aufrufe an `/api/admin` sind signiert, der öffentliche Schlüssel kommt von `DASHBOARD_URL/akquise/schluessel` |
 | Statistik | `POST /api/track` | Cookielos, ohne IP: nur Tag, Seite, Verweis-Domain |
 | Vapi | `POST /api/vapi` | Termine im Telefonat buchen, Anrufe als Anfrage speichern |
 

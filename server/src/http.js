@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+
 const MAX_BODY_BYTES = 20_000;
 
 export class HttpError extends Error {
@@ -37,6 +39,10 @@ export const readJson = (req, maxBytes = MAX_BODY_BYTES) =>
       chunks.push(chunk);
     });
     req.on('end', () => {
+      if (req.signedBodyHash && req.signedBodyHash !== crypto.createHash('sha256').update(Buffer.concat(chunks)).digest('hex')) {
+        reject(new HttpError(401, 'unauthorized'));
+        return;
+      }
       try {
         resolve(JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'));
       } catch {

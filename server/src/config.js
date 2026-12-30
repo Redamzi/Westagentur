@@ -22,6 +22,8 @@ export const loadConfig = (env = process.env) => ({
     to: env.MAIL_TO || 'mail@westagentur.de',
   },
   adminPassword: env.ADMIN_PASSWORD || '',
+  // Central dashboard: manages enquiries and appointments through signed requests
+  dashboardUrl: (env.DASHBOARD_URL ?? 'https://admin.westagentur.de').replace(/\/+$/, ''),
   secureCookies: bool(env.SECURE_COOKIES, true),
   vapiSecret: env.VAPI_WEBHOOK_SECRET || '',
   // Private Vapi API key for the website chat (never sent to the browser).

@@ -3,6 +3,7 @@ import { LEAD_STATUSES, line, text, validateBooking, validateContact } from './v
 import { computeSlots } from './slots.js';
 import { SlotTakenError } from './services.js';
 import { createSessions, getStats, passwordMatches } from './admin.js';
+import { createSignatureCheck } from './adminSignature.js';
 import { createVapiHandler, vapiSecretMatches } from './vapi.js';
 import { isLocalDate } from './time.js';
 import { pageContext } from './pageContext.js';
@@ -47,8 +48,12 @@ export const createApp = ({ db, services, config, limiters, logger = console, no
   const limit = (limiter, req) => {
     if (!limiter.hit(clientIp(req))) throw new HttpError(429, 'rate_limited');
   };
-  const requireAdmin = (req) => {
-    if (!sessions.isValid(req)) throw new HttpError(401, 'unauthorized');
+  const isSigned = createSignatureCheck({
+    keyUrl: config.dashboardUrl && `${config.dashboardUrl}/akquise/schluessel`, fetchImpl, logger, now,
+  });
+  // Either signed by the central dashboard or logged in here.
+  const requireAdmin = async (req) => {
+    if (!(await isSigned(req)) && !sessions.isValid(req)) throw new HttpError(401, 'unauthorized');
   };
   const bookingByToken = (token) => {
     const booking = db.getBookingByToken(token);
@@ -191,18 +196,18 @@ export const createApp = ({ db, services, config, limiters, logger = console, no
       return sendJson(res, 200, { ok: true }, { 'Set-Cookie': sessions.create() });
     }],
     ['POST', '/api/admin/logout', ({ req, res }) => sendJson(res, 200, { ok: true }, { 'Set-Cookie': sessions.destroy(req) })],
-    ['GET', '/api/admin/me', ({ req, res }) => {
-      requireAdmin(req);
+    ['GET', '/api/admin/me', async ({ req, res }) => {
+      await requireAdmin(req);
       return sendJson(res, 200, { ok: true });
     }],
 
-    ['GET', '/api/admin/leads', ({ req, res, url }) => {
-      requireAdmin(req);
+    ['GET', '/api/admin/leads', async ({ req, res, url }) => {
+      await requireAdmin(req);
       const status = url.searchParams.get('status');
       return sendJson(res, 200, { leads: db.listLeads({ status: LEAD_STATUSES.includes(status) ? status : undefined }) });
     }],
     ['PATCH', '/api/admin/leads/:id', async ({ req, res, params }) => {
-      requireAdmin(req);
+      await requireAdmin(req);
       const body = await readJson(req);
       if (body.status !== undefined && !LEAD_STATUSES.includes(body.status)) {
         return sendJson(res, 400, { ok: false, errors: { status: 'invalid' } });
@@ -215,21 +220,21 @@ export const createApp = ({ db, services, config, limiters, logger = console, no
       return sendJson(res, 200, { ok: true, lead });
     }],
 
-    ['GET', '/api/admin/bookings', ({ req, res, url }) => {
-      requireAdmin(req);
+    ['GET', '/api/admin/bookings', async ({ req, res, url }) => {
+      await requireAdmin(req);
       const upcoming = url.searchParams.get('when') !== 'past';
       return sendJson(res, 200, { bookings: db.listBookings({ upcoming, now: now().toISOString() }) });
     }],
     ['POST', '/api/admin/bookings/:id/cancel', async ({ req, res, params }) => {
-      requireAdmin(req);
+      await requireAdmin(req);
       const booking = db.getBooking(Number(params.id));
       if (!booking) throw new HttpError(404, 'not_found');
       if (booking.status !== 'confirmed') return sendJson(res, 409, { ok: false, error: 'not_active' });
       return sendJson(res, 200, { ok: true, booking: await services.cancel(booking) });
     }],
 
-    ['GET', '/api/admin/settings', ({ req, res }) => {
-      requireAdmin(req);
+    ['GET', '/api/admin/settings', async ({ req, res }) => {
+      await requireAdmin(req);
       return sendJson(res, 200, {
         settings: db.getSettings(),
         availability: db.listAvailability(),
@@ -237,7 +242,7 @@ export const createApp = ({ db, services, config, limiters, logger = console, no
       });
     }],
     ['PUT', '/api/admin/settings', async ({ req, res }) => {
-      requireAdmin(req);
+      await requireAdmin(req);
       const body = await readJson(req);
       const s = body.settings ?? {};
       const settings = {
@@ -257,7 +262,7 @@ export const createApp = ({ db, services, config, limiters, logger = console, no
       return sendJson(res, 200, { ok: true, settings: db.getSettings(), availability: db.listAvailability() });
     }],
     ['POST', '/api/admin/blocks', async ({ req, res }) => {
-      requireAdmin(req);
+      await requireAdmin(req);
       const { start, end, reason } = await readJson(req);
       const s = Date.parse(start);
       const e = Date.parse(end);
@@ -265,14 +270,14 @@ export const createApp = ({ db, services, config, limiters, logger = console, no
       const id = db.insertBlock({ start_utc: new Date(s).toISOString(), end_utc: new Date(e).toISOString(), reason: line(reason, 200) });
       return created(res, { id });
     }],
-    ['DELETE', '/api/admin/blocks/:id', ({ req, res, params }) => {
-      requireAdmin(req);
+    ['DELETE', '/api/admin/blocks/:id', async ({ req, res, params }) => {
+      await requireAdmin(req);
       if (!db.deleteBlock(Number(params.id))) throw new HttpError(404, 'not_found');
       return sendJson(res, 200, { ok: true });
     }],
 
-    ['GET', '/api/admin/stats', ({ req, res, url }) => {
-      requireAdmin(req);
+    ['GET', '/api/admin/stats', async ({ req, res, url }) => {
+      await requireAdmin(req);
       const days = Math.min(Math.max(Number(url.searchParams.get('days')) || 30, 1), 365);
       return sendJson(res, 200, getStats(db, { days, now: now() }));
     }],
