@@ -91,6 +91,17 @@ Automatisch (alle 5 Minuten geprüft):
    - `book_appointment` – Parameter: `start` (string, ISO-Zeit aus get_free_slots, Pflicht), `name` (string, Pflicht),
      `phone`, `email`, `company`, `service` (`webdesign` | `automation` | `telephony` | `other`), `note`.
      Beschreibung: „Bucht einen Termin. Vorher Namen erfragen und Termin bestätigen lassen.“
+   Zum Absagen und Verschieben am Telefon drei weitere Function-Tools (gleiche Server URL):
+   - `find_appointment` – `number` (string, Pflicht, sechsstellige Terminnummer).
+     Beschreibung: „Sucht den Termin zu einer Terminnummer. Immer zuerst aufrufen, wenn jemand absagen oder verschieben will.“
+   - `cancel_appointment` – `number` (string, Pflicht), `confirmed` (boolean, Pflicht).
+     Beschreibung: „Sagt den Termin ab. confirmed nur auf true setzen, wenn der Anrufer nach dem Vorlesen klar Ja gesagt hat.“
+   - `reschedule_appointment` – `number` (string, Pflicht), `start` (string, ISO-Zeit aus get_free_slots, Pflicht), `confirmed` (boolean, Pflicht).
+     Beschreibung: „Verschiebt den Termin. confirmed nur auf true setzen, wenn der Anrufer den neuen Termin klar bestätigt hat.“
+
+   Prompt-Ergänzung: „Will jemand einen Termin absagen oder verschieben, frage nach der sechsstelligen Terminnummer und wiederhole sie
+   Ziffer für Ziffer. Frage dafür nicht nach dem Namen. Lies den gefundenen Termin vor. Ändere erst nach einem klaren Ja. Buche zum Verschieben
+   nie einen neuen Termin. Ohne Terminnummer: auf den Link in der Bestätigungs-E-Mail hinweisen oder einen Rückruf anbieten.“
 4. Optional unter **Analysis → Structured Data** ein Schema mit `name`, `email`, `company`, `service` anlegen –
    diese Felder landen in der Anfrage.
 5. Im System-Prompt ergänzen: „Biete bei Interesse Termine mit get_free_slots an und buche mit book_appointment.“

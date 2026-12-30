@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { LogOut, Mail, Phone, RefreshCw } from 'lucide-react';
 import { errorClass, inputClass, labelClass } from '../components/formStyles';
-import { formatAppointment } from '../content/booking';
+import { formatAppointment, formatNumber } from '../content/booking';
 import LogoMark from '../components/LogoMark';
 
 // ------------------------------------------------------------------ API
@@ -45,6 +45,7 @@ interface Lead {
 
 interface Booking {
   id: number;
+  number: string;
   start_utc: string;
   status: string;
   source: string;
@@ -363,7 +364,7 @@ const Bookings: React.FC = () => {
               <div>
                 <p className="text-lg font-display font-semibold">{formatAppointment(b.start_utc, 'de')}</p>
                 <p className="text-sm text-muted">
-                  {b.status === 'cancelled' ? 'Abgesagt · ' : ''}{b.source === 'phone' ? 'über KI-Telefon' : b.source === 'chat' ? 'über KI-Chat' : 'über Website'} · {SERVICE_LABELS[b.service] ?? b.service}
+                  {b.status === 'cancelled' ? 'Abgesagt · ' : ''}{b.source === 'phone' ? 'über KI-Telefon' : b.source === 'chat' ? 'über KI-Chat' : 'über Website'} · {SERVICE_LABELS[b.service] ?? b.service} · Terminnummer {formatNumber(b.number)}
                 </p>
                 <p className="mt-2">{b.name}{b.company ? ` · ${b.company}` : ''}</p>
                 <div className="flex flex-wrap gap-x-6 text-sm">

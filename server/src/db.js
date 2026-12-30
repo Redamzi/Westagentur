@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -75,6 +76,9 @@ const MIGRATIONS = [
      views INTEGER NOT NULL DEFAULT 0,
      PRIMARY KEY (day, path, referrer)
    );`,
+  // Appointment number: lets customers cancel or move an appointment by phone
+  `ALTER TABLE bookings ADD COLUMN number TEXT;
+   CREATE UNIQUE INDEX bookings_number ON bookings (number);`,
 ];
 
 export const DEFAULT_SETTINGS = {
@@ -118,13 +122,26 @@ export const openDatabase = (file) => {
     }
   };
 
+  /** Random, unused six-digit appointment number (no leading zero, so it can be read out safely). */
+  const newBookingNumber = () => {
+    for (;;) {
+      const number = String(crypto.randomInt(100_000, 1_000_000));
+      if (!q('SELECT 1 FROM bookings WHERE number = ?').get(number)) return number;
+    }
+  };
+
+  // Bookings from before the number was introduced get one, too.
+  for (const { id } of q('SELECT id FROM bookings WHERE number IS NULL').all()) {
+    q('UPDATE bookings SET number = ? WHERE id = ?').run(newBookingNumber(), id);
+  }
+
   const insertLead = q(`
     INSERT INTO leads (source, name, email, phone, company, service, message, page, lang, status_changed_at)
     VALUES (:source, :name, :email, :phone, :company, :service, :message, :page, :lang, :now)
   `);
   const insertBooking = q(`
-    INSERT INTO bookings (token, lead_id, source, start_utc, end_utc, name, email, phone, company, service, note, lang)
-    VALUES (:token, :lead_id, :source, :start_utc, :end_utc, :name, :email, :phone, :company, :service, :note, :lang)
+    INSERT INTO bookings (token, number, lead_id, source, start_utc, end_utc, name, email, phone, company, service, note, lang)
+    VALUES (:token, :number, :lead_id, :source, :start_utc, :end_utc, :name, :email, :phone, :company, :service, :note, :lang)
   `);
 
   return {
@@ -204,10 +221,13 @@ export const openDatabase = (file) => {
 
     // Bookings
     insertBooking(booking) {
-      return Number(insertBooking.run({ lead_id: null, source: 'website', phone: '', company: '', service: 'other', note: '', lang: 'de', ...booking }).lastInsertRowid);
+      return Number(insertBooking.run({ lead_id: null, source: 'website', phone: '', company: '', service: 'other', note: '', lang: 'de', ...booking, number: newBookingNumber() }).lastInsertRowid);
     },
     getBooking: (id) => q('SELECT * FROM bookings WHERE id = ?').get(id),
     getBookingByToken: (token) => q('SELECT * FROM bookings WHERE token = ?').get(token),
+    /** Upcoming, not cancelled appointment with this number. */
+    getActiveBookingByNumber: (number, now = nowIso()) =>
+      q("SELECT * FROM bookings WHERE number = ? AND status = 'confirmed' AND start_utc > ?").get(number, now),
     confirmedBookingsBetween: (fromIso, toIso) =>
       q("SELECT start_utc, end_utc FROM bookings WHERE status = 'confirmed' AND end_utc > ? AND start_utc < ?").all(fromIso, toIso),
     listBookings({ upcoming = true, now = nowIso() } = {}) {

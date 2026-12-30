@@ -30,7 +30,7 @@ const chatReply = (chat) =>
     .slice(-1)
     .join('');
 
-const PUBLIC_BOOKING_FIELDS = ['start_utc', 'end_utc', 'status', 'name', 'service', 'lang'];
+const PUBLIC_BOOKING_FIELDS = ['number', 'start_utc', 'end_utc', 'status', 'name', 'service', 'lang'];
 const publicBooking = (b) => Object.fromEntries(PUBLIC_BOOKING_FIELDS.map((k) => [k, b[k]]));
 
 // Paths that are not counted in the statistics.

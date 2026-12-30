@@ -33,6 +33,7 @@ export const BOOKING_TEXT = {
     taken: 'Dieser Termin wurde gerade vergeben. Bitte wählen Sie einen anderen.',
     successTitle: 'Ihr Termin ist gebucht!',
     success: 'Sie erhalten gleich eine Bestätigung mit Kalendereinladung per E-Mail. Darin finden Sie auch einen Link, um den Termin zu verschieben oder abzusagen.',
+    numberLabel: 'Ihre Terminnummer',
     manageTitle: 'Termin verwalten',
     manageDescription: 'Termin verschieben oder absagen.',
     manageLoading: 'Termin wird geladen …',
@@ -76,6 +77,7 @@ export const BOOKING_TEXT = {
     taken: 'This slot was just taken. Please choose another one.',
     successTitle: 'Your appointment is booked!',
     success: 'You will shortly receive a confirmation with a calendar invitation by email. It also contains a link to reschedule or cancel.',
+    numberLabel: 'Your appointment number',
     manageTitle: 'Manage appointment',
     manageDescription: 'Reschedule or cancel your appointment.',
     manageLoading: 'Loading appointment …',
@@ -93,6 +95,9 @@ export const BOOKING_TEXT = {
     pastNotice: 'This appointment is in the past.',
   },
 } satisfies Record<Lang, Record<string, string | string[]>>;
+
+/** "482913" → "482 913" */
+export const formatNumber = (number: string) => number.replace(/(\d{3})(?=\d)/g, '$1 ');
 
 export const formatSlot = (iso: string, lang: Lang, timeZone: string, opts: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'de-DE', { timeZone, ...opts }).format(new Date(iso));

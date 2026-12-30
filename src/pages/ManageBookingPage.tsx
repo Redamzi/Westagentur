@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SlotPicker from '../components/SlotPicker';
 import { errorClass } from '../components/formStyles';
-import { BOOKING_PATHS, BOOKING_TEXT, formatAppointment } from '../content/booking';
+import { BOOKING_PATHS, BOOKING_TEXT, formatAppointment, formatNumber } from '../content/booking';
 import type { Lang } from '../seo/site';
 
 interface Booking {
+  number: string;
   start_utc: string;
   status: 'confirmed' | 'cancelled';
   name: string;
@@ -81,6 +82,7 @@ const ManageBookingPage: React.FC<{ lang: Lang }> = ({ lang }) => {
               <p className={`text-xl md:text-2xl font-display font-semibold ${booking.status === 'cancelled' ? 'text-muted line-through' : 'text-primary'}`}>
                 {formatAppointment(booking.start_utc, lang)}
               </p>
+              <p className="text-sm text-muted mt-1">{text.numberLabel}: {formatNumber(booking.number)}</p>
             </div>
 
             {message && (

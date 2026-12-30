@@ -119,6 +119,14 @@ export const reviewRequest = (lead, reviewUrl) =>
 
 const when = (booking, tz) => formatDateTime(new Date(booking.start_utc), booking.lang, tz);
 
+/** "482913" → "482 913" */
+export const formatNumber = (number) => String(number ?? '').replace(/(\d{3})(?=\d)/g, '$1 ');
+
+const numberLine = (booking) =>
+  booking.lang === 'en'
+    ? `Your appointment number: ${formatNumber(booking.number)}. Please have it ready if you want to cancel or move the appointment by phone.`
+    : `Ihre Terminnummer: ${formatNumber(booking.number)}. Bitte halten Sie sie bereit, wenn Sie den Termin telefonisch absagen oder verschieben möchten.`;
+
 export const bookingConfirmation = (booking, { tz, manageUrl, slotMinutes }) =>
   booking.lang === 'en'
     ? mail('Your appointment with Westagentur is confirmed', [
@@ -126,6 +134,7 @@ export const bookingConfirmation = (booking, { tz, manageUrl, slotMinutes }) =>
         `your free initial consultation (${slotMinutes} min.) is booked for:`,
         block(`<p style="font-size:18px;font-weight:bold">${esc(when(booking, tz))}</p>`, when(booking, tz)),
         `We will call you at ${booking.phone}. The calendar invitation is attached.`,
+        numberLine(booking),
         block(button(manageUrl, 'Reschedule or cancel'), `Reschedule or cancel: ${manageUrl}`),
         regards('en'),
       ])
@@ -134,6 +143,7 @@ export const bookingConfirmation = (booking, { tz, manageUrl, slotMinutes }) =>
         `Ihr kostenloses Erstgespräch (${slotMinutes} Min.) ist gebucht für:`,
         block(`<p style="font-size:18px;font-weight:bold">${esc(when(booking, tz))}</p>`, when(booking, tz)),
         `Wir rufen Sie unter ${booking.phone} an. Die Kalendereinladung finden Sie im Anhang.`,
+        numberLine(booking),
         block(button(manageUrl, 'Termin verschieben oder absagen'), `Termin verschieben oder absagen: ${manageUrl}`),
         regards('de'),
       ]);
@@ -145,6 +155,7 @@ export const bookingRescheduled = (booking, { tz, manageUrl }) =>
         'your appointment has been moved to:',
         block(`<p style="font-size:18px;font-weight:bold">${esc(when(booking, tz))}</p>`, when(booking, tz)),
         'The updated calendar invitation is attached.',
+        numberLine(booking),
         block(button(manageUrl, 'Manage appointment'), manageUrl),
         regards('en'),
       ])
@@ -153,6 +164,7 @@ export const bookingRescheduled = (booking, { tz, manageUrl }) =>
         'Ihr Termin wurde verschoben auf:',
         block(`<p style="font-size:18px;font-weight:bold">${esc(when(booking, tz))}</p>`, when(booking, tz)),
         'Die aktualisierte Kalendereinladung finden Sie im Anhang.',
+        numberLine(booking),
         block(button(manageUrl, 'Termin verwalten'), manageUrl),
         regards('de'),
       ]);
@@ -177,12 +189,14 @@ export const bookingReminder = (booking, { tz, manageUrl }) =>
     ? mail('Reminder: your appointment tomorrow', [
         greet('en', booking.name),
         `a quick reminder of your appointment on ${when(booking, tz)}. We will call you at ${booking.phone}.`,
+        numberLine(booking),
         block(button(manageUrl, 'Reschedule or cancel'), manageUrl),
         regards('en'),
       ])
     : mail('Erinnerung: Ihr Termin morgen', [
         greet('de', booking.name),
         `kurze Erinnerung an Ihren Termin am ${when(booking, tz)}. Wir rufen Sie unter ${booking.phone} an.`,
+        numberLine(booking),
         block(button(manageUrl, 'Termin verschieben oder absagen'), manageUrl),
         regards('de'),
       ]);
@@ -191,6 +205,7 @@ export const bookingOwnerNotice = (booking, kind, { tz }) => {
   const titles = { new: 'Neuer Termin', rescheduled: 'Termin verschoben', cancelled: 'Termin abgesagt' };
   const rows = [
     ['Termin', formatDateTime(new Date(booking.start_utc), 'de', tz)],
+    ['Terminnummer', formatNumber(booking.number)],
     ['Name', booking.name],
     ['E-Mail', booking.email || '–'],
     ['Telefon', booking.phone || '–'],

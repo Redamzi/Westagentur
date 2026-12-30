@@ -51,6 +51,8 @@ test('books a slot, sends mails with calendar invite and blocks the slot', async
   const customer = app.sent.find((m) => m.to === 'max@example.de');
   assert.match(customer.text, /Dienstag, 13\. Oktober 2026 um 09:00 Uhr/);
   assert.match(customer.text, /\/termin\/verwalten\?t=/);
+  assert.equal(b.number, stored.number);
+  assert.ok(customer.text.includes(`Ihre Terminnummer: ${stored.number.slice(0, 3)} ${stored.number.slice(3)}.`));
   assert.match(customer.attachments[0].content, /DTSTART:20261013T070000Z/);
 
   const slots = await (await app.request('GET', '/api/slots?from=2026-10-13&days=1')).json();

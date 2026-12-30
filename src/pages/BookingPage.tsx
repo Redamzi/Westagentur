@@ -4,7 +4,7 @@ import { useTranslation } from '../i18n';
 import { ArrowRight, CalendarCheck, Check } from 'lucide-react';
 import SlotPicker from '../components/SlotPicker';
 import { errorClass, inputClass, labelClass } from '../components/formStyles';
-import { BOOKING_TEXT, formatAppointment, formatSlot } from '../content/booking';
+import { BOOKING_TEXT, formatAppointment, formatNumber, formatSlot } from '../content/booking';
 import { legalPath } from '../seo/pages';
 import type { ServiceKey } from '../content/services';
 import type { Lang } from '../seo/site';
@@ -19,6 +19,7 @@ const BookingPage: React.FC<{ lang: Lang }> = ({ lang }) => {
   const [slot, setSlot] = useState<{ start: string; timeZone: string }>();
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error' | 'taken'>('idle');
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [bookingNumber, setBookingNumber] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
   const startedAt = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
@@ -63,6 +64,7 @@ const BookingPage: React.FC<{ lang: Lang }> = ({ lang }) => {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
+        setBookingNumber(data.booking?.number ?? '');
         setStatus('done');
       } else if (res.status === 409) {
         setStatus('taken');
@@ -109,6 +111,7 @@ const BookingPage: React.FC<{ lang: Lang }> = ({ lang }) => {
               <CalendarCheck aria-hidden="true" className="w-10 h-10 text-accent mb-4" />
               <h2 className="b-display text-2xl md:text-4xl text-primary mb-4">{text.successTitle}</h2>
               <p className="text-xl font-display text-primary mb-4">{formatAppointment(slot.start, lang, slot.timeZone)}</p>
+              {bookingNumber && <p className="text-primary mb-4">{text.numberLabel}: <strong>{formatNumber(bookingNumber)}</strong></p>}
               <p className="text-muted leading-relaxed">{text.success}</p>
             </div>
           ) : (

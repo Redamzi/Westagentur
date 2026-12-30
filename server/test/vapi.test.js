@@ -121,3 +121,84 @@ test('tool calls from the website chat are booked as chat leads', async () => {
   assert.equal(lead.source, 'chat');
   assert.equal(lead.page, 'chat:chat-1');
 });
+
+// ------------------------------------------------- cancel / move by appointment number
+
+const SLOT = '2026-10-13T07:00:00.000Z';
+const NEW_SLOT = '2026-10-14T08:00:00.000Z';
+
+/** Runs one tool in a call and returns the text for the assistant. */
+const tool = async (name, args, call = { id: 'call-2' }) => {
+  const res = await vapi({ type: 'tool-calls', call, toolCallList: [{ id: 't', function: { name, arguments: args } }] });
+  return (await res.json()).results[0].result;
+};
+const bookByPhone = async (overrides = {}) => {
+  const result = await tool('book_appointment', { start: SLOT, name: 'Anna Anruf', phone: '0231 12345', email: 'anna@example.de', ...overrides }, { id: 'call-1' });
+  app.sent.length = 0;
+  return { result, number: app.db.getBooking(1).number };
+};
+
+test('booking by phone returns the appointment number digit by digit', async () => {
+  const { result, number } = await bookByPhone();
+  assert.match(number, /^[1-9]\d{5}$/);
+  assert.ok(result.includes(`Terminnummer: ${number.split('').join(' ')}.`));
+});
+
+test('second call: find and cancel only after confirmation', async () => {
+  const { number } = await bookByPhone();
+  // spaces and hyphens from speech recognition do not matter
+  const spoken = `${number.slice(0, 3)} - ${number.slice(3)}`;
+  assert.match(await tool('find_appointment', { number: spoken }), /Termin gefunden: Dienstag, 13\. Oktober 2026 um 09:00 Uhr/);
+  assert.match(await tool('cancel_appointment', { number }), /Noch nicht abgesagt/);
+  assert.equal(app.db.getBooking(1).status, 'confirmed');
+
+  assert.match(await tool('cancel_appointment', { number, confirmed: true }), /Termin abgesagt/);
+  assert.equal(app.db.getBooking(1).status, 'cancelled');
+  assert.deepEqual(app.sent.map((m) => m.to).sort(), ['anna@example.de', 'owner@westagentur.de']);
+  assert.match(await tool('cancel_appointment', { number, confirmed: true }), /keinen kommenden Termin/);
+});
+
+test('second call: moving keeps one appointment and its number', async () => {
+  const { number } = await bookByPhone();
+  assert.match(await tool('reschedule_appointment', { number, start: NEW_SLOT }), /Noch nicht verschoben/);
+  assert.match(await tool('reschedule_appointment', { number, start: '2026-10-17T08:00:00.000Z', confirmed: true }), /nicht frei/); // Saturday
+  assert.match(await tool('reschedule_appointment', { number, confirmed: true }), /nicht frei/); // no start
+  assert.equal(app.db.getBooking(1).start_utc, SLOT);
+
+  assert.match(await tool('reschedule_appointment', { number, start: NEW_SLOT, confirmed: true }), /verschoben auf: Mittwoch, 14\. Oktober 2026 um 10:00 Uhr/);
+  const bookings = app.db.listBookings({ now: NOW.toISOString() });
+  assert.deepEqual(bookings.map((b) => [b.start_utc, b.number]), [[NEW_SLOT, number]]);
+});
+
+test('the report of the second call is added to the existing lead', async () => {
+  const { number } = await bookByPhone();
+  await tool('cancel_appointment', { number, confirmed: true });
+  await vapi({ type: 'end-of-call-report', call: { id: 'call-2', customer: { number: '+49 231 12345' } }, analysis: { summary: 'Termin abgesagt.' } });
+  const leads = app.db.listLeads();
+  assert.equal(leads.length, 1);
+  assert.match(leads[0].message, /Termin abgesagt\./);
+});
+
+test('wrong numbers reveal nothing and are limited per call and overall', async () => {
+  const { number } = await bookByPhone();
+  const wrong = number === '100000' ? '100001' : '100000';
+  assert.match(await tool('find_appointment', { number: '123' }), /sechsstellige/);
+  for (let i = 0; i < 3; i++) {
+    const result = await tool('find_appointment', { number: wrong });
+    assert.match(result, /keinen kommenden Termin/);
+    assert.ok(!/Anna|Oktober/.test(result));
+  }
+  // The right number no longer helps in this call, but does in another one.
+  assert.match(await tool('cancel_appointment', { number, confirmed: true }), /Zu viele falsche/);
+  assert.match(await tool('find_appointment', { number }, { id: 'call-3' }), /Termin gefunden/);
+
+  for (let i = 0; i < 7; i++) await tool('find_appointment', { number: wrong }, { id: `guess-${i}` });
+  assert.match(await tool('find_appointment', { number }, { id: 'call-4' }), /Zu viele falsche/);
+  assert.equal(app.db.getBooking(1).status, 'confirmed');
+});
+
+test('past appointments cannot be changed', async () => {
+  const { number } = await bookByPhone();
+  app.db.raw.prepare('UPDATE bookings SET start_utc = ? WHERE id = 1').run('2026-10-12T07:00:00.000Z');
+  assert.match(await tool('cancel_appointment', { number, confirmed: true }), /keinen kommenden Termin/);
+});
